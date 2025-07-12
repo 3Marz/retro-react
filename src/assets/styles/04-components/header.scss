@@ -63,7 +63,7 @@
 
 /* Main Nav */
 .main-nav-container {
-  @apply min-h-[68px] lg:min-h-[84px];
+  @apply lg:min-h-[84px] !h-auto flex items-center;
   
   // Custom background Color
   .has-bg &,
@@ -89,6 +89,21 @@
   }
 }
 
+.store-header {
+  .header-is-dark & {
+    @apply bg-primary text-base-50 border-b-2 border-b-bc;
+
+    .header-btn__icon {
+      @apply text-base-50;
+    }
+
+    .s-user-menu-trigger-avatar {
+      @apply border-base-50;
+    }
+  }
+}
+
+
 /* Sticky Header */
 .main-nav-container {
   &.animated {
@@ -98,20 +113,51 @@
   }
 
   &.fixed-pinned {
+    .header-is-dark & {
+      @apply bg-primary text-base-50;
+
+      .inner {
+        @apply border-b-bc;
+      }
+
+      .header-btn__icon {
+        @apply text-base-50;
+      }
+
+      .s-user-menu-trigger-avatar {
+        @apply border-base-50;
+      }
+
+    }
+    .header-is-light & {
+      @apply bg-white;
+    }
     .inner {
+      @apply border-b-2 border-bc;
       position: fixed;
       top: 0;
       right: 0;
       left: 0;
       width: 100%;
+      // height: var(--navbar-height);
+      height: fit-content;
       z-index: 29;
-      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+      // box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
       transform: translate3d(0, -100%, 0);
 
       @media (max-width: 1024px){
         transform: none;
         top: -70px;
+        height: 58px;
       }
+    }
+
+    .s-user-menu-dropdown {
+      @apply md:rounded-t-none;
+    }
+
+    .sub-menu {
+      @apply rounded-t-none;
     }
 
     .navbar-brand {
@@ -125,8 +171,8 @@
     }
 
     .main-menu > li > a {
-      padding-top: 20px;
-      padding-bottom: 20px;
+      padding-top: 16px;
+      padding-bottom: 16px;
     }
   }
 
@@ -152,12 +198,12 @@
 
 // Mainnav cart icon
 .header-btn{
-  @apply border-none outline-none transition-opacity hover:opacity-80;
+  @apply border-none flex justify-center items-center outline-none transition-transform hover:translate-y-[-2px];
 
   &__icon{
-    @apply text-xl w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-700;
+    @apply text-lg lg:text-xl w-9 h-9 lg:w-10 lg:h-10 rounded-full flex items-center justify-center text-text-color;
     &.icon{
-      @apply mr-[9px] rtl:ml-[9px] rtl:mr-[unset];
+      // @apply mr-[9px] rtl:ml-[9px] rtl:mr-[unset];
     }
   }
 }
@@ -166,9 +212,70 @@ salla-user-menu{
   @apply shrink-0;
 }
 
+.s-user-menu{
+  &-wrapper{
+
+  }
+  &-toggler{
+
+  }
+  // Default trigger
+  &-trigger{
+    @apply bg-transparent py-0 transition hover:-translate-y-1;
+    &-avatar{
+      @apply w-7 h-7 !border-2 border-text-color;
+    }
+    &-content{
+
+    }
+    &-hello{
+
+    }
+    &-name{
+
+    }
+    &-icon{
+
+    }
+  }
+  // Your custom trigger
+  &-trigger-slot{
+
+  }
+  &-dropdown{
+    @apply border-2 border-b-0 md:border-b-2 border-bc rounded-b-none rounded-t-neo md:rounded-t-neo md:rounded-b-neo;
+    &-header{
+      img{
+
+      }
+      &-content{
+
+      }
+      &-close{
+
+      }
+    }
+    &-list{
+
+    }
+    &-item{
+      &-title{
+
+      }
+      &-badge{
+
+      }
+    }
+
+  }
+  &-inline{
+    
+  }
+}
+
 // cart summary
 .s-cart-summary-total{
-  @apply text-black font-[600];
+  @apply text-black font-[600] hidden;
 }
 
 .s-cart-summary-count{
@@ -194,3 +301,8 @@ salla-user-menu{
     @apply z-10;
   }
 }
+
+.secondary-seaerch-btn {
+  @apply lg:flex hidden
+}
+

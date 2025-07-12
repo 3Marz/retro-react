@@ -1,21 +1,85 @@
 salla-slider{ 
   @apply block;
+
+  .s-slider-block__title {
+    @apply min-h-0 justify-end;
+    &:has(.s-slider-block__title-right) {
+      @apply min-h-10;
+    }
+    &-right {
+      @apply px-0 absolute w-full text-center pointer-events-none;
+      h2 {
+        @apply text-xl underline underline-offset-8 font-bold px-0;
+      }
+    }
+  }
+
+  .s-slider-nav-arrow {
+    @apply border !border-solid border-base-300 hover:border-primary !bg-base-100 transition-all !shadow-none;
+    svg {
+      @apply fill-base-300 hover:fill-primary;
+    }
+    &.swiper-button-disabled {
+      @apply opacity-70 hover:border-base-300;
+      svg {
+        @apply fill-base-300;
+      }
+    }
+  }
+
+  &.brutal-reviews-slider {
+    .s-slider-container {
+      @apply pt-12
+    }
+    .s-slider-block__title-nav {
+      @apply hidden sm:flex;
+    }
+  }
+
+  &.discount-offer-slider {
+    .s-slider-block__title-nav {
+      @apply hidden sm:flex;
+    }
+  }
   
   &.details-slider{
+    .swiper {
+      @apply pb-0;
+    }
+    // for selected thumb slider border radius
+    .swiper-slide::after{
+      visibility: hidden !important;
+    }
+
     .s-slider-container{ 
-      @apply bg-white border-[1px] rounded-md;
+      @apply bg-transparent;
     }
 
     .swiper-slide{
-      @apply relative rounded-md bg-white ring-1 ring-inset ring-gray-100;
+      @apply relative bg-base-100 border-2 border-bc rounded-neo overflow-hidden;
     }
 
     salla-button.btn--wishlist{
       @apply absolute rtl:right-4 ltr:left-4 bottom-4 z-[2] sm:hidden;
     }
 
-    .s-slider-block__title-nav{
-      @apply hidden sm:flex;
+    &.modal-slider {
+      .s-slider-block__title-nav{
+        @apply w-fit;
+        top: calc(100% - 0.5rem);
+      }
+    }
+    .s-slider-nav-arrow {
+      @apply border !border-solid border-bc hover:border-primary !bg-base-50 transition-all !shadow-neo;
+      svg {
+        @apply fill-bc hover:fill-primary;
+      }
+      &.swiper-button-disabled {
+        @apply opacity-70 border-base-200 !shadow-none;
+        svg {
+          @apply fill-base-200;
+        }
+      }
     }
   }
 
@@ -36,8 +100,8 @@ salla-slider{
 }
 
 .promotion-title{
-  @apply absolute z-10 top-4 rtl:right-0 ltr:left-0 font-bold text-sm bg-red-800 text-white rtl:rounded-l-md ltr:rounded-r-md;
-  @apply w-auto m-0 px-3 py-2 #{!important};
+  @apply truncate max-w-full font-bold px-2 py-1 sm:py-2 sm:px-3 text-xs sm:text-sm md:text-sm whitespace-nowrap absolute bg-primary border border-bc text-base-100 z-[3] top-2 right-2 rounded-neo;
+  @apply w-auto m-0 #{!important};
 }
 
 .home-slider {
@@ -52,6 +116,18 @@ salla-slider{
       }
     }
   }
+}
+
+// brutal banner slider
+salla-slider.banner-slider {
+  .swiper {
+    padding: 0 !important; 
+  }
+}
+
+// FIX for shadow not showing
+.swiper {
+  @apply pb-5
 }
 
 // Photos block slider
@@ -77,7 +153,7 @@ salla-slider.photos-slider {
   }
   
   .swiper-pagination-bullet:not(.swiper-pagination-bullet-active){
-    @apply bg-gray-300;
+    @apply bg-base-300;
   }
   
   @media (max-width: 1024px) {
@@ -137,13 +213,16 @@ salla-slider.photos-slider {
 // bullet pagination -------
 salla-slider{
   .swiper-pagination-bullet {
-    width: 20px;
+    @apply transition-all duration-300;
+    width: 10px;
+    height: 10px;
     border-radius: 5px;
-    background: #fff;
-    opacity: 0.3;
+    background: var(--base-200);
+    opacity: 1;
 
     &-active {
       opacity: 1;
+      width: 20px;
       background-color: var(--color-primary);
     }
   }
@@ -151,6 +230,7 @@ salla-slider{
   .swiper-pagination-bullets.swiper-pagination-horizontal{
     @apply bottom-3 sm:bottom-6; 
   }
+
 }
 
 
@@ -189,3 +269,8 @@ model-viewer[style*="width"]:before{
     @apply min-h-[380px] max-h-[480px] md:max-h-[680px];
   }
 }
+
+.swiper-slide-thumb-active {
+  border-width: 4px !important;
+}
+

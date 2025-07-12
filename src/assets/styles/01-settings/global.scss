@@ -5,8 +5,8 @@ $infinte-color: var(--infinte-color);
 $main-text-color: var(--main-text-color);
 
 :root {
-  --infinte-color: #c9c9c9;
-  --main-text-color: #231f1e;
+  --infinte-color: #a3a3a3;
+  --main-text-color: var(--text-color);
   --main-text-color-dark: #2b2d34;
 
   /* current */

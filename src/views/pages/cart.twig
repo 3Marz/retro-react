@@ -57,12 +57,12 @@
         <h1 class="sr-only">{{ trans('blocks.header.cart') }}</h1>
         <salla-conditional-offer></salla-conditional-offer>
         <div class="pt-5 flex flex-col items-start lg:flex-row pb-6 lg:pb-20">
-            <div class="main-content flex-1 w-full">
+            <div class="main-content flex-1 w-full divide-y divide-base-300">
                 {% hook 'cart:items.start' %}
 
                 {% for item in cart.items %}
                     <form onchange="salla.form.onChange('cart.updateItem', event)" id="item-{{ item.id }}">
-                        <section class="cart-item bg-white p-5 xs:p-7 rounded-md mb-5 relative">
+                        <section class="cart-item bg-transparent p-5 xs:p-7 my-2 relative">
                             <input type="hidden" name="id" value="{{ item.id }}">
                                 <!-- product -->
                                 <div class="md:flex rtl:space-x-reverse md:space-x-12 items-start justify-between mb-8 last:mb-0">
@@ -71,12 +71,12 @@
                                             {% if loop.first %}
 												<img src="{{ item.product_image }}"
 													alt="{{ item.product_name }}"
-													class="flex-none w-24 h-20 border border-gray-200 bg-gray-100 rounded-md object-center object-cover">
+													class="flex-none w-24 h-24 border-2 border-bc bg-gray-200 rounded-neo object-center object-cover">
 											{% else %}
 												<img src="{{ 'images/s-empty.png' | cdn }}"
 													data-src="{{ item.product_image }}"
 													alt="{{ item.product_name }}"
-													class="lazy flex-none w-24 h-20 border border-gray-200 bg-gray-100 rounded-md object-center object-cover">
+													class="lazy flex-none w-24 h-24 border-2 border-bc bg-base-200 rounded-neo object-center object-cover">
 											{% endif %}
 
                                             <!-- free product ribbon -->
@@ -90,16 +90,14 @@
                                             <h1 class="text-gray-900 leading-6 text-lg">
                                                 <a href="{{ item.url }}" class="text-base">{{ item.product_name }}</a>
                                             </h1>
-
-                                            <span class="text-sm text-gray-500 line-through item-regular-price {{ item.offer ? '' : 'hidden' }}" >{{ item.product_price|money }}</span>
-                                            <span class="text-sm text-gray-500 line-through item-original-price {{ item.is_on_sale ? '' : 'hidden' }}" id="original_price">{{ item.original_price|money }}</span>
-                                            <span class="item-price {{ item.has_discount ?  'text-red-800' : 'text-sm text-gray-500' }}" id="has_discount">{{ item.price|money }}</span>
-                                            
+                                            <span class="text-sm text-gray-500 line-through item-regular-price {{ item.offer ? '' : 'hidden' }}">{{ item.product_price|money }}</span>
+                                            <span class="item-price {{ item.offer?'text-red-800':'text-sm text-gray-500' }}">{{ item.price|money }}</span>
                                             {% if item.weight_label %}
                                             <p class="text-sm text-gray-500 "> {{ trans('pages.products.weight') }}
                                              <span>{{ item.weight_label }}</span>
                                             </p>
                                             {% endif %}
+
                                             <span class="old-offers flex items-center gap-1 mx-1.5  {{ item.detailed_offers ? 'hidden' : '' }}">
                                                 <i class="sicon-discount-calculator text-gray-500 offer-icon {{ item.offer?'':'hidden' }}"></i>
                                                 <span class="text-sm text-gray-500 offer-name {{ item.offer ?  '' : 'hidden' }}">{{ item.offer.names }}</span>
@@ -115,7 +113,8 @@
                                         </div>
                                     </div>
 
-                                    <div class="border-t border-b border-gray-200 py-3 md:p-0 md:border-none mt-5 md:mt-0 flex gap-8 justify-between items-center md:items-start">
+                                    <!-- <div class="border-t border-b border-gray-200 py-3 md:p-0 md:border-none mt-5 md:mt-0 flex gap-8 justify-between items-center md:items-start"> -->
+                                    <div class="flex-1 py-3 md:p-0 mt-5 md:mt-0 flex justify-between items-center md:items-start">
                                         {% if item.type == 'donating' %}
                                             <span></span>
                                         {% elseif item.is_hidden_quantity %}
@@ -128,6 +127,7 @@
                                                 value="{{ item.quantity }}" name="quantity">
                                             </salla-quantity-input>
                                         {% endif %}
+
                                         {% set item_total = item.detailed_offers|length > 0 ? item.total_special_price|money : item.total|money%}
                                         <p class="text-primary flex-none font-bold text-sm rtl:md:pl-12 ltr:md:pr-12">
                                             <span>{{ trans('pages.cart.total') }}:</span>
@@ -147,7 +147,7 @@
                     </form>
                 {% else %}
                     <div class="no-content-placeholder">
-                        <i class="sicon-shopping-bag icon"></i>
+                        <i class="sicon-cart2 icon"></i>
                         <p>{{ trans('pages.cart.empty_cart') }}</p>
                         <a href="{{ link('/') }}"
                            class="btn btn--outline-primary btn--rounded-full">{{ trans('common.elements.back_home') }}</a>
@@ -176,7 +176,7 @@
             <!-- sidebar -->
             {% if cart.items|length %}
                 <div class="sticky top-24 w-full lg:w-96 rtl:lg:mr-8 ltr:lg:ml-8">
-                    <div class="shadow-default bg-white p-5 xs:p-7 rounded-md mb-5 relative {{ cart.free_shipping_bar ? '' : 'hidden' }}" id="free-shipping">
+                    <div class="bg-white p-5 xs:p-7 mb-5 relative {{ theme.settings.get('cool_cart_page') ? "ticket" : "border-2 border-bc rounded-neo shadow-neo" }} {{ cart.free_shipping_bar ? '' : 'hidden' }}" id="free-shipping">
                         <div class="flex rtl:space-x-reverse space-x-3 items-center">
                             <i class="bg-primary text-white rounded-icon sicon-shipping-fast {{ theme.is_rtl ? 'flip-x':'' }}"></i>
                             {% set is_free=cart.free_shipping_bar.has_free_shipping %}
@@ -199,7 +199,7 @@
                         </div>
                     </div>
                     {% if loyalty and user.loyalty_points %}
-                        <div class="shadow-default mb-5 rounded-md p-3 xs:p-7 bg-white">
+                        <div class="mb-5 p-3 xs:p-7 bg-white {{ theme.settings.get('cool_cart_page') ? "ticket" : "border-2 border-bc rounded-neo shadow-neo" }}">
                             <salla-loyalty customer-points='{{ user.loyalty_points }}'
                                 prize-points='{{ loyalty.prize.points }}'
                                 prize-title='{{ loyalty.prize.title }}'
@@ -207,76 +207,82 @@
                         </div>
                     {% endif %}
 
-                    <div id="cart-gifting" class="shadow-default bg-white xs:p-2 rounded-md mb-5 relative  {{gift.enabled ? '' : 'hidden' }}">
+                    <div id="cart-gifting" class="{{ theme.settings.get('cool_cart_page') ? "ticket" : "border-2 border-bc rounded-neo shadow-neo" }} bg-white xs:p-2 mb-5 relative  {{gift.enabled ? '' : 'hidden' }}">
                         <salla-gifting id="salla-gifting" class="mt-5" widget-title="{{ trans("pages.cart.gift_widget_title") }}"  widget-subtitle="{{ gift.text }}" class="mt-5" {{gift.type}}-products  vertical></salla-gifting>
                     </div>
 
-                    <div class="shadow-default bg-white p-5 xs:p-7 rounded-md mb-5 relative transition-height duration-1000">
-                        <h2 class="font-bold text-sm mb-5">{{ trans('pages.cart.summary') }}</h2>
+                    <div class="bg-white p-2 xs:p-4 mb-5 relative transition-height duration-1000 {{ theme.settings.get('cool_cart_page') ? "ticket" : "border-2 border-bc rounded-neo shadow-neo" }}">
+						<div class="w-full h-full {{ theme.settings.get('cool_cart_page') ? "border-2 border-dashed border-gray-300" : "" }} p-3 space-y-4">
+							<h2 class="font-bold text-base ">{{ trans('pages.cart.summary') }}</h2>
 
-                        <div class="flex justify-between text-sm mb-5">
-                            <span class="text-gray-500"> {{ trans(cart.tax_amount ? "pages.cart.items_total_without_tax" : "pages.cart.items_total") }} </span>
-                            <b id="sub-total">{{ cart.sub_total|money }}</b>
-                        </div>
+							<hr class="border border-double border-gray-300"/>
 
-                        {% if cart.options|length %}
-                          <div class="flex justify-between text-sm mb-5">
-                            <span class="text-gray-500">{{ trans('pages.cart.order_options_total') }}</span>
-                            <b id="cart-options-total">{{ cart.options_total|money }}</b>
-                          </div>
-                        {% endif %}
+							<div class="flex justify-between text-sm">
+								<span class="text-gray-500"> {{ trans(cart.tax_amount ? "pages.cart.items_total_without_tax" : "pages.cart.items_total") }} </span>
+								<b id="sub-total">{{ cart.sub_total|money }}</b>
+							</div>
 
-                        <div id="shipping-cost"
-                             class="flex justify-between text-sm mb-5 {{ cart.has_shipping ? '' : 'hidden' }}">
-                            <span class="text-gray-500">{{ trans('pages.cart.shipping_cost') }}</span>
-                            <b>{{ cart.real_shipping_cost|money }}</b>
-                        </div>
+							{% if cart.options|length %}
+							  <div class="flex justify-between text-sm">
+								<span class="text-gray-500">{{ trans('pages.cart.order_options_total') }}</span>
+								<b id="cart-options-total">{{ cart.options_total|money }}</b>
+							  </div>
+							{% endif %}
 
-                        {# todo :: use form #}
-                        {% if store.settings.cart.apply_coupon_enabled %}
-                            <div class="border-t border-gray-200 border-b py-5 mb-5">
-                                <label for="coupon"
-                                       class="block text-sm ">{{ trans('pages.cart.have_coupon') }}</label>
-                                <div class="mt-2.5 relative">
-                                    <input placeholder="{{ trans('pages.cart.coupon_placeholder') }}"
-                                            {{ cart.coupon ? 'disabled':'' }}
-                                           class="rtl:pl-24 ltr:pr-24 form-input" value="{{ cart.coupon }}" id="coupon-input"
-                                           name="coupon"
-										   aria-label="Apply coupon"
-                                           type="text">
+							<div id="shipping-cost"
+								 class="flex justify-between text-sm {{ cart.has_shipping ? '' : 'hidden' }}">
+								<span class="text-gray-500">{{ trans('pages.cart.shipping_cost') }}</span>
+								<b>{{ cart.real_shipping_cost|money }}</b>
+							</div>
 
-                                    <salla-button
-                                            class="btn--coupon {{ cart.coupon?'has-coupon btn--danger':'has-not-coupon btn--default' }}"
-                                            loader-position="center" id="coupon-btn">
-                                        <span class="coupon-text">{{ trans('pages.cart.save_coupon') }}</span>
-                                        <i class="sicon-cancel icon text-xl w-8"></i>
-                                    </salla-button>
-                                </div>
-                                <span class="text-xs text-red-700" id="coupon-error"></span>
-                            </div>
-                        {% endif %}
+							{# todo :: use form #}
+							{% if store.settings.cart.apply_coupon_enabled %}
+								<div class="border-t border-gray-300 border-b py-5">
+									<label for="coupon"
+										   class="block text-sm ">{{ trans('pages.cart.have_coupon') }}</label>
+									<div class="mt-2.5 relative">
+										<input placeholder="{{ trans('pages.cart.coupon_placeholder') }}"
+												{{ cart.coupon ? 'disabled':'' }}
+											   class="rtl:pl-24 ltr:pr-24 !bg-white form-input" value="{{ cart.coupon }}" id="coupon-input"
+											   name="coupon"
+											   aria-label="Apply coupon"
+											   type="text">
 
-                        <!-- coupon discount -->
-                        <div id="total-discount" class="flex justify-between text-sm {{ cart.total_discount ? '' : 'hidden' }}">
-                            <span class="text-gray-500 block  h-10">{{ trans('pages.cart.discount') }}</span>
-                            <b>- {{ cart.total_discount|money }}</b>
-                        </div>
+										<salla-button
+												class="btn--coupon {{ cart.coupon?'has-coupon btn--danger':'has-not-coupon btn--default' }}"
+												loader-position="center" id="coupon-btn">
+											<span class="coupon-text">{{ trans('pages.cart.save_coupon') }}</span>
+											<i class="sicon-cancel icon text-xl w-8"></i>
+										</salla-button>
+									</div>
+									<span class="text-xs text-red-700" id="coupon-error"></span>
+								</div>
+							{% endif %}
 
-                        {% if cart.tax_amount %}
-                            <div class="flex justify-between text-sm mb-5">
-                                <span class="text-gray-500">{{ trans('pages.cart.VAT_tax_amount') }}</span>
-                                <b id="tax-amount">{{ cart.tax_amount|money }}</b>
-                            </div>
-                        {% endif %}
+							<!-- coupon discount -->
+							<div id="total-discount" class="flex justify-between text-sm {{ cart.total_discount ? '' : 'hidden' }}">
+								<span class="text-gray-500 block  h-10">{{ trans('pages.cart.discount') }}</span>
+								<b>- {{ cart.total_discount|money }}</b>
+							</div>
 
-                        <div class="flex justify-between text-lg mb-5">
-                            <span class="text-gray-500">{{ trans('pages.cart.final_total') }}</span>
-                            <b data-cart-total>{{ cart.total|money }}</b>
-                        </div>
+							{% if cart.tax_amount %}
+								<div class="flex justify-between text-sm">
+									<span class="text-gray-500">{{ trans('pages.cart.VAT_tax_amount') }}</span>
+									<b id="tax-amount">{{ cart.tax_amount|money }}</b>
+								</div>
+							{% endif %}
+							
+							<hr class="border border-dashed border-gray-300"/>
 
-                        <div class="cart-submit-wrap">
+							<div class="flex justify-between text-lg">
+								<span class="text-gray-500">{{ trans('pages.cart.final_total') }}</span>
+								<b data-cart-total>{{ cart.total|money }}</b>
+							</div>
+						</div>
+
+                        <div class="cart-submit-wrap py-2">
                             {% hook 'cart:submit.start' %}
-                            <salla-button id="cart-submit" loader-position="center" width="wide">
+                            <salla-button id="cart-submit" class="*:!rounded-none" loader-position="center" width="wide">
                                 {{ trans('pages.cart.complete_order') }}
                             </salla-button>
                             {% hook 'cart:submit.end' %}
