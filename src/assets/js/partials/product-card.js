@@ -166,6 +166,9 @@ class ProductCard extends HTMLElement {
 
 	render() {
 		this.classList.add('h-full',
+      'border',
+      'border-bc',
+      'rounded-neo',
       'w-full',
       'flex',
       `${this.minimal || this.horizontal ? "flex-row" : "flex-col"}`,
@@ -173,8 +176,7 @@ class ProductCard extends HTMLElement {
       'group',
       'overflow-visible',
       'relative',
-      `${this.fullImage ? 'px-0' : 'px-0.5'}`,
-      `${this.fullImage ? 'pb-8' : 'pb-5'}`);
+      `${this.fullImage ? 'p-0' : 'p-4'}`);
 		this.setAttribute('id', this.product.id);
 		!this.horizontal && !this.fullImage && !this.minimal ? this.classList.add('s-product-card-vertical') : '';
 		this.horizontal && !this.fullImage && !this.minimal ? this.classList.add('s-product-card-horizontal') : '';
@@ -192,7 +194,7 @@ class ProductCard extends HTMLElement {
 			${this.minimal || this.horizontal ? `` : `
 				${this.getProductBadge()}		
 			`}
-			<div class="group/img ${this.fullImage ? `h-full` : `aspect-square`}  w-full border-2 border-bc shadow-neo rounded-neo overflow-hidden relative">
+			<div class="group/img ${this.fullImage ? `h-full` : `aspect-square`}  w-full rounded-neo overflow-hidden relative">
 				<a class="w-full h-full flex items-center justify-center overflow-hidden" href="${this.product?.url}">
 					<img class="${this.fullImage ? 'brightness-75' : ''} group-hover/img:scale-110 transition-transform w-full h-full duration-500 object-${salla.url.is_placeholder(this.product?.image?.url)
 						? 'contain'
@@ -205,40 +207,11 @@ class ProductCard extends HTMLElement {
 					/>
 				</a>
 				
-				<div class="absolute ${this.fullImage ? "top-2" : "bottom-2"} left-1 flex flex-col gap-2 group-hover:opacity-100 md:opacity-0 transition">
-					<salla-button
-						size="medium"
-						shape="icon"
-						fill="outline"
-						color="${this.isInWishlist ? 'danger' : 'dark'}"
-						name="product-name-${this.product.id}"
-						aria-label="Add or remove to wishlist"
-						class="group-hover:pointer-events-auto duration-300 pointer-events-none group-hover:translate-x-0 md:-translate-x-8 transition-all"
-						onclick="salla.wishlist.toggle(${this.product.id})"
-						data-id="${this.product.id}"
-					>
-						<i class="sicon-heart"></i>
-					</salla-button>
-
-					<salla-button
-						size="medium"
-						shape="icon"
-						fill="outline"
-						color="dark"
-						name="product-name-${this.product.id}"
-						aria-label="Quick view product"
-						class="group-hover:pointer-events-auto duration-300 pointer-events-none group-hover:translate-x-0 md:-translate-x-16 transition-all"
-						onclick="document.getElementById('quick-view-modal')?.loadProduct(${this.product.id})"
-					>
-						<i class="sicon-eye"></i>
-					</salla-button>
-				</div>
-
 			</div>
 			<div class="${this.fullImage ? "absolute bottom-0 p-4" : ""} flex flex-grow justify-between w-full flex-col gap-3">
 				<div class="h-full w-full flex flex-col gap-2 ${this.isSpecial ? `lg:gap-4` : ``} px-2 ">
 					<h5 class="${this.isSpecial ? `lg:text-xl` : ``}">
-						<a class="hover:underline underline-offset-2 ${this.fullImage ? `text-base-100` : `text-text-color`}" href="${this.product?.url}">${this.product?.name}</a>
+						<a class="line-clamp-3 hover:underline underline-offset-2 ${this.fullImage ? `text-base-100` : `text-text-color`}" href="${this.product?.url}">${this.product?.name}</a>
 					</h5>
 					${this.isSpecial && this.product?.subtitle ? `
 						<p class="text-sm opacity-80">${this.product?.subtitle}</p>
@@ -259,7 +232,8 @@ class ProductCard extends HTMLElement {
 				
 				<div class="w-full custom-add-to-cart-button">
 					<salla-add-product-button width="wide"
-						class="no-background"
+            fill="outline"
+						class="no-background !rounded-full"
 						product-id="${this.product.id}"
 						product-status="${this.product.status}"
 						product-type="${this.product.type}"

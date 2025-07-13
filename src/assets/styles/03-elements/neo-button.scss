@@ -10,142 +10,148 @@
   }
 }
 
-.s-button{
-  &-wrap{
-    
-  }
-  &-element{
-    @apply shadow-[0px_0px_var(--bc)] rounded-neo;
-  }
-  /* Button Types */
-  &-link{
-    
-  }
-  &-icon{
-    .s-button-text {
-      @apply overflow-visible;
-    }
-    border-radius: var(--br) !important;
-  }
-  &-btn{
-    &:hover {
-      opacity: 1 !important;
-    }
-  }
-  /* Button filling */
-  &-solid{
-    @apply duration-200 border-2 border-bc hover:translate-x-x-shadow hover:translate-y-y-shadow hover:shadow-none shadow-neo
-  }
-  &-outline{
-    @apply bg-base-50 border-2 hover:border-bc hover:-translate-x-x-shadow hover:-translate-y-y-shadow hover:shadow-neo
-  }
-  &-fill-none{
-    
-  }
-  /* Button sizes */
-  &-large{
-    
-  }
-  &-small{
-    
-  }
-  &-wide{
-    
-  }
-
-  &-primary:hover {
-    background-color: var(--color-primary) !important;
-  }
-  &-success {
-    @apply bg-success hover:bg-success; 
-  }
-  &-warning{
-    @apply bg-warning hover:bg-warning; 
-  }
-  &-danger{
-    @apply bg-danger hover:bg-danger; 
-  }
-  &-light{
-    @apply bg-light hover:bg-light text-black; 
-  }
-  &-gray{
-    @apply bg-my-gray hover:bg-my-gray;
-  }
-  &-dark{
-    @apply bg-my-dark hover:bg-my-dark;
-  }
-  &-primary-link{
-    
-  }
-  &-success-link{
-    
-  }
-  &-warning-link{
-    
-  }
-  &-danger-link{
-    
-  }
-  &-light-link{
-    
-  }
-  &-gray-link{
-    
-  }
-  &-dark-link{
-    
-  }
-  &-primary-outline{
-
-  }
-  &-success-outline{
-    @apply border-success text-success hover:bg-success;   
-  }
-  &-warning-outline{
-    @apply border-warning text-warning hover:bg-warning;   
-  }
-  &-danger-outline{
-    @apply border-danger text-danger hover:bg-danger;   
-  }
-  &-light-outline{
-    @apply text-light !border-light hover:bg-light hover:text-black;   
-    &:hover {
-      border-color: var(--bc) !important;
-    }
-  }
-  &-gray-outline{
-    @apply border-my-gray text-my-gray hover:bg-my-gray;   
-  }
-  &-dark-outline{
-    @apply border-my-dark text-my-dark hover:bg-my-dark;   
-  }
-  &-disabled{
-    opacity: 0.7;   
-    color: var(--base-300) !important;
-    border-color: var(--base-300) !important;
-  }
-  &-loader{
-
-  }
-  &-loader-start{
-    
-  }
-  &-loader-end{
-    
-  }
-  &-loader-center{
-    
-  }
-  &-loader-after{
-    
-  }
-  &-text{
-
-  }
-  &-hide{
-
+.s-button {
+  &-btn {
+    @apply font-normal rounded-full;
   }
 }
+
+// .s-button{
+//   &-wrap{
+//
+//   }
+//   &-element{
+//     @apply shadow-[0px_0px_var(--bc)] rounded-neo;
+//   }
+//   /* Button Types */
+//   &-link{
+//
+//   }
+//   &-icon{
+//     .s-button-text {
+//       @apply overflow-visible;
+//     }
+//     border-radius: var(--br) !important;
+//   }
+//   &-btn{
+//     &:hover {
+//       opacity: 1 !important;
+//     }
+//   }
+//   /* Button filling */
+//   &-solid{
+//     @apply duration-200 border-2 border-bc hover:translate-x-x-shadow hover:translate-y-y-shadow hover:shadow-none shadow-neo
+//   }
+//   &-outline{
+//     @apply bg-base-50 border-2 hover:border-bc hover:-translate-x-x-shadow hover:-translate-y-y-shadow hover:shadow-neo
+//   }
+//   &-fill-none{
+//
+//   }
+//   /* Button sizes */
+//   &-large{
+//
+//   }
+//   &-small{
+//
+//   }
+//   &-wide{
+//
+//   }
+//
+//   &-primary:hover {
+//     background-color: var(--color-primary) !important;
+//   }
+//   &-success {
+//     @apply bg-success hover:bg-success; 
+//   }
+//   &-warning{
+//     @apply bg-warning hover:bg-warning; 
+//   }
+//   &-danger{
+//     @apply bg-danger hover:bg-danger; 
+//   }
+//   &-light{
+//     @apply bg-light hover:bg-light text-black; 
+//   }
+//   &-gray{
+//     @apply bg-my-gray hover:bg-my-gray;
+//   }
+//   &-dark{
+//     @apply bg-my-dark hover:bg-my-dark;
+//   }
+//   &-primary-link{
+//
+//   }
+//   &-success-link{
+//
+//   }
+//   &-warning-link{
+//
+//   }
+//   &-danger-link{
+//
+//   }
+//   &-light-link{
+//
+//   }
+//   &-gray-link{
+//
+//   }
+//   &-dark-link{
+//
+//   }
+//   &-primary-outline{
+//
+//   }
+//   &-success-outline{
+//     @apply border-success text-success hover:bg-success;   
+//   }
+//   &-warning-outline{
+//     @apply border-warning text-warning hover:bg-warning;   
+//   }
+//   &-danger-outline{
+//     @apply border-danger text-danger hover:bg-danger;   
+//   }
+//   &-light-outline{
+//     @apply text-light !border-light hover:bg-light hover:text-black;   
+//     &:hover {
+//       border-color: var(--bc) !important;
+//     }
+//   }
+//   &-gray-outline{
+//     @apply border-my-gray text-my-gray hover:bg-my-gray;   
+//   }
+//   &-dark-outline{
+//     @apply border-my-dark text-my-dark hover:bg-my-dark;   
+//   }
+//   &-disabled{
+//     opacity: 0.7;   
+//     color: var(--base-300) !important;
+//     border-color: var(--base-300) !important;
+//   }
+//   &-loader{
+//
+//   }
+//   &-loader-start{
+//
+//   }
+//   &-loader-end{
+//
+//   }
+//   &-loader-center{
+//
+//   }
+//   &-loader-after{
+//
+//   }
+//   &-text{
+//
+//   }
+//   &-hide{
+//
+//   }
+// }
 
 .s-add-product-button-mini-checkout {
   --salla-fast-checkout-button-border-radius: var(--br) !important;
