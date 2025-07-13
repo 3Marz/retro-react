@@ -1,0 +1,66 @@
+
+.s-form-control {
+  @apply border-base-300 focus:border-primary bg-white;
+}
+
+.s-product-options{
+  &-wrapper{
+    @apply bg-transparent;
+  }
+  &-option-container{
+
+  }
+  &-option{
+
+  }
+  &-option-label{
+
+  }
+  &-option-content{
+
+  }
+  &-colors-wrapper{
+
+  }
+  &-colors-item {
+    label {
+      span {
+        border-color: var(--base-300) !important;
+      }
+      div {
+        color: var(--text-color) !important;
+        opacity: 80% !important;
+      }
+    }  
+  }
+  &-date-element{
+
+  }
+  &-time-element{
+    
+  }
+  &-datetime-element{
+
+  }
+  &-image-input{
+
+  }
+  &-multiple-options-wrapper{
+
+  }
+  &-splitter{
+
+  }
+  &-text{
+
+  }
+  &-textarea{
+
+  }
+  &-thumbnails-wrapper{
+    p {
+      @apply opacity-80 !text-text-color;
+    }
+  }
+}
+

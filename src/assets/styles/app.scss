@@ -93,3 +93,27 @@
 @import 'lite-youtube-embed';
 //@import 'swiper/css/bundle';
 @import 'mmenu-light/dist/mmenu-light.css';
+@import 'noty/lib/noty.css';
+
+// Neo theme files
+@import './03-elements/neo-button.scss';
+// Mobile Drawer ~Not Used~
+@import './04-components/mobile-drawer.scss';
+// Search bar
+@import './04-components/search-bar.scss';
+// Modal
+@import './04-components/modal.scss';
+// Quantity Input
+@import './03-elements/quantity-input.scss';
+// Product Options
+@import './04-components/product-options.scss';
+// Order summary
+@import './04-components/order-summary.scss';
+// Marquee component
+@import './04-components/marquee.scss';
+// FAQ styles
+@import './04-components/faq.scss';
+// Customer page stuff
+@import './04-components/customer-page.scss';
+
+

@@ -16,7 +16,7 @@ input[type="file"] {
 }
 
 body{
-  @apply bg-gray-50;
+  @apply bg-base-100;
   [type='text'], [type='email'], [type='url'], [type='password'], [type='number'], [type='date'], [type='datetime-local'], [type='month'], [type='search'], [type='tel'], [type='time'], [type='week'], [multiple], textarea, select{
     @apply focus:ring-0;
   }
@@ -281,6 +281,45 @@ salla-modal {
   }
 }
 
+// Dots Background
+.dots-bg {
+  background-image: radial-gradient(
+      circle at center,
+      var(--base-300) 0.1rem,
+      var(--base-100) 0
+    ), radial-gradient(circle at center, var(--base-300) 0.1rem, var(--base-100) 0);
+  background-size: 0.8rem 0.8rem;
+  background-position: 0 0, 0.4rem 0.4rem;
+
+  &.profile-header{
+    .breadcrumbs {
+      .s-breadcrumb-item,
+      .s-breadcrumb-arrow svg,
+      a,
+      span,
+      .arrow {
+        @apply fill-bc opacity-100 text-text-color bg-base-100;
+      }
+    }
+  }
+
+  // @media (max-width: 1024px){
+  //   &.profile-header{
+  //     background-image: none;
+  //
+  //     .breadcrumbs {
+  //       .s-breadcrumb-item,
+  //       .s-breadcrumb-arrow svg,
+  //       a,
+  //       span,
+  //       .arrow {
+  //         @apply fill-bc opacity-100 text-text-color bg-transparent;
+  //       }
+  //     }
+  //   }
+  // }
+}
+
 // Small badge
 .badge {
   @apply p-1 min-w-[20px] h-5 rounded-full inline-flex items-center justify-center text-xs;
@@ -390,16 +429,7 @@ salla-modal {
 }
 
 .blog-category {
-  ul,
-  ol{
-    @apply rtl:pr-4 ltr:pl-4;
-  }
-  
-  ul li {
-    list-style: disc;
-  }
-
-  ol li{
+  ol,ul,li {
     list-style: auto;
   }
 

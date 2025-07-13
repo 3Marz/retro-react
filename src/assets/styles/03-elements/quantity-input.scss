@@ -1,0 +1,13 @@
+.s-quantity-input{
+
+  &-container{
+    @apply border-2 border-bc rounded-neo bg-base-50;
+  }
+
+  &-input{
+    @apply bg-transparent text-text-color !border-none;
+  }
+  &-button{
+    @apply fill-bc;
+  }
+}
