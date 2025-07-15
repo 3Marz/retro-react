@@ -10,6 +10,19 @@
   }
 }
 
+salla-add-product-button {
+  .s-button-btn {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.quick-view-button {
+  button {
+    @apply mx-0;
+  }
+}
+
 .s-button {
   &-btn {
     @apply font-normal rounded-full;

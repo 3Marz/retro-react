@@ -230,19 +230,35 @@ class ProductCard extends HTMLElement {
 					`
 				: ``}
 				
-				<div class="w-full custom-add-to-cart-button">
-					<salla-add-product-button width="wide"
+				<div class="flex gap-2 w-full custom-add-to-cart-button">
+					<salla-add-product-button
+            width="wide"
             fill="outline"
 						class="no-background !rounded-full"
 						product-id="${this.product.id}"
 						product-status="${this.product.status}"
 						product-type="${this.product.type}"
 					>
-						${this.product.status == 'sale' ?
-							`<i class="text-base sicon-${this.product.type == 'booking' ? 'calendar-time' : 'shopping-bag'}"></i>` : ``
-						}
-						<span>${this.product.add_to_cart_label ? this.product.add_to_cart_label : this.getAddButtonLabel()}</span>
+						<span class="text-xs sm:text-sm">
+              ${this.product.status == 'sale' ?
+                `<i class="text-xs sm:text-sm sicon-${this.product.type == 'booking' ? 'calendar-time' : 'shopping-bag'}"></i>` : ``
+              }
+              ${this.product.add_to_cart_label ? this.product.add_to_cart_label : this.getAddButtonLabel()}
+            </span>
 					</salla-add-product-button>
+
+					<salla-button
+						size="medium"
+						shape="icon"
+						fill="outline"
+						color="dark"
+						name="product-name-${this.product.id}"
+						aria-label="Quick view product"
+						class="quick-view-button"
+						onclick="document.getElementById('quick-view-modal')?.loadProduct(${this.product.id})"
+					>
+						<i class="sicon-eye"></i>
+					</salla-button>
 				</div>
 			</div>
 		`
