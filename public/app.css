@@ -1035,6 +1035,7 @@ select{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/
 .pointer-events-none{pointer-events:none}
 .pointer-events-auto{pointer-events:auto}
 .visible{visibility:visible}
+.\!static{position:static !important}
 .static{position:static}
 .fixed{position:fixed}
 .absolute{position:absolute}
@@ -1334,6 +1335,7 @@ to{transform:rotate(360deg)}}
 .\!p-0{padding:0px !important}
 .p-0{padding:0px}
 .p-1{padding:0.25rem}
+.p-1\.5{padding:0.375rem}
 .p-2{padding:0.5rem}
 .p-2\.5{padding:0.625rem}
 .p-3{padding:0.75rem}
@@ -1403,6 +1405,7 @@ to{transform:rotate(360deg)}}
 .text-xl\/8{font-size:1.25rem;line-height:2rem}
 .text-xs{font-size:0.75rem;line-height:1rem}
 .font-bold{font-weight:700}
+.font-extralight{font-weight:200}
 .font-medium{font-weight:500}
 .font-normal{font-weight:400}
 .font-semibold{font-weight:600}
@@ -6322,7 +6325,7 @@ salla-slider .swiper-slide {
   -webkit-transform: translateZ(0);
   -webkit-backface-visibility: hidden;
 }
-.promotion-title{position:absolute;top:0.5rem;right:0.5rem;z-index:3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:var(--br);border-width:1px;border-color:var(--bc);background-color:#414042;background-color:var(--color-primary);padding-left:0.5rem;padding-right:0.5rem;padding-top:0.25rem;padding-bottom:0.25rem;font-size:0.75rem;line-height:1rem;font-weight:700;color:var(--base-100)}
+.promotion-title{position:absolute;top:0.5rem;right:0.5rem;z-index:3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background-color:#414042;background-color:var(--color-primary);padding-left:0.5rem;padding-right:0.5rem;padding-top:0.25rem;padding-bottom:0.25rem;font-size:0.75rem;line-height:1rem;color:var(--base-100)}
 input[type=radio].sr-only div.promotion-title {
   transition: all 0.3s;
 }
@@ -6330,9 +6333,7 @@ input[type=radio].sr-only:checked ~ div.promotion-title {
   border-color: var(--color-main);
 }
 @media (min-width: 640px){
-.promotion-title{padding-top:0.5rem;padding-bottom:0.5rem;padding-left:0.75rem;padding-right:0.75rem;font-size:0.875rem;line-height:1.25rem}}
-@media (min-width: 768px){
-.promotion-title{font-size:0.875rem;line-height:1.25rem}}
+.promotion-title{padding-top:0.5rem;padding-bottom:0.5rem;padding-left:0.75rem;padding-right:0.75rem}}
 .promotion-title{margin:0px !important;width:auto !important}
 .home-slider__slide {
   background-repeat: no-repeat;
@@ -6696,8 +6697,8 @@ input[type=radio].sr-only:checked ~ div.s-product-card-horizontal salla-button.s
 .s-rating-stars-reviews{--tw-text-opacity:1;color:rgba(107, 114, 128, 1);color:rgba(107, 114, 128, var(--tw-text-opacity, 1))}
 .s-product-card-promotion-title{--tw-bg-opacity:1;background-color:rgba(153, 27, 27, 1);background-color:rgba(153, 27, 27, var(--tw-bg-opacity, 1));--tw-text-opacity:1;color:rgba(255, 255, 255, 1);color:rgba(255, 255, 255, var(--tw-text-opacity, 1))}
 .s-product-card-sale-price{display:flex;align-items:center;gap:0.25rem}
-.s-product-card-sale-price h4{font-size:1.125rem !important;line-height:1.75rem !important;--tw-text-opacity:1 !important;color:rgba(239, 68, 68, 1) !important;color:rgba(239, 68, 68, var(--tw-text-opacity, 1)) !important}
-.s-product-card-sale-price span{color:inherit}
+.s-product-card-sale-price h4{font-size:1.125rem !important;line-height:1.75rem !important;color:var(--text-color) !important}
+.s-product-card-sale-price span{color:inherit;opacity:0.6}
 @media (max-width: 1024px) {
   salla-filters,
   salla-filters > *{padding-left:1.25rem !important;padding-right:1.25rem !important}
@@ -7240,8 +7241,8 @@ lite-youtube.lyt-activated > .lty-playbtn {
   color: white !important;
 }
 salla-add-product-button .s-button-btn {
-  padding-left: 0;
-  padding-right: 0;
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
 }
 .quick-view-button button{margin-left:0px;margin-right:0px}
 .s-button-btn{border-radius:9999px;font-weight:400}
@@ -7423,6 +7424,7 @@ input[type=radio].sr-only:checked ~ div.drawer-background {
 .sm\:mt-0{margin-top:0px}
 .sm\:mt-8{margin-top:2rem}
 .sm\:block{display:block}
+.sm\:inline-flex{display:inline-flex}
 .sm\:grid{display:grid}
 .sm\:h-4\/5{height:80%}
 .sm\:h-full{height:100%}
@@ -7439,11 +7441,13 @@ input[type=radio].sr-only:checked ~ div.drawer-background {
 .sm\:flex-row{flex-direction:row}
 .sm\:items-start{align-items:flex-start}
 .sm\:items-center{align-items:center}
+.sm\:gap-2{gap:0.5rem}
 .sm\:gap-4{gap:1rem}
 .sm\:gap-6{gap:1.5rem}
 .sm\:gap-8{gap:2rem}
 .sm\:border-b-0{border-bottom-width:0px}
 .sm\:p-1{padding:0.25rem}
+.sm\:p-4{padding:1rem}
 .sm\:pb-0{padding-bottom:0px}
 .sm\:pt-20{padding-top:5rem}
 .sm\:text-base{font-size:1rem;line-height:1.5rem}

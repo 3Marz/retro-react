@@ -59,9 +59,11 @@ class ProductCard extends HTMLElement {
 	getProductBadge() {
 		if (this.product.promotion_title) {
 			return `
-				<div class="promotion-title pointer-events-none">
-					${this.product.promotion_title}
-				</div>`
+        <div class="absolute w-full top-0 right-0 flex justify-center p-1.5">
+          <div class="promotion-title !static pointer-events-none">
+            ${this.product.promotion_title}
+          </div>
+        </div>`
 		}
 		//if (this.showQuantity && this.product?.quantity) {
 		//	return `<div class="s-product-card-quantity">${this.remained} ${salla.helpers.number(this.product?.quantity)}</div>`
@@ -69,7 +71,7 @@ class ProductCard extends HTMLElement {
 		if (this.product?.is_out_of_stock) {
 			return `
 				<div class="absolute top-0 right-0 z-[3] w-32 h-32 overflow-hidden flex items-center justify-center pointer-events-none">
-					<span class="text-center outline-2 outline outline-[#7a0000] border-y-2 border-yellow-50 border-dashed text-xs md:text-sm rotate-45 translate-x-6 -translate-y-6 px-4 py-1 w-[200%] bg-[#7a0000] text-yellow-50 absolute">
+					<span class="text-center text-xs md:text-sm rotate-45 translate-x-6 -translate-y-6 px-4 py-1 w-[200%] bg-[#7a0000] text-yellow-50 absolute">
 						${this.outOfStock}
 					</span>
 				</div>`
@@ -176,7 +178,9 @@ class ProductCard extends HTMLElement {
       'group',
       'overflow-visible',
       'relative',
-      `${this.fullImage ? 'p-0' : 'p-4'}`);
+      `${this.fullImage ? 'p-0' : 'sm:p-4'}`,
+      `${this.fullImage ? '' : 'p-2'}`);
+
 		this.setAttribute('id', this.product.id);
 		!this.horizontal && !this.fullImage && !this.minimal ? this.classList.add('s-product-card-vertical') : '';
 		this.horizontal && !this.fullImage && !this.minimal ? this.classList.add('s-product-card-horizontal') : '';
@@ -210,7 +214,7 @@ class ProductCard extends HTMLElement {
 			</div>
 			<div class="${this.fullImage ? "absolute bottom-0 p-4" : ""} flex flex-grow justify-between w-full flex-col gap-3">
 				<div class="h-full w-full flex flex-col gap-2 ${this.isSpecial ? `lg:gap-4` : ``} px-2 ">
-					<h5 class="${this.isSpecial ? `lg:text-xl` : ``}">
+					<h5 class="${this.isSpecial ? `lg:text-xl` : `text-sm`} font-extralight">
 						<a class="line-clamp-3 hover:underline underline-offset-2 ${this.fullImage ? `text-base-100` : `text-text-color`}" href="${this.product?.url}">${this.product?.name}</a>
 					</h5>
 					${this.isSpecial && this.product?.subtitle ? `
@@ -230,18 +234,18 @@ class ProductCard extends HTMLElement {
 					`
 				: ``}
 				
-				<div class="flex gap-2 w-full custom-add-to-cart-button">
+				<div class="flex gap-1 sm:gap-2 w-full custom-add-to-cart-button">
 					<salla-add-product-button
             width="wide"
             fill="outline"
-						class="no-background !rounded-full"
+						class="no-background !rounded-full min-w-0"
 						product-id="${this.product.id}"
 						product-status="${this.product.status}"
 						product-type="${this.product.type}"
 					>
 						<span class="text-xs sm:text-sm">
               ${this.product.status == 'sale' ?
-                `<i class="text-xs sm:text-sm sicon-${this.product.type == 'booking' ? 'calendar-time' : 'shopping-bag'}"></i>` : ``
+                `<i class="hidden sm:inline-flex sicon-${this.product.type == 'booking' ? 'calendar-time' : 'shopping-bag'}"></i>` : ``
               }
               ${this.product.add_to_cart_label ? this.product.add_to_cart_label : this.getAddButtonLabel()}
             </span>
@@ -251,7 +255,7 @@ class ProductCard extends HTMLElement {
 						size="medium"
 						shape="icon"
 						fill="outline"
-						color="dark"
+						color="primary"
 						name="product-name-${this.product.id}"
 						aria-label="Quick view product"
 						class="quick-view-button"
