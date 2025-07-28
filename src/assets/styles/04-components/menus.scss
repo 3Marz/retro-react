@@ -10,44 +10,44 @@
 
 @media only screen and (min-width: 1024px) {
   .main-menu {
-    @apply hidden lg:flex flex-wrap justify-center items-center mx-6 pt-8 pb-0;
+    @apply hidden lg:flex flex-wrap justify-center items-center mx-6 pt-6 pb-0;
 
     .fixed-pinned & {
-      padding-top: 0;
+      padding-top: 0.5rem;
       padding-bottom: 0;
     }
 
     li{
       > a{
-        @apply font-bold flex justify-between items-center transition duration-200 p-3 text-sm hover:translate-y-[-2px]; 
+        @apply flex justify-between items-center p-3 text-sm opacity-75 transition underline-offset-8 hover:underline hover:opacity-100 ; 
 
         > span {
           @apply relative;
         }
-        > span::after {
-          content: '';
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          width: 100%;
-          height: 1px;
-          background-color: var(--bc);
-          opacity: 0;
-          transition: opacity 300ms, transform 300ms;
-        }
+        // > span::after {
+        //   content: '';
+        //   position: absolute;
+        //   bottom: 0;
+        //   left: 0;
+        //   width: 100%;
+        //   height: 1px;
+        //   background-color: var(--bc);
+        //   opacity: 0;
+        //   transition: opacity 300ms, transform 300ms;
+        // }
       }
 
       /* Hover Animation */
-      > a:hover > span::after {
-        opacity: 1;
-        transform: translate3d(0, 4px, 0);
-      }
+      // > a:hover > span::after {
+      //   opacity: 1;
+      //   transform: translate3d(0, 4px, 0);
+      // }
 
       &.root-level{
         @apply inline-block;
         
         > a{
-          @apply font-bold pt-0 pb-8;
+          @apply pt-0 pb-7;
         }
       }
     }
@@ -60,7 +60,7 @@
       > a > i{
         font-family: 'sallaicons';
         content: "\e970";
-        @apply inline-block rtl:ml-0 transition-transform duration-300 self-end mx-0.5 text-lg opacity-70 leading-4;
+        @apply inline-block rtl:ml-0 transition-transform duration-300 self-end mx-0.5 text-lg opacity-75 leading-4 overflow-hidden;
       }
 
       &:hover > a > i {
@@ -82,7 +82,7 @@
     }
 
     .sub-menu {
-      @apply z-20 transition opacity-0 invisible absolute bg-white scale-75 rounded-b-neo rounded-t-neo border border-bc font-bold text-text-color;
+      @apply z-20 transition opacity-0 invisible absolute bg-primary scale-75 rounded-b-neo rounded-t-neo border border-primary-l text-base-50 shadow-2xl;
 
       .sub-menu {
         @apply rounded-neo;

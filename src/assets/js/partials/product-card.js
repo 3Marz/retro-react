@@ -59,7 +59,7 @@ class ProductCard extends HTMLElement {
 	getProductBadge() {
 		if (this.product.promotion_title) {
 			return `
-        <div class="absolute w-full top-0 right-0 flex justify-center p-1.5">
+        <div class="absolute w-full top-0 right-0 flex justify-center px-2.5 py-1.5">
           <div class="promotion-title !static pointer-events-none">
             ${this.product.promotion_title}
           </div>

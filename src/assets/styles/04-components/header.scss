@@ -91,7 +91,7 @@
 
 .store-header {
   .header-is-dark & {
-    @apply bg-primary text-base-50 border-b-2 border-b-bc;
+    @apply bg-primary text-base-50 border-b-2 border-primary-l;
 
     .header-btn__icon {
       @apply text-base-50;
@@ -117,7 +117,7 @@
       @apply bg-primary text-base-50;
 
       .inner {
-        @apply border-b-bc;
+        @apply border-primary-l;
       }
 
       .header-btn__icon {
