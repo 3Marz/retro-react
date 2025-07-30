@@ -152,6 +152,10 @@
       }
     }
 
+    .in-inner {
+      @apply lg:pt-4;
+    }
+
     .s-user-menu-dropdown {
       @apply md:rounded-t-none;
     }
@@ -171,8 +175,8 @@
     }
 
     .main-menu > li > a {
-      padding-top: 16px;
-      padding-bottom: 16px;
+      padding-top: 0px;
+      padding-bottom: 1rem;
     }
   }
 
@@ -184,6 +188,7 @@
         transform: none;
         top: 0;
       }
+
     }
   }
 }

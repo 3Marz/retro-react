@@ -3,14 +3,14 @@
 */
 .s-block{
   &__title{
-    @apply flex justify-center items-center mb-4 md:mb-8 gap-4;
+    @apply flex justify-between items-center mb-4 md:mb-8 gap-4;
 
     .right-side{
       // @apply rtl:pl-8 ltr:pr-8;
     }
 
     h2{ 
-      @apply underline underline-offset-8 mb-2 text-xl font-bold relative leading-[1.2];
+      @apply mb-2 text-2xl font-black relative leading-[1.2];
     }
 
     p{

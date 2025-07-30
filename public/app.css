@@ -5483,6 +5483,8 @@ input[type=radio].sr-only:checked ~ div.radio-images__badge {
     height: 58px;
   }
 }
+@media (min-width: 1024px){
+.main-nav-container.fixed-pinned .in-inner{padding-top:1rem}}
 @media (min-width: 768px){
 .main-nav-container.fixed-pinned .s-user-menu-dropdown{border-top-left-radius:0px;border-top-right-radius:0px}}
 .main-nav-container.fixed-pinned .sub-menu{border-top-left-radius:0px;border-top-right-radius:0px}
@@ -5493,8 +5495,8 @@ input[type=radio].sr-only:checked ~ div.radio-images__badge {
   line-height: 1;
 }
 .main-nav-container.fixed-pinned .main-menu > li > a {
-  padding-top: 16px;
-  padding-bottom: 16px;
+  padding-top: 0px;
+  padding-bottom: 1rem;
 }
 .main-nav-container.fixed-header .inner {
   transform: translate3d(0, 0, 0);
@@ -5585,7 +5587,7 @@ input[type=radio].sr-only:checked ~ div#nav-cart span {
   @media (min-width: 1024px){
 .main-menu{display:flex}}
   .fixed-pinned .main-menu {
-    padding-top: 0.5rem;
+    padding-top: 1rem;
     padding-bottom: 0;
   }
   .main-menu li {
@@ -5595,7 +5597,7 @@ input[type=radio].sr-only:checked ~ div#nav-cart span {
   .main-menu li > a:hover{text-decoration-line:underline;opacity:1}
   .main-menu li > a > span{position:relative}
   .main-menu li.root-level{display:inline-block}
-  .main-menu li.root-level > a{padding-top:0px;padding-bottom:1.75rem}
+  .main-menu li.root-level > a{padding-top:0px;padding-bottom:1rem}
   .main-menu .has-children > a > i {
     font-family: "sallaicons";
     content: "\e970";
@@ -5939,10 +5941,10 @@ input[type=radio].sr-only:checked ~ div.dropdown__menu {
 /*
   Block Title
 */
-.s-block__title{margin-bottom:1rem;display:flex;align-items:center;justify-content:center;gap:1rem}
+.s-block__title{margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
 @media (min-width: 768px){
 .s-block__title{margin-bottom:2rem}}
-.s-block__title h2{position:relative;margin-bottom:0.5rem;font-size:1.25rem;line-height:1.75rem;font-weight:700;line-height:1.2;text-decoration-line:underline;text-underline-offset:8px}
+.s-block__title h2{position:relative;margin-bottom:0.5rem;font-size:1.5rem;line-height:2rem;font-weight:900;line-height:1.2}
 .s-block__title p{margin-top:0.5rem;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;font-size:0.875rem;line-height:1.25rem;opacity:0.6}
 @media (min-width: 640px){
 .s-block__title p{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}}

@@ -48,7 +48,7 @@
   {# Main Nav #}
   <div id="mainnav" class="main-nav-container">
       <div class="inner bg-inherit w-full h-full">
-          <div class="h-full container lg:pt-6">
+          <div class="h-full container lg:pt-6 in-inner">
               <div class="flex items-stretch justify-between relative h-full">
 
                   <div class="flex items-center">
@@ -59,6 +59,14 @@
                       <button class="header-btn" onclick="salla.event.dispatch('search::open')">
                         <i class="sicon-search header-btn__icon"></i>
                       </button>
+
+                      {% if not theme.settings.get('lang_button_bottom') %}
+                        <button class="header-btn" onclick="salla.event.dispatch('localization::open')">
+                        <i class="sicon-world header-btn__icon"></i>
+                        </button>
+                        <salla-localization-modal></salla-localization-modal>
+                      {% endif %}
+
                       <div class="w-full h-full absolute pointer-events-none flex justify-center items-center">
                         <a class="navbar-brand pointer-events-auto" href="{{ store.url }}">
                           <img fetchpriority="high" width="100%" height="100%" loading="eager" src="{{ store.logo }}" alt="{{ store.name }} logo">
@@ -76,13 +84,6 @@
                       <!-- <button class="header-btn secondary-seaerch-btn" onclick="salla.event.dispatch('search::open')"> -->
                       <!--  <i class="sicon-search header-btn__icon"></i> -->
                       <!-- </button> -->
-
-                      {% if not theme.settings.get('lang_button_bottom') %}
-                        <button class="header-btn" onclick="salla.event.dispatch('localization::open')">
-                        <i class="sicon-world header-btn__icon"></i>
-                        </button>
-                        <salla-localization-modal></salla-localization-modal>
-                      {% endif %}
 
                       {% if user.type=='user' %}
                         <salla-user-menu avatar-only show-header></salla-user-menu>
