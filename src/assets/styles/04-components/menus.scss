@@ -60,7 +60,7 @@
       > a > i{
         font-family: 'sallaicons';
         content: "\e970";
-        @apply inline-block rtl:ml-0 transition-transform duration-300 self-end mx-0.5 text-lg opacity-75 leading-4 overflow-hidden;
+        @apply inline-block rtl:ml-0 self-end mx-0.5 text-lg opacity-75 leading-4 overflow-hidden;
       }
 
       &:hover > a > i {
@@ -82,7 +82,7 @@
     }
 
     .sub-menu {
-      @apply z-20 transition opacity-0 invisible absolute bg-primary scale-75 rounded-b-neo rounded-t-neo border border-primary-l text-base-50 shadow-2xl;
+      @apply z-20 transition duration-300 opacity-0 invisible absolute bg-primary -translate-y-7 rounded-b-neo rounded-t-neo border border-primary-l text-base-50 shadow-2xl;
 
       .sub-menu {
         @apply rounded-neo;
@@ -120,9 +120,9 @@
 
     li:hover {
       > .sub-menu {
+        @apply translate-y-0;
         opacity: 1;
         visibility: visible;
-        transform: scale(1);
       }
     }
   }

@@ -337,7 +337,7 @@
 
                     {% hook 'product:single.form.end' %}
 
-                    <section class="total-price-container flex bg-transparent p-5 sm:pb-0 border-2 border-bc border-b-0 rounded-neo rounded-b-none">
+                    <section class="total-price-container flex bg-transparent p-5 sm:pb-0 border border-bc border-b-0 rounded-neo rounded-b-none">
                         <div class="center-between w-full">
                             <label class="form-label">
                                 <b class="block">
@@ -361,7 +361,7 @@
                             <div class="out-of-stock min-h-7 leading-7 hidden text-base text-red-600 !opacity-50 font-bold">{{ trans('pages.products.out_of_stock')}}</div>
                         </div>
                     </section>
-                    <section class="sticky-product-bar bg-base-100 p-5 rounded-b-neo border-2 border-t-0 border-bc">
+                    <section class="sticky-product-bar bg-base-100 p-5 rounded-b-neo border border-t-0 border-bc">
 						{# Quantity #}
 						{% if product.is_hidden_quantity or product.type == 'booking' %}
 							<input type="hidden" value="1" name="quantity" aria-label="Quantity"/>
@@ -399,7 +399,7 @@
                         </salla-add-product-button>
                     </section>
                     {% if product.is_giftable %}
-						<div class="mt-5 rounded-neo bg-white border-2 border-bc">
+						<div class="mt-5 rounded-neo bg-white border border-bc">
 							<salla-gifting class="" widget-subtitle="{{ gifting_intro }}" product-id="{{ product.id }}" {{ product.is_require_shipping ? 'physical-products' : ''  }}></salla-gifting>
 						</div>
                     {% endif %}
