@@ -238,12 +238,6 @@
                           </div>
                         {% endif %}
 
-                    {% hook 'product:single.form.start' %}
-
-                    {% include 'pages.partials.product.options' %}
-
-                    {% hook 'product:single.form.end' %}
-
                         {# Add to cart #}
                         <salla-add-product-button
 								quick-buy
@@ -267,6 +261,13 @@
                             {{ product.add_to_cart_label }}
                         </salla-add-product-button>
                     </section>
+
+                    {% hook 'product:single.form.start' %}
+
+                    {% include 'pages.partials.product.options' %}
+
+                    {% hook 'product:single.form.end' %}
+
                     {% if product.is_giftable %}
 						<div class="mt-5 rounded-neo bg-white border border-bc">
 							<salla-gifting class="" widget-subtitle="{{ gifting_intro }}" product-id="{{ product.id }}" {{ product.is_require_shipping ? 'physical-products' : ''  }}></salla-gifting>
@@ -392,6 +393,9 @@
             </div>
         </div>
         <salla-offer></salla-offer>
+    </div>
+
+    <div class="bg-base-50 rounded-full p-5 container">
     </div>
 
     {# Comments Area #}
