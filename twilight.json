@@ -1496,31 +1496,33 @@
                 {
                     "id": "pic_dir",
                     "type": "items",
-                    "format": "radio-list",
+                    "format": "dropdown-list",
                     "label": "إتجاه الصورة",
                     "description": null,
                     "labelHTML": null,
-                    "icon": "sicon-list",
+                    "icon": "sicon-keyboard_arrow_down",
                     "selected": [
                         {
                             "label": "يمين",
                             "value": "right",
-                            "key": "8ccc03d6-275a-40ba-b559-101c63f312f8"
+                            "key": "e011f04d-9f0b-4f63-9738-512bf5b5500c"
                         }
                     ],
                     "options": [
                         {
                             "label": "يمين",
                             "value": "right",
-                            "key": "8ccc03d6-275a-40ba-b559-101c63f312f8"
+                            "key": "e011f04d-9f0b-4f63-9738-512bf5b5500c"
                         },
                         {
                             "label": "يسار",
                             "value": "left",
-                            "key": "92b3fad8-f50b-4e4c-afcd-829435662c93"
+                            "key": "06aea9f8-811a-4e97-9870-bbd880faa56e"
                         }
                     ],
                     "source": "Manual",
+                    "multichoice": false,
+                    "searchable": false,
                     "required": false
                 },
                 {
