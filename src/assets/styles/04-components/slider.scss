@@ -56,7 +56,7 @@ salla-slider{
     }
 
     .swiper-slide{
-      @apply relative bg-base-100 border-2 border-bc rounded-neo overflow-hidden;
+      @apply relative bg-base-100 rounded-neo overflow-hidden;
     }
 
     salla-button.btn--wishlist{

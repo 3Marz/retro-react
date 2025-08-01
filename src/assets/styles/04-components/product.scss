@@ -1,4 +1,15 @@
   
+.s-add-product-button-main {
+  @apply flex flex-col gap-2.5;
+
+  &:not(.w-full) > salla-button {
+    width: 65% !important;
+  }
+  .s-add-product-button-mini-checkout {
+    width: 65% !important;
+  }
+}
+
 salla-gifting {
   .s-list-tile-item {
     @apply gap-3 bg-white;
