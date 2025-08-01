@@ -13,7 +13,7 @@
 		{% for cat in component.categories %}
 			<a href="{{ cat.url }}" class="w-full cat-entry-br group justify-self-center text-text-color flex flex-col gap-2 p-1 items-center justify-between">
 				
-				<div class="md:w-24 md:h-24 w-20 h-20 flex justify-center items-center text-xl rounded-full bg-base-50 border border-bc overflow-hidden">
+				<div class="md:w-24 md:h-24 w-20 h-20 flex justify-center items-center text-xl rounded-full bg-base-50 overflow-hidden">
 					{% if cat.image %}
 						<img src="{{ cat.image }}" class="w-full transition group-hover:scale-110 h-full object-cover" />
 					{% else %}
