@@ -1486,13 +1486,42 @@
             "title": "صورة ونص (بروتال)",
             "icon": "sicon-envelope",
             "path": "home.photo-and-text",
-            "image": "https://e.top4top.io/p_3399nnrq62.png",
             "fields": [
                 {
                     "type": "static",
                     "format": "description",
                     "id": "with-bg",
-                    "value": "<div style='padding-top:10px;margin-bottom:30px;border:1px solid #ebebeb;border-radius:5px;text-align:center;overflow:hidden'><h6 style='margin-bottom:10px'>معاينة العنصر</h6><img class='w-full' src='https://e.top4top.io/p_3399nnrq62.png'></div>"
+                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://e.top4top.io/p_3399nnrq62.png'></div>"
+                },
+                {
+                    "id": "pic-dir",
+                    "type": "items",
+                    "format": "radio-list",
+                    "label": "إتجاه الصورة",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-list",
+                    "selected": [
+                        {
+                            "label": "يمين",
+                            "value": "right",
+                            "key": "8ccc03d6-275a-40ba-b559-101c63f312f8"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "يمين",
+                            "value": "right",
+                            "key": "8ccc03d6-275a-40ba-b559-101c63f312f8"
+                        },
+                        {
+                            "label": "يسار",
+                            "value": "left",
+                            "key": "92b3fad8-f50b-4e4c-afcd-829435662c93"
+                        }
+                    ],
+                    "source": "Manual",
+                    "required": false
                 },
                 {
                     "id": "main_title",
