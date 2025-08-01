@@ -1494,7 +1494,7 @@
                     "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://e.top4top.io/p_3399nnrq62.png'></div>"
                 },
                 {
-                    "id": "pic-dir",
+                    "id": "pic_dir",
                     "type": "items",
                     "format": "radio-list",
                     "label": "إتجاه الصورة",
