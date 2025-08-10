@@ -2262,6 +2262,13 @@
                     "maxLength": "10"
                 }
             ]
+        },
+        {
+            "key": "0d166f5e-d732-46c9-8647-2057376475c1",
+            "title": "مميزات المتجر (ريترو)",
+            "icon": "sicon-trophy",
+            "path": "home.store-feat-retro",
+            "fields": []
         }
     ],
     "support_url": "https://3marz.github.io/brutal-docs/docs/intro",
