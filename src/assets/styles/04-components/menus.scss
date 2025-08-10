@@ -84,6 +84,13 @@
     .sub-menu {
       @apply z-20 transition duration-300 opacity-0 invisible absolute bg-primary -translate-y-7 rounded-b-neo rounded-t-neo border border-primary-l text-base-50 shadow-2xl;
 
+      li > a {
+
+        &:hover {
+          text-decoration: none !important;
+        }
+      }
+
       .sub-menu {
         @apply rounded-neo;
         top: -1px;

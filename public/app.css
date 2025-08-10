@@ -6032,6 +6032,10 @@ input[type=radio].sr-only div.main-menu .sub-menu {
 input[type=radio].sr-only:checked ~ div.main-menu .sub-menu {
   border-color: var(--color-main);
 }
+  .main-menu .sub-menu li > a:hover {
+    -webkit-text-decoration: none !important;
+    text-decoration: none !important;
+  }
   .main-menu .sub-menu .sub-menu{border-radius:var(--br);
     top: -1px;
     right: 100%}
@@ -8017,12 +8021,11 @@ input[type=radio].sr-only:checked ~ div.drawer-background {
 .md\:border-none{border-style:none}
 .md\:p-0{padding:0px}
 .md\:p-14{padding:3.5rem}
-.md\:p-8{padding:2rem}
 .md\:p-4{padding:1rem}
+.md\:p-8{padding:2rem}
 .md\:px-6{padding-left:1.5rem;padding-right:1.5rem}
 .md\:py-0{padding-top:0px;padding-bottom:0px}
 .md\:py-4{padding-top:1rem;padding-bottom:1rem}
-.md\:py-5{padding-top:1.25rem;padding-bottom:1.25rem}
 .md\:pb-16{padding-bottom:4rem}
 .md\:text-2xl{font-size:1.5rem;line-height:2rem}
 .md\:text-2xl\/10{font-size:1.5rem;line-height:2.5rem}
