@@ -1939,7 +1939,7 @@
                     "id": "doted_bg",
                     "type": "boolean",
                     "format": "switch",
-                    "label": "خلفية منقطة",
+                    "label": "خلفية غامقة",
                     "description": null,
                     "labelHTML": null,
                     "icon": "sicon-toggle-off",

@@ -1126,11 +1126,13 @@ select{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/
 .aspect-square{aspect-ratio:1 / 1}
 .\!h-36{height:9rem !important}
 .h-0{height:0px}
+.h-1\/3{height:33.333333%}
 .h-10{height:2.5rem}
 .h-12{height:3rem}
 .h-14{height:3.5rem}
 .h-16{height:4rem}
 .h-2\.5{height:0.625rem}
+.h-2\/3{height:66.666667%}
 .h-20{height:5rem}
 .h-24{height:6rem}
 .h-32{height:8rem}
@@ -6675,7 +6677,6 @@ salla-slider .s-slider-nav-arrow svg:hover{fill:#414042;fill:var(--color-primary
 salla-slider .s-slider-nav-arrow.swiper-button-disabled{opacity:0.7}
 salla-slider .s-slider-nav-arrow.swiper-button-disabled:hover{border-color:var(--base-300)}
 salla-slider .s-slider-nav-arrow.swiper-button-disabled svg{fill:var(--base-300)}
-salla-slider.brutal-reviews-slider .s-slider-container{padding-top:3rem}
 salla-slider.brutal-reviews-slider .s-slider-block__title-nav{display:none}
 @media (min-width: 640px){
 salla-slider.brutal-reviews-slider .s-slider-block__title-nav{display:flex}}
@@ -7956,6 +7957,7 @@ input[type=radio].sr-only:checked ~ div.drawer-background {
 .sm\:gap-8{gap:2rem}
 .sm\:p-1{padding:0.25rem}
 .sm\:p-4{padding:1rem}
+.sm\:p-6{padding:1.5rem}
 .sm\:pb-0{padding-bottom:0px}
 .sm\:pt-20{padding-top:5rem}
 .sm\:text-base{font-size:1rem;line-height:1.5rem}
@@ -8016,6 +8018,7 @@ input[type=radio].sr-only:checked ~ div.drawer-background {
 .md\:p-0{padding:0px}
 .md\:p-14{padding:3.5rem}
 .md\:p-8{padding:2rem}
+.md\:p-4{padding:1rem}
 .md\:px-6{padding-left:1.5rem;padding-right:1.5rem}
 .md\:py-0{padding-top:0px;padding-bottom:0px}
 .md\:py-4{padding-top:1rem;padding-bottom:1rem}

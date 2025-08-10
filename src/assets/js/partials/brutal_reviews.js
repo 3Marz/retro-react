@@ -83,7 +83,33 @@ class BrutalReviews extends HTMLElement {
 			>
 				<div slot="items">
 				${this.reviews.map(review => `
-					<div class="mx-6 flex rounded-neo shadow-neo min-h-80 border-2 border-bc bg-base-50 w-[80%] md:w-1/2 xl:w-1/3 relative">
+					<div class="mx-6 grid rounded-3xl min-h-80 bg-base-50 w-[80%] md:w-1/2 xl:w-1/3 p-4 sm:p-6">
+
+            <div class="flex flex-col w-full h-full gap-4">
+              <div class="h-1/3 flex gap-4 sm:gap-6">
+                <div class="w-20 h-20 md:w-24 md:h-24 rounded-full border border-bc overflow-hidden">
+                  <img class="w-full h-full object-cover" src=${review.avatar} />
+                </div>
+                <div class="h-full flex flex-col justify-center">
+                  <salla-rating-stars value=${review.stars} ></salla-rating-stars>
+                  ${this.hide_names ? `` : `<span class="text-lg">${review.name}</span>`}
+                </div>
+              </div>
+
+              <div class="h-2/3 w-full flex p-1 md:p-4">
+                <p class="text-base text-text-color opacity-80 line-clamp-5">${review.content}</p>
+              </div>
+            </div>
+
+					</div>
+				`).join('\n')}
+				</div>
+			</salla-slider>
+		`
+
+	}
+}
+/*
 						<div class="border-2 rounded-full border-bc w-20 h-20 md:w-24 md:h-24 absolute overflow-hidden -translate-x-1/2 -translate-y-1/2 top-0 left-1/2">
 							<img class="w-full h-full object-cover" src=${review.avatar} />
 						</div>
@@ -101,13 +127,6 @@ class BrutalReviews extends HTMLElement {
 								${this.hide_names ? `` : `<span class="text-lg">${review.name}</span>`}
 							</div>
 						</div>
-					</div>
-				`).join('\n')}
-				</div>
-			</salla-slider>
-		`
-
-	}
-}
+  */
 
 customElements.define('brutal-reviews', BrutalReviews)
