@@ -2268,7 +2268,88 @@
             "title": "مميزات المتجر (ريترو)",
             "icon": "sicon-trophy",
             "path": "home.store-feat-retro",
-            "fields": []
+            "fields": [
+                {
+                    "id": "features",
+                    "type": "collection",
+                    "format": "collection",
+                    "label": "المميزات",
+                    "description": null,
+                    "labelHTML": null,
+                    "item_label": null,
+                    "icon": "sicon-list-add",
+                    "fields": [
+                        {
+                            "id": "features.icon",
+                            "type": "string",
+                            "format": "icon",
+                            "label": "ايقونة الميزة",
+                            "description": null,
+                            "labelHTML": null,
+                            "icon": "sicon-user-circle",
+                            "value": "sicon-store",
+                            "required": false
+                        },
+                        {
+                            "id": "features.title",
+                            "type": "string",
+                            "format": "text",
+                            "label": "العنوان",
+                            "description": null,
+                            "labelHTML": null,
+                            "placeholder": "العنوان هنا....",
+                            "icon": "sicon-format-text-alt",
+                            "value": null,
+                            "multilanguage": true,
+                            "required": true,
+                            "minLength": 6,
+                            "maxLength": 30
+                        },
+                        {
+                            "id": "features.sub_title",
+                            "type": "string",
+                            "format": "textarea",
+                            "label": "الوصف",
+                            "description": null,
+                            "labelHTML": null,
+                            "placeholder": "الوصف هنا...",
+                            "icon": "sicon-typography",
+                            "value": null,
+                            "multilanguage": true,
+                            "required": false,
+                            "minLength": 20,
+                            "maxLength": 255
+                        }
+                    ],
+                    "value": [],
+                    "minLength": 1,
+                    "maxLength": "4"
+                },
+                {
+                    "id": "dark_bg",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "خلفية غامقة",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": true,
+                    "selected": false,
+                    "required": false
+                },
+                {
+                    "id": "top_margin",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "أضافة مسافة بين هذا العنصر والعنصر الذي فوقه",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": true,
+                    "selected": true,
+                    "required": false
+                }
+            ]
         }
     ],
     "support_url": "https://3marz.github.io/brutal-docs/docs/intro",
