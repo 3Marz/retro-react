@@ -2270,6 +2270,30 @@
             "path": "home.store-feat-retro",
             "fields": [
                 {
+                    "id": "dark_bg",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "خلفية غامقة",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": true,
+                    "selected": false,
+                    "required": false
+                },
+                {
+                    "id": "top_margin",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "أضافة مسافة بين هذا العنصر والعنصر الذي فوقه",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": true,
+                    "selected": true,
+                    "required": false
+                },
+                {
                     "id": "features",
                     "type": "collection",
                     "format": "collection",
@@ -2302,8 +2326,8 @@
                             "value": null,
                             "multilanguage": true,
                             "required": true,
-                            "minLength": 6,
-                            "maxLength": 30
+                            "minLength": 1,
+                            "maxLength": 60
                         },
                         {
                             "id": "features.sub_title",
@@ -2317,37 +2341,13 @@
                             "value": null,
                             "multilanguage": true,
                             "required": false,
-                            "minLength": 20,
+                            "minLength": 10,
                             "maxLength": 255
                         }
                     ],
                     "value": [],
                     "minLength": 1,
                     "maxLength": "4"
-                },
-                {
-                    "id": "dark_bg",
-                    "type": "boolean",
-                    "format": "switch",
-                    "label": "خلفية غامقة",
-                    "description": null,
-                    "labelHTML": null,
-                    "icon": "sicon-toggle-off",
-                    "value": true,
-                    "selected": false,
-                    "required": false
-                },
-                {
-                    "id": "top_margin",
-                    "type": "boolean",
-                    "format": "switch",
-                    "label": "أضافة مسافة بين هذا العنصر والعنصر الذي فوقه",
-                    "description": null,
-                    "labelHTML": null,
-                    "icon": "sicon-toggle-off",
-                    "value": true,
-                    "selected": true,
-                    "required": false
                 }
             ]
         }

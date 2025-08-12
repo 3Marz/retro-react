@@ -421,17 +421,17 @@
 
   &--features{
     &__item{
-      @apply cursor-pointer border-2 border-bc shadow-neo hover:shadow-none bg-base-50 duration-300 rounded-neo flex-grow flex flex-col items-center px-4 py-8 md:px-8 text-center;
+      @apply cursor-pointer shadow-neo hover:shadow-none border border-primary bg-base-50 duration-300 rounded-neo flex-grow flex flex-col items-center px-4 py-8 md:px-8 text-center;
 
       &:first-child{
         @apply col-span-2 md:col-span-1;
       }
 
       .feature-icon{
-        @apply transition-all translate-y-0 mb-3 bg-primary w-16 h-16 rounded-full flex items-center justify-center overflow-hidden;
+        @apply transition-all mb-3 border border-primary outline outline-8 s-feat-primary-outline w-16 h-16 rounded-full flex items-center justify-center overflow-hidden;
 
         i{
-          @apply text-primary-reverse text-3xl;
+          @apply text-primary text-3xl;
         }
       }
 
@@ -445,7 +445,7 @@
 
       &:hover {
         .feature-icon {
-          @apply -translate-y-2;
+
         }
       }
     }

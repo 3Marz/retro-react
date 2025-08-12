@@ -130,10 +130,10 @@
 
     }
     .header-is-light & {
-      @apply bg-white;
+      @apply bg-base-50;
     }
     .inner {
-      @apply border-b-2 border-bc;
+      @apply shadow-xl;
       position: fixed;
       top: 0;
       right: 0;
@@ -161,7 +161,7 @@
     }
 
     .sub-menu {
-      @apply rounded-t-none;
+      // @apply rounded-t-none;
     }
 
     .navbar-brand {

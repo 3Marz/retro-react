@@ -6,7 +6,7 @@
 
   &-modal {
     .s-modal-body {
-      @apply border-b-2 ;
+      @apply border-b ;
     }
   }
 
@@ -15,7 +15,7 @@
     &-open {
 
       .s-search-results {
-        @apply mt-4 rounded-md border-2 border-bc shadow-neo;
+        @apply mt-4 rounded-md border border-bc shadow-neo;
       }
 
       .s-search-input {
@@ -40,7 +40,7 @@
   }
   &-no-results{
     .s-search-results {
-      @apply mt-4 rounded-md border-2 border-bc shadow-neo;
+      @apply mt-4 rounded-md border border-bc shadow-neo;
     }
     .s-search-input {
       border-bottom-right-radius: 0.375rem !important;
