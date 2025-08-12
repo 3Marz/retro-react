@@ -376,6 +376,12 @@
   @apply bg-white rounded-md h-36 text-center flex flex-col items-center justify-between text-text-color transition duration-500 hover:shadow-default border border-gray-200;
 }
 
+.s-feat-base-outline {
+  outline-color: color-mix(in srgb, var(--base-100) 20%, transparent);
+}
+.s-feat-primary-outline {
+  outline-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
 
 .s-block {
   @apply mt-8 sm:mt-16;
