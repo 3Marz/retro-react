@@ -13,11 +13,11 @@
 		{% for cat in component.categories %}
 			<a href="{{ cat.url }}" class="w-full cat-entry-br group justify-self-center text-text-color flex flex-col gap-2 p-1 items-center justify-between">
 				
-				<div class="group-hover:scale-105 transition ease-out md:w-24 md:h-24 w-20 h-20 flex justify-center items-center text-xl rounded-full bg-base-50 overflow-hidden">
+				<div class="group-hover:scale-105 transition ease-out md:w-24 md:h-24 w-20 h-20 flex justify-center items-center text-xl rounded-full bg-base-50 overflow-hidden shadow-sm border border-base-200">
 					{% if cat.image %}
 						<img src="{{ cat.image }}" class="w-full transition h-full object-cover" />
 					{% else %}
-						<i class="{{ cat.icon }}"></i>
+						<i class="{{ cat.icon }} text-3xl"></i>
 					{% endif %}
 				</div>	
 

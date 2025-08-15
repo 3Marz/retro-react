@@ -83,7 +83,7 @@ class BrutalReviews extends HTMLElement {
 			>
 				<div slot="items">
 				${this.reviews.map(review => `
-					<div class="mx-6 grid rounded-3xl min-h-80 bg-base-50 w-[80%] md:w-1/2 xl:w-1/3 p-4 sm:p-6">
+					<div class="mx-6 grid rounded-3xl min-h-80 bg-base-50 w-[80%] md:w-1/2 xl:w-1/3 p-4 sm:p-6 shadow-sm border border-base-200">
 
             <div class="flex flex-col w-full h-full gap-4">
               <div class="h-1/3 flex gap-4 sm:gap-6">

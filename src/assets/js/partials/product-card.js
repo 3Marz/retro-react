@@ -169,7 +169,7 @@ class ProductCard extends HTMLElement {
 	render() {
 		this.classList.add('h-full',
       'border',
-      'border-bc',
+      'border-primary',
       'rounded-neo',
       'w-full',
       'flex',
@@ -178,8 +178,8 @@ class ProductCard extends HTMLElement {
       'group',
       'overflow-visible',
       'relative',
-      `${this.fullImage ? 'p-0' : 'sm:p-4'}`,
-      `${this.fullImage ? '' : 'p-2'}`);
+      `${this.fullImage ? 'p-0' : this.minimal || this.horizontal ? 'p-2' : 'sm:p-4'}`,
+      `${this.fullImage ? 'p-0' : 'p-2'}`);
 
 		this.setAttribute('id', this.product.id);
 		!this.horizontal && !this.fullImage && !this.minimal ? this.classList.add('s-product-card-vertical') : '';
