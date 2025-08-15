@@ -94,7 +94,7 @@ class DiscountProductCard extends HTMLElement {
 	}
 
 	render() {
-		this.classList.add('overflow-hidden', 'flex', 'flex-col', 'md:flex-row', 'w-full', 'md:h-96', 'border-2', 'border-bc', 'rounded-neo', 'shadow-neo')
+		this.classList.add('overflow-hidden', 'flex', 'flex-col', 'md:flex-row', 'w-full', 'md:h-96')
 
 		if (!this.product) {
 			this.innerHTML = `
@@ -106,49 +106,51 @@ class DiscountProductCard extends HTMLElement {
 		}
 
 		this.innerHTML = `
-			<a href="${ this.product?.url }" class="w-full h-80 md:h-auto border-b-2 md:border-b-0 md:ltr:border-r-2 md:rtl:border-l-2 border-bc">
+			<a href="${ this.product?.url }" class="w-full h-80 md:h-auto rounded-3xl border border-base-200 shadow-md overflow-hidden">
 				<img
 					class="w-full h-full object-cover"
 					src="${ this.product?.image?.url || this.product?.thumbnail }" 
 				/>
 			</a>
 
-			<div class="w-full h-72 md:h-auto p-3 md:p-0 flex flex-col gap-2 md:gap-3 justify-center items-center">
-				<a href="${ this.product?.url }" class="text-base md:text-lg font-normal hover:underline underline-offset-4">${ this.product?.name }</a>
-				${ this.getProductPrice() }
+			<div class="w-full h-72 md:h-auto flex justify-center items-center">
+        <div class="p-3 bg-base-50 flex flex-col gap-2 md:gap-3 justify-center items-center border border-base-200 shadow-md w-full border-e-0 rounded-s-3xl">
+          <a href="${ this.product?.url }" class="text-base md:text-lg font-normal hover:underline underline-offset-4">${ this.product?.name }</a>
+          ${ this.getProductPrice() }
 
-				${this.product.discount_ends
-					? `
-					<div class="w-full text-center">
-						<salla-count-down class="*:!my-0" size="sm" date="${this.formatDate(this.product.discount_ends)}" boxed="false" labeled=${true}></salla-count-down>
-					</div>
-					`
-				: ``}
+          ${this.product.discount_ends
+            ? `
+            <div class="w-full text-center">
+              <salla-count-down class="*:!my-0" size="sm" date="${this.formatDate(this.product.discount_ends)}" boxed="false" labeled=${true}></salla-count-down>
+            </div>
+            `
+          : ``}
 
-				<div class="flex gap-2 w-5/6">
-					<salla-add-product-button 
-						width="wide"
-						product-id="${this.product.id}"
-						product-status="${this.product.status}"
-						product-type="${this.product.type}"
-					>
-						${this.product.status == 'sale' ?
-							`<i class="text-base sicon-${this.product.type == 'booking' ? 'calendar-time' : 'shopping-bag'}"></i>` : ``
-						}
-						<span>${this.product.add_to_cart_label ? this.product.add_to_cart_label : this.getAddButtonLabel()}</span>
-					</salla-add-product-button>
-					<salla-button
-						size="medium"
-						shape="icon"
-						color="light"
-						name="product-name-${this.product.id}"
-						aria-label="Quick view product"
-						class="no-background"
-						onclick="document.getElementById('quick-view-modal')?.loadProduct(${this.product.id})"
-					>
-						<i class="sicon-eye"></i>
-					</salla-button>
-				</div>
+          <div class="flex gap-2 w-5/6">
+            <salla-add-product-button 
+              width="wide"
+              product-id="${this.product.id}"
+              product-status="${this.product.status}"
+              product-type="${this.product.type}"
+            >
+              ${this.product.status == 'sale' ?
+                `<i class="text-base sicon-${this.product.type == 'booking' ? 'calendar-time' : 'shopping-bag'}"></i>` : ``
+              }
+              <span>${this.product.add_to_cart_label ? this.product.add_to_cart_label : this.getAddButtonLabel()}</span>
+            </salla-add-product-button>
+            <salla-button
+              size="medium"
+              shape="icon"
+              color="light"
+              name="product-name-${this.product.id}"
+              aria-label="Quick view product"
+              class="no-background"
+              onclick="document.getElementById('quick-view-modal')?.loadProduct(${this.product.id})"
+            >
+              <i class="sicon-eye"></i>
+            </salla-button>
+          </div>
+        </div>
 			</div>
 		`
 	}
