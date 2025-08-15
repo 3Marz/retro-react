@@ -94,7 +94,7 @@ class DiscountProductCard extends HTMLElement {
 	}
 
 	render() {
-		this.classList.add('overflow-hidden', 'flex', 'flex-col', 'md:flex-row', 'w-full', 'md:h-96')
+		this.classList.add('flex', 'flex-col', 'md:flex-row', 'w-full', 'md:h-96')
 
 		if (!this.product) {
 			this.innerHTML = `
@@ -113,8 +113,10 @@ class DiscountProductCard extends HTMLElement {
 				/>
 			</a>
 
-			<div class="w-full h-72 md:h-auto flex justify-center items-center">
-        <div class="p-3 bg-base-50 flex flex-col gap-2 md:gap-3 justify-center items-center border border-base-200 shadow-md w-full border-e-0 rounded-s-3xl">
+			<div class="w-full h-72 md:h-auto gap-6 flex md:flex-col justify-center items-start md:items-center">
+				<h2 class="text-lg text-center underline underline-offset-8 md:text-xl font-bold hidden md:block">${ this.offer_title }</h2>
+        <div class="p-3 bg-base-50 flex flex-col gap-2 md:gap-3 justify-center items-center border border-base-200 shadow-md md:w-full w-[90%] 
+            border-t-0 md:border-t md:ltr:border-l-0 md:rtl:border-r-0 rounded-b-3xl md:ltr:rounded-bl-none md:rtl:rounded-br-none md:ltr:rounded-r-3xl md:rtl:rounded-l-3xl">
           <a href="${ this.product?.url }" class="text-base md:text-lg font-normal hover:underline underline-offset-4">${ this.product?.name }</a>
           ${ this.getProductPrice() }
 
@@ -126,7 +128,7 @@ class DiscountProductCard extends HTMLElement {
             `
           : ``}
 
-          <div class="flex gap-2 w-5/6">
+          <div class="flex gap-1 w-5/6">
             <salla-add-product-button 
               width="wide"
               product-id="${this.product.id}"
@@ -141,10 +143,10 @@ class DiscountProductCard extends HTMLElement {
             <salla-button
               size="medium"
               shape="icon"
-              color="light"
+              color="dark"
+              fill="outline"
               name="product-name-${this.product.id}"
               aria-label="Quick view product"
-              class="no-background"
               onclick="document.getElementById('quick-view-modal')?.loadProduct(${this.product.id})"
             >
               <i class="sicon-eye"></i>
