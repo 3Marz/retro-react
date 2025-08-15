@@ -41,6 +41,12 @@ salla-slider{
       @apply hidden sm:flex;
     }
   }
+
+  &.enhanced-slider {
+    .swiper {
+      @apply pb-0;
+    }
+  }
   
   &.details-slider{
     .swiper {

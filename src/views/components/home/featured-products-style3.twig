@@ -23,8 +23,8 @@
                 </div> 
                 <div class="flex-1 grid lg:grid-cols-2 gap-4 sm:gap-8">
                     {% if section.featured_product %}
-                        <custom-salla-product-card product="{{section.featured_product}}" fullImage></custom-salla-product-card>
-                        <div class="grid gap-4 sm:gap-8">
+                        <custom-salla-product-card fullImage product="{{section.featured_product}}"></custom-salla-product-card>
+                        <div class="grid gap-4">
                             {% for product in section.products|slice(0,3) %}
                                 <custom-salla-product-card product="{{product}}" minimal></custom-salla-product-card>
                             {% endfor %}
