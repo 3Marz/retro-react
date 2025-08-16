@@ -215,7 +215,7 @@ class ProductCard extends HTMLElement {
 			<div class="${this.fullImage ? "absolute bottom-0 p-4" : ""} flex flex-grow justify-between w-full flex-col gap-3">
 				<div class="h-full w-full flex flex-col gap-2 ${this.isSpecial ? `lg:gap-4` : ``} px-2 ">
 					<h5 class="${this.isSpecial ? `lg:text-xl` : `text-sm`} font-extralight">
-						<a class="line-clamp-3 hover:underline underline-offset-2 ${this.fullImage ? `text-base-100` : `text-text-color`}" href="${this.product?.url}">${this.product?.name}</a>
+						<a class="hover:underline underline-offset-2 ${this.fullImage ? `text-base-100 line-clamp-2` : `text-text-color line-clamp-3`}" href="${this.product?.url}">${this.product?.name}</a>
 					</h5>
 					${this.isSpecial && this.product?.subtitle ? `
 						<p class="text-sm opacity-80">${this.product?.subtitle}</p>
@@ -237,7 +237,7 @@ class ProductCard extends HTMLElement {
 				<div class="flex gap-1 sm:gap-2 w-full custom-add-to-cart-button">
 					<salla-add-product-button
             width="wide"
-            fill="outline"
+            fill="${this.fullImage ? 'solid' : 'outline'}"
 						class="no-background !rounded-full min-w-0"
 						product-id="${this.product.id}"
 						product-status="${this.product.status}"
@@ -254,11 +254,11 @@ class ProductCard extends HTMLElement {
 					<salla-button
 						size="medium"
 						shape="icon"
-						fill="outline"
+            fill="${this.fullImage ? 'solid' : 'outline'}"
 						color="primary"
 						name="product-name-${this.product.id}"
 						aria-label="Quick view product"
-						class="quick-view-button"
+						class="quick-view-button ${this.minimal ? 'hidden' : ''}"
 						onclick="document.getElementById('quick-view-modal')?.loadProduct(${this.product.id})"
 					>
 						<i class="sicon-eye"></i>
