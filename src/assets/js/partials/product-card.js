@@ -171,13 +171,13 @@ class ProductCard extends HTMLElement {
       'bg-base-100',
       'border',
       'border-primary',
-      'rounded-neo',
+      'rounded-2xl',
       'w-full',
       'flex',
       `${this.minimal || this.horizontal ? "flex-row" : "flex-col"}`,
       'gap-3',
       'group',
-      'overflow-visible',
+      'overflow-hidden',
       'relative',
       `${this.fullImage ? 'p-0' : this.minimal || this.horizontal ? 'p-2' : 'sm:p-4'}`,
       `${this.fullImage ? 'p-0' : 'p-2'}`);
@@ -199,7 +199,7 @@ class ProductCard extends HTMLElement {
 			${this.minimal || this.horizontal ? `` : `
 				${this.getProductBadge()}		
 			`}
-			<div class="group/img ${this.fullImage ? `h-full` : `aspect-square`}  w-full rounded-neo overflow-hidden relative">
+			<div class="group/img ${this.fullImage ? `h-full` : `aspect-square rounded-2xl`}  w-full overflow-hidden relative">
 				<a class="w-full h-full flex items-center justify-center overflow-hidden" href="${this.product?.url}">
 					<img class="${this.fullImage ? 'brightness-75' : ''} group-hover/img:scale-110 transition-transform w-full h-full duration-500 object-${salla.url.is_placeholder(this.product?.image?.url)
 						? 'contain'
