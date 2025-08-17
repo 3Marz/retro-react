@@ -324,7 +324,7 @@
   Main Links Block
 */
 .slide--cat-entry {
-  @apply overflow-hidden relative bg-white bg-center bg-no-repeat rounded-neo aspect-square transition-all text-center flex flex-col items-center justify-center border-2 border-bc;
+  @apply overflow-hidden relative bg-white bg-center bg-no-repeat rounded-neo aspect-square transition-all text-center flex flex-col items-center justify-center border border-base-200 shadow-sm;
   background-size: 100%;
 
   &:hover {

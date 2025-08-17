@@ -2,14 +2,14 @@ salla-slider{
   @apply block;
 
   .s-slider-block__title {
-    @apply min-h-0 justify-end;
+    @apply min-h-0 justify-between;
     &:has(.s-slider-block__title-right) {
       @apply min-h-10;
     }
     &-right {
-      @apply px-0 absolute w-full text-center pointer-events-none;
+      @apply px-0 text-center pointer-events-none;
       h2 {
-        @apply text-xl underline underline-offset-8 font-bold px-0;
+        @apply text-2xl font-bold px-0;
       }
     }
   }

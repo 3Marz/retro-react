@@ -1,6 +1,6 @@
 
 .store-footer {
-  @apply relative bg-bc text-base-100 mt-8 sm:mt-16;
+  @apply relative bg-primary-d text-base-100 mt-8 sm:mt-16;
 
   salla-apps-icons {
     @apply text-center;
@@ -41,7 +41,7 @@
   }
 
   &__inner{
-    @apply bg-bc py-8 lg:py-16 border-b border-dashed border-b-base-100;
+    @apply bg-primary-d py-8 lg:py-16 border-b border-primary;
   }  
 
   h3{
@@ -53,7 +53,7 @@
   }
 
   .contact-social{
-    @apply mt-5 pt-5 border-t border-base-100;
+    @apply mt-5 pt-5 border-t border-primary;
 
     ul {
       @apply mb-0;
@@ -68,15 +68,15 @@
     }
 
     .store-footer__inner {
-      @apply bg-base-50 border-b-bc;
+      @apply bg-base-50 border-b-base-200;
     }
 
     .social-link {
-      @apply border-bc;
+      @apply border-base-200;
     }
 
     .contact-social{
-      @apply border-bc;
+      @apply border-base-200;
     }
 
     .btn--rounded-gray {

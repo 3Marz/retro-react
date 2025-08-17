@@ -168,6 +168,7 @@ class ProductCard extends HTMLElement {
 
 	render() {
 		this.classList.add('h-full',
+      'bg-base-100',
       'border',
       'border-primary',
       'rounded-neo',

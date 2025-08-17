@@ -1060,18 +1060,6 @@
                     "required": false
                 },
                 {
-                    "id": "border_color",
-                    "type": "string",
-                    "format": "color",
-                    "inputType": "color",
-                    "label": "لون الحافة",
-                    "description": null,
-                    "labelHTML": null,
-                    "icon": "sicon-format-fill",
-                    "value": "#510000",
-                    "required": false
-                },
-                {
                     "id": "text_color",
                     "type": "string",
                     "format": "color",
