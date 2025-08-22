@@ -986,10 +986,9 @@
         },
         {
             "key": "478a5c1b-8ab0-4869-b3c1-d5d9d5e5a90c",
-            "title": "نص متحرك (بروتال)",
+            "title": "نص متحرك (ريترو)",
             "icon": "sicon-caret-left-double",
             "path": "home.marquee",
-            "image": "https://a.top4top.io/p_3399yez9f6.png",
             "fields": [
                 {
                     "id": "moving_text",
