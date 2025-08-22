@@ -1560,10 +1560,9 @@
         },
         {
             "key": "629fff08-7693-483d-a2df-bf90f991efcc",
-            "title": "آراء العملاء (بروتال)",
+            "title": "آراء العملاء (ريترو)",
             "icon": "sicon-chat-person",
             "path": "home.brutal_testimonials",
-            "image": "https://c.top4top.io/p_3399ci7nz8.png",
             "fields": [
                 {
                     "id": "title",
