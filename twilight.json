@@ -1793,10 +1793,9 @@
         },
         {
             "key": "575b1985-c2e0-422b-b4ba-7f76fbf22f58",
-            "title": "إحصائيات (بروتال)",
+            "title": "إحصائيات (ريترو)",
             "icon": "sicon-graph-line",
             "path": "home.stats",
-            "image": "https://e.top4top.io/p_33997zpti10.png",
             "fields": [
                 {
                     "id": "stats",
