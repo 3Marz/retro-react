@@ -1494,16 +1494,15 @@
         },
         {
             "key": "d8a33b89-3f21-4d96-964f-cbc2dd9dec9f",
-            "title": "منتجات بعروض (بروتال)",
+            "title": "منتجات بعروض (ريترو)",
             "icon": "sicon-percentage",
             "path": "home.offers-products",
-            "image": "https://b.top4top.io/p_3399tk8wp7.png",
             "fields": [
                 {
                     "type": "static",
                     "format": "description",
                     "id": "with-bg",
-                    "value": "<div style='padding-top:10px;margin-bottom:30px;border:1px solid #ebebeb;border-radius:5px;text-align:center;overflow:hidden'><h6 style='margin-bottom:10px'>معاينة العنصر</h6><img class='w-full' src='https://j.top4top.io/p_3400m3acx1.png'></div>"
+                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://j.top4top.io/p_3400m3acx1.png'></div>"
                 },
                 {
                     "type": "static",
