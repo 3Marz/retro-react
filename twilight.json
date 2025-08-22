@@ -941,10 +941,9 @@
         },
         {
             "key": "25f6cf26-a53f-4954-9b32-739b311b32c7",
-            "title": "الماركات التجارية (بروتال)",
+            "title": "الماركات التجارية (ريترو)",
             "icon": "sicon-award-ribbon",
             "path": "home.brands",
-            "image": "https://i.top4top.io/p_3399d4ady2.png",
             "fields": [
                 {
                     "type": "static",
