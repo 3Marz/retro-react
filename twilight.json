@@ -1870,10 +1870,9 @@
         },
         {
             "key": "b134ede8-7102-4556-bbe1-e870f0139220",
-            "title": "فاصل (بروتال)",
+            "title": "فاصل (ريترو)",
             "icon": "sicon-hr",
             "path": "home.separator",
-            "image": "https://d.top4top.io/p_33998l3fy9.png",
             "fields": [
                 {
                     "id": "theme_colors",
