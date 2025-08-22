@@ -1108,16 +1108,15 @@
         },
         {
             "key": "6eae83e4-10f8-4c9d-b60f-4606d801b14e",
-            "title": "صور مربعة (بروتال)",
+            "title": "صور مربعة (ريترو)",
             "icon": "sicon-images",
             "path": "home.square-banner-brutal",
-            "image": "https://g.top4top.io/p_3399hrd0i4.png",
             "fields": [
                 {
                     "type": "static",
                     "format": "description",
                     "id": "with-bg",
-                    "value": "<div style='padding-top:10px;margin-bottom:30px;border:1px solid #ebebeb;border-radius:5px;text-align:center;overflow:hidden'><h6 style='margin-bottom:10px'>معاينة العنصر</h6><img class='w-full' src='https://g.top4top.io/p_3399hrd0i4.png'></div>"
+                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://g.top4top.io/p_3399hrd0i4.png'></div>"
                 },
                 {
                     "id": "banners",
@@ -1127,36 +1126,36 @@
                     "minLength": 6,
                     "maxLength": 6,
                     "label": "قائمة الصور",
-                    "item_label": "صورة ",
+                    "item_label": "صورة",
                     "value": [
                         {
                             "banners.image": "https://cdn.salla.sa/mQgZlG/pzOCEw10wCfXeVSpKnL0Ifd1O9ZkTfnZ17RkE14R.jpg",
-                            "banners.url": "",
+                            "banners.url": null,
                             "banners.title": "تصفَّح حسب التصنيف"
                         },
                         {
                             "banners.image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
-                            "banners.url": "",
+                            "banners.url": null,
                             "banners.title": "تصفَّح حسب التصنيف"
                         },
                         {
                             "banners.image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
-                            "banners.url": "",
+                            "banners.url": null,
                             "banners.title": "تصفَّح حسب التصنيف"
                         },
                         {
                             "banners.image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
-                            "banners.url": "",
+                            "banners.url": null,
                             "banners.title": "تصفَّح حسب التصنيف"
                         },
                         {
                             "banners.image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
-                            "banners.url": "",
+                            "banners.url": null,
                             "banners.title": "تصفَّح حسب التصنيف"
                         },
                         {
                             "banners.image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
-                            "banners.url": "",
+                            "banners.url": null,
                             "banners.title": "تصفَّح حسب التصنيف"
                         }
                     ],
@@ -1169,7 +1168,7 @@
                             "id": "banners.image",
                             "format": "image",
                             "required": true,
-                            "placeholder": "",
+                            "placeholder": null,
                             "description": "* المقاس المناسب للصورة هو 640×427 بكسل",
                             "settings": {
                                 "height": 427,
@@ -1182,7 +1181,7 @@
                             "label": "الرابط",
                             "id": "banners.url",
                             "value": null,
-                            "description": "",
+                            "description": null,
                             "required": false,
                             "format": "variable-list",
                             "searchable": true,
