@@ -1263,10 +1263,9 @@
         },
         {
             "key": "d6a9fe9f-9fdf-46ac-8663-ceaca83e40af",
-            "title": "أسئلة شائعة (بروتال)",
+            "title": "أسئلة شائعة (ريترو)",
             "icon": "sicon-help",
             "path": "home.questions",
-            "image": "https://j.top4top.io/p_3399wkhgt3.png",
             "fields": [
                 {
                     "id": "title",
