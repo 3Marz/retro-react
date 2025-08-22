@@ -1659,16 +1659,15 @@
         },
         {
             "key": "a899e36e-fa56-4cef-8eb8-3a011d5679ae",
-            "title": "نص مع زر (بروتال)",
+            "title": "نص مع زر (ريترو)",
             "icon": "sicon-align-center",
             "path": "home.text_and_button",
-            "image": "https://d.top4top.io/p_3399wtv8q1.png",
             "fields": [
                 {
                     "type": "static",
                     "format": "description",
                     "id": "with-bg",
-                    "value": "<div style='padding-top:10px;margin-bottom:30px;border:1px solid #ebebeb;border-radius:5px;text-align:center;overflow:hidden'><h6 style='margin-bottom:10px'>معاينة العنصر</h6><img class='w-full' src='https://d.top4top.io/p_3399wtv8q1.png'></div>"
+                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://d.top4top.io/p_3399wtv8q1.png'></div>"
                 },
                 {
                     "id": "title",
