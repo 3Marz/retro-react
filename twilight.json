@@ -1072,10 +1072,9 @@
         },
         {
             "key": "4db147de-aef1-4d88-b601-1d552cafc841",
-            "title": "تصنيفات مميزة  (بروتال)",
+            "title": "تصنيفات مميزة  (ريترو)",
             "icon": "sicon-ellipsis-filled",
             "path": "home.categories",
-            "image": "https://h.top4top.io/p_3399akfyu1.png",
             "fields": [
                 {
                     "id": "title",
