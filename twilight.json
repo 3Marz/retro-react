@@ -386,10 +386,9 @@
     "components": [
         {
             "key": "186b3f4f-25cf-4d3c-abca-cef7eed6f0ab",
-            "title": "صور متحركة (بروتال)",
+            "title": "صور متحركة (ريترو)",
             "icon": "sicon-image-carousel",
             "path": "home.enhanced-slider",
-            "image": "https://l.top4top.io/p_3399ehf5o5.png",
             "fields": [
                 {
                     "type": "static",
