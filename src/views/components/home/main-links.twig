@@ -26,7 +26,7 @@
                     <div class="swiper-slide w-1/3 sm:w-1/4 lg:w-[16%]">
                         <a href="{{ cat.url }}" class="slide--cat-entry [--text-color:var(--base-100);]" style="{{ cat.image ? "background-image: url(#{cat.image})" : "" }}">
 
-							<div class="bg-bc opacity-45 w-full h-full"></div>
+							<div class="bg-primary-d opacity-45 w-full h-full"></div>
 
 							<div class="absolute w-full h-full flex flex-col justify-center items-center text-sm sm:text-base lg:text-lg text-base-50 *:drop-shadow">
 								{% if not cat.image %}
@@ -44,10 +44,10 @@
                 {% for link in component.links %}
                   {% if link.title %}
                     <div class="swiper-slide w-1/3 sm:w-1/4 lg:w-[16%]">
-                        <a href="{{ link.url }}" class="slide--cat-entry text-sm sm:text-base lg:text-lg [--text-color:var(--bc-light);]">
+                        <a href="{{ link.url }}" class="slide--cat-entry text-sm sm:text-base lg:text-lg">
                             <i class="{{ link.icon }} mb-1 lg:mb-3"></i>
 							<div class="text-center px-2">
-								<span class="after:!bg-bc text-xs sm:text-sm md:text-base lg:text-lg">{{ link.title }}</span>
+								<span class="after:bg-text-color text-xs sm:text-sm md:text-base lg:text-lg">{{ link.title }}</span>
 							</div>
                         </a>
                     </div>

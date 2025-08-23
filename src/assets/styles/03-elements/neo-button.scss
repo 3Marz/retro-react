@@ -43,7 +43,7 @@ salla-add-product-button {
   &-light-outline{
     @apply text-light !border-light hover:bg-light hover:text-black;   
     &:hover {
-      border-color: var(--bc) !important;
+      border-color: var(--color-primary-light) !important;
     }
   }
   &-gray-outline{

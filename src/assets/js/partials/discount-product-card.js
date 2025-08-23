@@ -99,7 +99,7 @@ class DiscountProductCard extends HTMLElement {
 		if (!this.product) {
 			this.innerHTML = `
 				<div class="w-full h-full flex justify-center items-center p-5 md:p-0">
-					<span class="w-10 h-10 rounded-full border-4 border-b-bc border-base-300 animate-spin"></span>
+					<span class="w-10 h-10 rounded-full border-4 border-b-primary border-base-300 animate-spin"></span>
 				</div>
 			`
 			return

@@ -248,7 +248,7 @@ salla-user-menu{
 
   }
   &-dropdown{
-    @apply border-2 border-b-0 md:border-b-2 border-bc rounded-b-none rounded-t-neo md:rounded-t-neo md:rounded-b-neo;
+    @apply border border-b-0 md:border-b border-base-200 rounded-b-none rounded-t-neo md:rounded-t-neo md:rounded-b-neo;
     &-header{
       img{
 

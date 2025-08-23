@@ -30,10 +30,10 @@
 }
 
 .brand-item {
-  @apply flex justify-center items-center bg-transparent transition hover:opacity-95 bg-cover h-20 sm:h-24 md:h-32 text-white text-center p-3 sm:p-4 md:p-8 rounded-md overflow-hidden relative;
+  @apply duration-300 flex justify-center items-center bg-transparent transition bg-cover h-20 sm:h-24 md:h-32 text-white text-center p-3 sm:p-4 md:p-8 rounded-md overflow-hidden relative;
 
   &:hover {
-    filter: drop-shadow(var(--x-shadow-offset) var(--y-shadow-offset) var(--bc));
+    @apply scale-105 drop-shadow-md;
   }
 
   .index & {

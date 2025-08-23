@@ -15,7 +15,7 @@
     &-open {
 
       .s-search-results {
-        @apply mt-4 rounded-md border border-bc shadow-neo;
+        @apply mt-4 rounded-md border border-base-200;
       }
 
       .s-search-input {
@@ -40,7 +40,7 @@
   }
   &-no-results{
     .s-search-results {
-      @apply mt-4 rounded-md border border-bc shadow-neo;
+      @apply mt-4 rounded-md border border-base-200 shadow-neo;
     }
     .s-search-input {
       border-bottom-right-radius: 0.375rem !important;
