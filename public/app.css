@@ -5147,7 +5147,7 @@ salla-modal:not(.hydrated) {
 .dots-bg.profile-header .breadcrumbs .s-breadcrumb-arrow svg,
 .dots-bg.profile-header .breadcrumbs a,
 .dots-bg.profile-header .breadcrumbs span,
-.dots-bg.profile-header .breadcrumbs .arrow{background-color:var(--base-100);fill:var(--bc);color:var(--text-color);opacity:1}
+.dots-bg.profile-header .breadcrumbs .arrow{background-color:var(--base-100);fill:var(--text-color);color:var(--text-color);opacity:1}
 .badge{display:inline-flex;height:1.25rem;min-width:20px;align-items:center;justify-content:center;border-radius:9999px;padding:0.25rem;font-size:0.75rem;line-height:1rem}
 .badge--red{--tw-bg-opacity:1;background-color:rgba(248, 113, 113, 1);background-color:rgba(248, 113, 113, var(--tw-bg-opacity, 1));--tw-text-opacity:1;color:rgba(255, 255, 255, 1);color:rgba(255, 255, 255, var(--tw-text-opacity, 1))}
 .copy-icon{font-size:0.75rem;line-height:1rem}
@@ -6074,10 +6074,7 @@ input[type=radio].sr-only:checked ~ div.main-menu .sub-menu {
 .mobile-menu{display:none}}
   .mm-ocd__content {
     overflow-y: auto;
-    border-color:var(--bc);
   }
-  .mm-ocd__content:where([dir="ltr"], [dir="ltr"] *){border-right-width:2px}
-  .mm-ocd__content:where([dir="rtl"], [dir="rtl"] *){border-left-width:2px}
   .mm-ocd-opened .mobile-menu {
     display: block;
   }
@@ -6096,14 +6093,12 @@ input[type=radio].sr-only:checked ~ div.main-menu .sub-menu {
     background: #ffffff;
   }
   .mm-spn ul.main-menu li:before{height:0.5rem;width:0.5rem}
-  .mm-spn.mm-spn--navbar ul{background-color:var(--base-100)}
+  .mm-spn.mm-spn--navbar ul{background-color:#414042;background-color:var(--color-primary)}
   .mm-spn.mm-spn--navbar:after {
     height: var(--navbar-height) !important;
   }
   .mm-spn.mm-spn--navbar:after {
     z-index:2;
-    border-bottom-width:2px;
-    border-color:var(--bc);
     background-color:#414042;
     background-color:var(--color-primary);
     text-align:left;
@@ -6132,9 +6127,7 @@ input[type=radio].sr-only:checked ~ div.main-menu .sub-menu {
     right: var(--mm-spn-item-indent);
     left: auto;
   }
-  .mm-spn li {
-    background: var(--base-100);
-  }
+  .mm-spn li{font-weight:100;color:var(--base-100)}
   .mm-spn li a,
   .mm-spn li > span {
     padding: 18px;
@@ -6146,6 +6139,7 @@ input[type=radio].sr-only:checked ~ div.main-menu .sub-menu {
   .mm-spn li a span {
     padding: 0;
   }
+  .mm-spn li:before{color:var(--base-100);opacity:1}
   [dir=rtl] .mm-spn li:before {
     width: 6px;
     height: 6px;
@@ -6160,10 +6154,7 @@ input[type=radio].sr-only:checked ~ div.main-menu .sub-menu {
     border-top: none;
   }
   .mm-spn li:after {
-    width: 100%;
-    border-color: var(--base-300);
-    border-style: dashed;
-    opacity: 1;
+    border-style: none;
   }
 }
 .dropdown__trigger{height:2.5rem;width:2.5rem;overflow:hidden;border-radius:9999px;font-weight:500}
@@ -7166,7 +7157,13 @@ input[type=radio].sr-only:checked ~ div#offer-corner-badge {
 .cart-options salla-product-options .s-product-options-multiple-options-wrapper{display:block !important}
 salla-quantity-input[max="1"] input{pointer-events:none;opacity:0.5}
 salla-quantity-input[max="1"] .s-quantity-input-button{cursor:not-allowed}
-salla-count-down[boxed=true] .s-count-down-item{border-radius:var(--br);border-width:1px;border-color:var(--bc);background-color:var(--base-50);--tw-shadow:var(--neo-shadow);--tw-shadow-colored:var(--neo-shadow);box-shadow:0 0 rgba(0,0,0,0), 0 0 rgba(0,0,0,0), var(--tw-shadow);box-shadow:var(--tw-ring-offset-shadow, 0 0 rgba(0,0,0,0)), var(--tw-ring-shadow, 0 0 rgba(0,0,0,0)), var(--tw-shadow)}
+salla-count-down .s-count-down-item-value{color:#414042;color:var(--color-primary)}
+salla-count-down .s-count-down-item-label{color:#414042;color:var(--color-primary)}
+salla-count-down .s-count-down-item::after {
+  color: #414042 !important;
+  color: var(--color-primary) !important;
+}
+salla-count-down[boxed=true] .s-count-down-item{border-radius:1rem;background-color:var(--base-50)}
 salla-count-down[boxed=true] .s-count-down-item-value{color:var(--bc-dark)}
 salla-count-down[boxed=true] .s-count-down-item-label{color:var(--text-color);opacity:1}
 .brands-nav{display:flex;flex-wrap:wrap;justify-content:center}

@@ -507,9 +507,22 @@ salla-quantity-input[max='1']{
 // count down
 salla-count-down {
 
+  .s-count-down-item {
+    &-value {
+      @apply text-primary;
+    }
+
+    &-label {
+      @apply text-primary;
+    }
+    &::after {
+      color: var(--color-primary) !important;
+    }
+  }
+
   &[boxed="true"] {
     .s-count-down-item {
-      @apply bg-base-50 border border-bc shadow-neo rounded-neo;
+      @apply bg-base-50 rounded-2xl;
 
       &-value {
         @apply text-[var(--bc-dark)];
