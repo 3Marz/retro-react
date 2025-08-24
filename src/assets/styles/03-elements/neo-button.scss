@@ -1,6 +1,7 @@
 
 .s-social-share-btn {
   &.s-button-element {
+    background: transparent;
     border-color: var(--my-gray) !important;
     color: var(--my-gray) !important;
     &:hover {

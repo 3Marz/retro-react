@@ -18,7 +18,7 @@ salla-gifting {
 
 // Wishlist Product entry
 .product-entry {
-  @apply h-full transition-shadow duration-300 bg-white rounded-neo justify-between flex relative border border-bc;
+  @apply h-full transition-shadow duration-300 bg-base-50 rounded-neo justify-between flex relative border border-base-200;
 
   &--wishlist {
     @apply justify-between p-4 flex-col sm:flex-row;
@@ -51,7 +51,7 @@ salla-gifting {
   }
 
   &-item-avatar-img {
-    @apply border border-bc;
+    @apply border border-base-200;
   }
 
   &-product {
@@ -180,7 +180,7 @@ salla-gifting {
     }
 
     .sticky-product-bar{
-      @apply border-t border-x-0 border-b-0 rounded-t-neo rounded-b-none border-bc flex flex-wrap flex-col gap-2.5 sm:gap-4 fixed z-[2] bottom-0 left-0 p-3 w-full justify-between items-center shadow-[-1px_-2px_9px_0_rgba(0,0,0,0.05)] transition duration-700 delay-500 translate-y-100 opacity-0 ease-elastic;
+      @apply border-t border-x-0 border-b-0 rounded-t-neo rounded-b-none border-base-200 flex flex-wrap flex-col gap-2.5 sm:gap-4 fixed z-[2] bottom-0 left-0 p-3 w-full justify-between items-center shadow-[-1px_-2px_9px_0_rgba(0,0,0,0.05)] transition duration-700 delay-500 translate-y-100 opacity-0 ease-elastic;
 
       &__quantity,
       salla-add-product-button{
@@ -525,11 +525,11 @@ salla-count-down {
       @apply bg-base-50 rounded-2xl;
 
       &-value {
-        @apply text-[var(--bc-dark)];
+        @apply text-primary;
       }
 
       &-label {
-        @apply text-text-color opacity-100;
+        @apply text-primary opacity-100;
       }
     }
   }

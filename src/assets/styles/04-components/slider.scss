@@ -76,12 +76,12 @@ salla-slider{
       }
     }
     .s-slider-nav-arrow {
-      @apply border !border-solid border-bc hover:border-primary !bg-base-50 transition-all !shadow-neo;
+      @apply transition-all hover:scale-110 !border-none shadow-lg;
       svg {
-        @apply fill-bc hover:fill-primary;
+        @apply fill-text-color hover:fill-primary;
       }
       &.swiper-button-disabled {
-        @apply opacity-70 border-base-200 !shadow-none;
+        @apply opacity-70;
         svg {
           @apply fill-base-200;
         }

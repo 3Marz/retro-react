@@ -200,6 +200,16 @@
                     <small class="color-grey">{{ trans('pages.products.tax_included') }}</small>
                 {% endif %}
 
+                {% if product.tags|length and theme.settings.get('show_tags', true) %}
+                    <div class="mb-5 space-x-2 rtl:space-x-reverse">
+                        {% for tag in product.tags %}
+                            <a href="{{ tag.url }}"
+                               class="py-1 px-2 transition-all border hover:bg-base-200 border-base-200 text-text-color rounded-full text-xs">{{ tag.name }}
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
                 <section class="total-price-container flex bg-transparent">
                     <div class="w-full">
 
@@ -220,34 +230,26 @@
                     </div>
                 </section>
 
-                    <div class="flex rtl:space-x-reverse space-x-1 mt-3">
-                        <salla-social-share class="inline-flex mb-3" aria-label="social share"></salla-social-share>
+                <div class="flex rtl:space-x-reverse space-x-1 mt-3">
+                    <salla-social-share class="inline-flex mb-3" aria-label="social share"></salla-social-share>
 
-                        <salla-button
-                                class="btn--wishlist animated"
-                                data-id="{{ product.id }}"
-                                onclick="salla.wishlist.toggle({{ product.id }})"
-                                shape="icon"
-                                fill="outline"
-                                color="gray"
-                  aria-label="add to wishlist">
-                            <i class="sicon-heart"></i>
-                        </salla-button>
-                    </div>
+                    <salla-button
+                            class="btn--wishlist animated"
+                            data-id="{{ product.id }}"
+                            onclick="salla.wishlist.toggle({{ product.id }})"
+                            shape="icon"
+                            fill="outline"
+                            color="gray"
+              aria-label="add to wishlist">
+                        <i class="sicon-heart"></i>
+                    </salla-button>
+                </div>
 
-                {% if product.tags|length and theme.settings.get('show_tags', true) %}
-                    <div class="mb-5 space-x-2 rtl:space-x-reverse">
-                        {% for tag in product.tags %}
-                            <a href="{{ tag.url }}"
-                               class="py-1 px-2 hover:shadow-neo transition-all border hover:bg-base-200 border-bc text-text-color rounded-full text-xs">{{ tag.name }}
-                            </a>
-                        {% endfor %}
-                    </div>
-                {% endif %}
-
-                <div class="bg-base-50 border border-base-200 shadow-sm rounded-3xl p-1 sm:p-5 overflow-scroll">
-                    <div class="product__description p-2 px-5 sm:p-1 leading-7 mb-3">
-                        {% set product_desc = product.description|replace({"&nbsp;":"\n"}) %}
+                
+                {% set product_desc = product.description|replace({"&nbsp;":"\n"}) %}
+                {% if product_desc|length > 0 %}
+                <div class="bg-base-50 border border-base-200 md:p-3 sm:p-2 p-1 shadow-sm rounded-2xl overflow-scroll mx-2 mb-2">
+                    <div class="product__description leading-7">
                         {% if product.has_read_more %}
                             <article class="article article--main relative leading-8 overflow-hidden transition-all max-h-0 duration-300 py-4"
                                 id="more-content" style="max-height:5.25rem">
@@ -265,6 +267,7 @@
                         {% endif %}
                     </div>
                 </div>
+                {% endif %}
 
                 {% if product.sold_quantity or product.can_show_remained_quantity %}
                     <div class="py-2.5 mb-5 rounded-md inline-flex text-sm">
@@ -294,9 +297,6 @@
                 {% endif %}
                 {% hook 'product:single.description' %}
 
-
-                <div class="w-full border-b border-base-200"></div>
-
                 <form class="form product-form" enctype="multipart/form-data" method="post"
                       onsubmit="return salla.form.onSubmit('cart.addItem', event)" >
                     <input type="hidden" name="id" value="{{ product.id }}">
@@ -307,6 +307,7 @@
 
                     {% hook 'product:single.form.end' %}
 
+                    <div class="w-full border-b border-base-200"></div>
 
                     <section class="w-full">
 
@@ -370,7 +371,7 @@
                     </section>
 
                     {% if product.is_giftable %}
-						<div class="mt-5 rounded-neo bg-white border border-bc">
+						<div class="mt-5 rounded-neo bg-white border border-base-200">
 							<salla-gifting class="" widget-subtitle="{{ gifting_intro }}" product-id="{{ product.id }}" {{ product.is_require_shipping ? 'physical-products' : ''  }}></salla-gifting>
 						</div>
                     {% endif %}
