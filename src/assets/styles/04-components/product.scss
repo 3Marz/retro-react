@@ -326,7 +326,7 @@ salla-gifting {
       }
 
       &-price {
-        @apply font-normal text-lg;
+        @apply font-light text-base sm:text-lg;
       }
 
       &-content {
@@ -443,7 +443,7 @@ salla-gifting {
   @apply items-center flex gap-1;
 
   h4{
-    @apply text-lg text-text-color #{!important};
+    @apply text-base sm:text-lg text-text-color #{!important};
   }
 
   span{

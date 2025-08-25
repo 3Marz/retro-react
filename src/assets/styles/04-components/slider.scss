@@ -15,14 +15,14 @@ salla-slider{
   }
 
   .s-slider-nav-arrow {
-    @apply border !border-solid border-base-300 hover:border-primary !bg-base-100 transition-all !shadow-none;
+    @apply transition-all hover:scale-110 !border-none shadow-lg !bg-base-100;
     svg {
-      @apply fill-base-300 hover:fill-primary;
+      @apply fill-text-color hover:fill-primary;
     }
     &.swiper-button-disabled {
-      @apply opacity-70 hover:border-base-300;
+      @apply opacity-70;
       svg {
-        @apply fill-base-300;
+        @apply fill-base-200;
       }
     }
   }

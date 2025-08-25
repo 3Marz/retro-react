@@ -54,7 +54,7 @@
 // Icons
 .s-placeholder-icon,
 .s-products-list-placeholder span svg {
-  fill: var(--bc) !important;
+  fill: var(--color-primary) !important;
 }
 .s-products-list-placeholder {
   span {
@@ -62,7 +62,7 @@
   }
 
   p {
-    @apply text-[var(--bc-light)] pt-0;
+    @apply text-text-color pt-0;
   }
 }
 
@@ -96,7 +96,7 @@
 * thank you page 
 */
 .thankyou-block{
-  @apply border-2 border-bc duration-500 hover:shadow-neo flex-1 bg-base-50 p-8 rounded-neo mb-6 md:mb-8 flex flex-col items-center justify-center;
+  @apply border border-base-200 duration-500 hover:shadow-neo flex-1 bg-base-50 p-8 rounded-neo mb-6 md:mb-8 flex flex-col items-center justify-center;
 
   &.sent{
     @apply text-green-500 font-bold;

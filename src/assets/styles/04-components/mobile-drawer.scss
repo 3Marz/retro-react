@@ -19,7 +19,7 @@
 }
 
 .drawer-content {
-  @apply absolute end-0 bg-white border-s-2 h-full transition-transform border-t-2 p-3 border-bc;
+  @apply absolute end-0 bg-white border-s-2 h-full transition-transform border-t-2 p-3;
   transform: translate(100%);
   // animation: slideIn 0.5s reverse;
 }

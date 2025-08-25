@@ -1,11 +1,7 @@
 
 .ticket {
 
-  filter: drop-shadow(1px 0px var(--bc))
-          drop-shadow(-1px 0px var(--bc))
-          drop-shadow(0px 1px var(--bc))
-          drop-shadow(0px -1px var(--bc));
-  
+ 
 }
 
 .ticket::before, .ticket::after {
