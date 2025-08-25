@@ -283,13 +283,18 @@ salla-modal {
 
 // Dots Background
 .dots-bg {
-  background-image: radial-gradient(
-      circle at center,
-      var(--base-300) 0.1rem,
-      var(--base-100) 0
-    ), radial-gradient(circle at center, var(--base-300) 0.1rem, var(--base-100) 0);
-  background-size: 0.8rem 0.8rem;
-  background-position: 0 0, 0.4rem 0.4rem;
+
+  --s: 51px; /* control the size*/
+  --c1: var(--base-200);
+  --c2: var(--base-100);
+    
+  --_l:#0000 43.75%,var(--c1) 0 56.25%,#0000 0;
+  --_s:calc(var(--s)/-4) calc(var(--s)/-4)/
+       calc(var(--s)*2)  calc(var(--s)*2);
+  background:
+    linear-gradient(-45deg,var(--_l)) var(--_s),
+    linear-gradient( 45deg,var(--_l)) var(--_s),
+    conic-gradient(var(--c2) 75%,var(--c1) 0) 0 0/var(--s) var(--s);
 
   &.profile-header{
     .breadcrumbs {
@@ -298,7 +303,7 @@ salla-modal {
       a,
       span,
       .arrow {
-        @apply fill-text-color opacity-100 text-text-color bg-base-100;
+        @apply fill-text-color opacity-100 text-text-color drop-shadow-xl;
       }
     }
   }
@@ -313,7 +318,6 @@ salla-modal {
   //       a,
   //       span,
   //       .arrow {
-  //         @apply fill-bc opacity-100 text-text-color bg-transparent;
   //       }
   //     }
   //   }

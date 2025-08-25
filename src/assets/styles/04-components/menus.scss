@@ -31,7 +31,7 @@
         //   left: 0;
         //   width: 100%;
         //   height: 1px;
-        //   background-color: var(--bc);
+        //   background-color: var(--);
         //   opacity: 0;
         //   transition: opacity 300ms, transform 300ms;
         // }
@@ -82,7 +82,7 @@
     }
 
     .sub-menu {
-      @apply z-20 transition duration-300 opacity-0 invisible absolute bg-primary -translate-y-7 rounded-b-neo rounded-t-neo border border-primary-l text-base-50 shadow-2xl;
+      @apply z-20 transition duration-300 opacity-0 invisible absolute bg-base-100 -translate-y-7 rounded-b-neo rounded-t-neo border border-base-200 text-text-color shadow-2xl;
 
       li > a {
 

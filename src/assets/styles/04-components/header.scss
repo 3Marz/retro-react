@@ -100,6 +100,10 @@
     .s-user-menu-trigger-avatar {
       @apply border-base-50;
     }
+
+    .sub-menu {
+      @apply bg-primary border-primary-l text-base-50;
+    }
   }
 }
 
@@ -157,7 +161,7 @@
     }
 
     .s-user-menu-dropdown {
-      @apply md:rounded-t-none;
+      // @apply md:rounded-t-none;
     }
 
     .sub-menu {
@@ -228,7 +232,7 @@ salla-user-menu{
   &-trigger{
     @apply bg-transparent py-0 transition hover:-translate-y-1;
     &-avatar{
-      @apply w-7 h-7 !border-2 border-text-color;
+      @apply w-7 h-7;
     }
     &-content{
 
