@@ -425,7 +425,7 @@
 
   &--features{
     &__item{
-      @apply cursor-pointer shadow-neo hover:shadow-none border border-primary bg-base-50 duration-300 rounded-neo flex-grow flex flex-col items-center px-4 py-8 md:px-8 text-center;
+      @apply cursor-pointer shadow-md hover:shadow-none border border-primary bg-base-50 duration-300 rounded-neo flex-grow flex flex-col items-center px-4 py-8 md:px-8 text-center;
 
       &:first-child{
         @apply col-span-2 md:col-span-1;

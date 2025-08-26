@@ -119,10 +119,10 @@
 
                     <salla-infinite-scroll class="grid md:grid-cols-2 gap-2.5 md:gap-8" next-page="{{ articles.next_page }}" autoload>
                         {% for article in articles %}
-                            <div class='list-block post-entry relative h-full transition border-2 border-bc bg-base-50 hover:-translate-y-1 shadow-neo rounded-neo justify-around overflow-hidden flex flex-col'>
+                            <div class='list-block post-entry relative h-full transition border border-primary bg-base-50 hover:-translate-y-1 shadow-neo rounded-3xl justify-around overflow-hidden flex flex-col'>
                                 <a href="{{ article.url }}"
-                                   class='post-entry__image group border-b-2 border-bc relative overflow-hidden w-full h-56 bg-border-color flex items-center justify-center'>
-                                    <img class="group-hover:scale-105 transition {{ article.image.url|is_placeholder?'sm:h-full w-20 object-contain opacity-60':'h-full w-full object-cover' }}"
+                                   class='post-entry__image group relative overflow-hidden w-full h-56 flex items-center justify-center p-3'>
+                                    <img class="rounded-3xl transition {{ article.image.url|is_placeholder?'sm:h-full w-20 object-contain opacity-60':'h-full w-full object-cover' }}"
                                          src="{{ article.image.url }}"
                                          alt="{{ article.image.alt }}">
                                 </a>

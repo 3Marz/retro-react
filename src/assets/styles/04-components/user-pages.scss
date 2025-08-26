@@ -96,7 +96,7 @@
 * thank you page 
 */
 .thankyou-block{
-  @apply border border-base-200 duration-500 hover:shadow-neo flex-1 bg-base-50 p-8 rounded-neo mb-6 md:mb-8 flex flex-col items-center justify-center;
+  @apply border border-base-200 duration-500 hover:shadow-md flex-1 bg-base-50 p-8 rounded-neo mb-6 md:mb-8 flex flex-col items-center justify-center;
 
   &.sent{
     @apply text-green-500 font-bold;

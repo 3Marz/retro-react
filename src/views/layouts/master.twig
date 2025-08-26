@@ -89,11 +89,11 @@
     <style>
         :root {
 			/* border radius */
-			--br: {{ theme.settings.get('border-radius') ? '1rem' : '0rem' }};
+			--br: 1.25rem;
 			/* border color */
-			--bc: {{ theme.settings.get('border_color') }};
-			--bc-dark: {{ theme.color.darker(0.25, "#{theme.settings.get('border_color')}") }};
-			--bc-light: {{ theme.color.lighter(0.25, "#{theme.settings.get('border_color')}") }};
+			/* --bc: {{ theme.settings.get('border_color') }}; */
+			/* --bc-dark: {{ theme.color.darker(0.25, "#{theme.settings.get('border_color')}") }}; */
+			/* --bc-light: {{ theme.color.lighter(0.25, "#{theme.settings.get('border_color')}") }}; */
 			/* base background color */
 			--base: {{ theme.settings.get('bg_color') }};
 			--base-50: {{ theme.color.lighter(0.075, "#{theme.settings.get('bg_color')}") }};

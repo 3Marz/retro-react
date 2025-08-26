@@ -43,7 +43,7 @@ module.exports = {
 
         'text-color': 'var(--text-color)',
 
-				'bc'	   : 'var(--bc)',
+				// 'bc'	   : 'var(--bc)',
 				'bg-base' : 'var(--base)',
 				'base'	  : {
 					50 : 'var(--base-50)' ,
@@ -62,8 +62,8 @@ module.exports = {
               '132' : '528px',
               '200' : '800px',
 			  
-			  'x-shadow': 'var(--x-shadow-offset)',
-			  'y-shadow': 'var(--y-shadow-offset)',
+			  // 'x-shadow': 'var(--x-shadow-offset)',
+			  // 'y-shadow': 'var(--y-shadow-offset)',
             },
             borderRadius       : {
 				'neo': 'var(--br)',
