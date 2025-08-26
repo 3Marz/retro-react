@@ -69,7 +69,7 @@
 
                       <div class="w-full h-full absolute pointer-events-none flex justify-center items-center">
                         <a class="navbar-brand pointer-events-auto" href="{{ store.url }}">
-                          <img fetchpriority="high" width="100%" height="100%" loading="eager" src="{{ store.logo }}" alt="{{ store.name }} logo">
+                          <img fetchpriority="high" width="100%" height="100%" loading="eager" src="{{ theme.settings.get('sub_logo_header') ? theme.settings.get('sub_logo_header') : store.logo }}" alt="{{ store.name }} logo">
                           {% if is_page('index') %}
                           <h1 class="sr-only">{{ store.name }}</h1>
                           {% else %}

@@ -153,6 +153,18 @@
             "selected": false
         },
         {
+            "id": "sub_logo_header",
+            "type": "string",
+            "format": "image",
+            "label": "الشعار البديل لرأس الصفحة",
+            "description": "شعار متجر بديل ﻷسفل الصفحة يستخدم إذا كان الشعار الاساسي غير متناسق مع الخلفية",
+            "labelHTML": null,
+            "placeholder": "e.g. https://hostname.com/image.png",
+            "icon": "sicon-image",
+            "value": null,
+            "required": false       
+        },
+        {
             "id": "header_is_sticky",
             "label": "تثبت القائمة الرئيسية أعلى الصفحة عند التمرير لأسفل",
             "description": "يُنصح بالغاء تفعيلها في حالة وجود عناصر كثيرة في القائمة المنسدلة",
@@ -187,23 +199,16 @@
             "selected": false
         },
         {
-            "id": "sub_logo",
+            "id": "sub_logo_footer",
             "type": "string",
             "format": "image",
-            "label": "الشعار البديل",
-            "description": "شعار متجر بديل ﻷسفل الصفحة يستخدم إذا كان الشعار الاساسي غير متناسق مع الخلفية الداكنة",
+            "label": "الشعار البديل لأسفل الصفحة",
+            "description": "شعار متجر بديل ﻷسفل الصفحة يستخدم إذا كان الشعار الاساسي غير متناسق مع الخلفية",
             "labelHTML": null,
             "placeholder": "e.g. https://hostname.com/image.png",
             "icon": "sicon-image",
             "value": null,
-            "required": false,
-            "conditions": [
-                {
-                    "id": "footer_is_dark",
-                    "operation": "=",
-                    "value": true
-                }
-            ]
+            "required": false       
         },
         {
             "id": "lang_button_bottom",
