@@ -282,8 +282,10 @@ model-viewer[style*="width"]:before{
 
 // Retro Product Slider
 .product-slider-retro {
-  --slider-text-color: attr(data-text-color);
-  .s-slider-block__title, .s-slider-block__display_all {
+  .s-slider-block__title {
+    color: var(--slider-text-color);
+  }
+  .s-slider-block__display-all {
     color: var(--slider-text-color);
   }
 }

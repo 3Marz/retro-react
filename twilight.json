@@ -1,9 +1,9 @@
 {
     "name": {
-        "ar": "بروتال",
-        "en": "Brutal"
+        "ar": "ريترو",
+        "en": "Retro"
     },
-    "repository": "https://github.com/3Marz/brutalista",
+    "repository": "https://github.com/3Marz/retro",
     "author_email": "omarbasalamah1@gmail.com",
     "features": [
         "mega-menu",
@@ -73,7 +73,7 @@
             "type": "static",
             "format": "description",
             "label": null,
-            "value": "<div   ><h3>تخصيص بروتال</h3></div>",
+            "value": "<div><h3>تخصيص ريترو</h3></div>",
             "variant": "h1",
             "icon": "sicon-format-size"
         },

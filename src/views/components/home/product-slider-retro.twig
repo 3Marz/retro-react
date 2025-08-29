@@ -4,7 +4,7 @@
     <div class="container my-10 relative">
         <salla-products-slider
             class="product-slider-retro"
-            data-text-color="{{component.text_color}}"
+            style="--slider-text-color: {{component.text_color}};"
             {% if component.products|length %}
               source="selected" 
               source-value="[{{ component.products|map((product) => product.id)|join(',') }}]" 

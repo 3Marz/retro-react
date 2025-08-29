@@ -6838,10 +6838,10 @@ model-viewer[style*=width]:before{display:none}
 .swiper-slide-thumb-active {
   border-width: 4px !important;
 }
-.product-slider-retro {
-  --slider-text-color: attr(data-text-color);
+.product-slider-retro .s-slider-block__title {
+  color: var(--slider-text-color);
 }
-.product-slider-retro .s-slider-block__title, .product-slider-retro .s-slider-block__display_all {
+.product-slider-retro .s-slider-block__display-all {
   color: var(--slider-text-color);
 }
 .s-add-product-button-main{display:flex;flex-direction:column;gap:0.625rem}
