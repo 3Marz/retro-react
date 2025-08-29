@@ -2122,7 +2122,51 @@
             "title": "منتجات متحركة (ريترو)",
             "icon": "sicon-carousel",
             "path": "home.product-slider-retro",
-            "fields": []
+            "fields": [
+                {
+                    "id": "top_margin",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "أضافة مساحة بين العنصر والعنصر الذي فوقه",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": true,
+                    "selected": true,
+                    "required": false
+                },
+                {
+                    "id": "title",
+                    "type": "string",
+                    "format": "text",
+                    "label": "العنوان",
+                    "description": null,
+                    "labelHTML": null,
+                    "placeholder": "العنوان هنا...",
+                    "icon": "sicon-format-text-alt",
+                    "value": null,
+                    "multilanguage": false,
+                    "required": false,
+                    "minLength": "1",
+                    "maxLength": "100"
+                },
+                {
+                    "id": "products",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": "المنتجات",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-keyboard_arrow_down",
+                    "selected": [],
+                    "options": [],
+                    "source": "Products",
+                    "multichoice": true,
+                    "searchable": true,
+                    "required": false,
+                    "value": []
+                }
+            ]
         }
     ],
     "support_url": "https://3marz.github.io/brutal-docs/docs/intro",
