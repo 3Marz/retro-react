@@ -280,3 +280,11 @@ model-viewer[style*="width"]:before{
   border-width: 4px !important;
 }
 
+// Retro Product Slider
+.product-slider-retro {
+  --slider-text-color: attr(data-text-color);
+  .s-slider-block__title, .s-slider-block__display_all {
+    color: var(--slider-text-color);
+  }
+}
+

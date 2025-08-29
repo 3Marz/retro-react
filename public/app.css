@@ -1075,6 +1075,7 @@ select{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/
 .mx-2{margin-left:0.5rem;margin-right:0.5rem}
 .mx-3{margin-left:0.75rem;margin-right:0.75rem}
 .mx-6{margin-left:1.5rem;margin-right:1.5rem}
+.my-10{margin-top:2.5rem;margin-bottom:2.5rem}
 .my-2{margin-top:0.5rem;margin-bottom:0.5rem}
 .\!mb-0{margin-bottom:0px !important}
 .-mb-52{margin-bottom:-13rem}
@@ -6836,6 +6837,12 @@ model-viewer[style*=width]:before{display:none}
 .blog-slider .swiper-slide img{max-height:680px}}
 .swiper-slide-thumb-active {
   border-width: 4px !important;
+}
+.product-slider-retro {
+  --slider-text-color: attr(data-text-color);
+}
+.product-slider-retro .s-slider-block__title, .product-slider-retro .s-slider-block__display_all {
+  color: var(--slider-text-color);
 }
 .s-add-product-button-main{display:flex;flex-direction:column;gap:0.625rem}
 .s-add-product-button-main:not(.w-full) > salla-button {

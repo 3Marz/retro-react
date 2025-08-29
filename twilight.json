@@ -2148,6 +2148,18 @@
                     "required": false
                 },
                 {
+                    "id": "text_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون العنوان",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#ffffff",
+                    "required": false
+                },
+                {
                     "id": "title",
                     "type": "string",
                     "format": "text",
