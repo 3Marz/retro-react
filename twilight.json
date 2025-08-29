@@ -162,7 +162,7 @@
             "placeholder": "e.g. https://hostname.com/image.png",
             "icon": "sicon-image",
             "value": null,
-            "required": false       
+            "required": false
         },
         {
             "id": "header_is_sticky",
@@ -208,7 +208,7 @@
             "placeholder": "e.g. https://hostname.com/image.png",
             "icon": "sicon-image",
             "value": null,
-            "required": false       
+            "required": false
         },
         {
             "id": "lang_button_bottom",
@@ -2116,6 +2116,13 @@
                     "maxLength": "4"
                 }
             ]
+        },
+        {
+            "key": "6dd2d7e3-107c-45f9-b542-9b04ac1e2450",
+            "title": "منتجات متحركة (ريترو)",
+            "icon": "sicon-carousel",
+            "path": "home.product-slider-retro",
+            "fields": []
         }
     ],
     "support_url": "https://3marz.github.io/brutal-docs/docs/intro",
