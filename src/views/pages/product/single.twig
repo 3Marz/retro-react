@@ -248,7 +248,7 @@
                 
                 {% set product_desc = product.description|replace({"&nbsp;":"\n"}) %}
                 {% if product_desc|length > 0 %}
-                <div class="bg-base-50 border border-base-200 md:p-3 sm:p-2 p-1 shadow-sm rounded-2xl overflow-scroll mx-2 mb-2">
+                <div class="bg-base-50 border border-base-200 md:p-3 p-2 shadow-sm rounded-2xl overflow-scroll mx-2 mb-2">
                     <div class="product__description leading-7">
                         {% if product.has_read_more %}
                             <article class="article article--main relative leading-8 overflow-hidden transition-all max-h-0 duration-300 py-4"
@@ -307,7 +307,9 @@
 
                     {% hook 'product:single.form.end' %}
 
+                    {% if product.options|length %}
                     <div class="w-full border-b border-base-200"></div>
+                    {% endif %}
 
                     <section class="w-full {{theme.settings.get('sticky_add_to_cart') ? 'sticky-product-bar bg-base-50 shadow-sm z-10' : ''}}">
 
