@@ -2136,6 +2136,18 @@
                     "required": false
                 },
                 {
+                    "id": "bg_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون الخلفية",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#004956",
+                    "required": false
+                },
+                {
                     "id": "title",
                     "type": "string",
                     "format": "text",
@@ -2229,7 +2241,7 @@
                             "value": "custom"
                         }
                     ]
-                }            
+                }
             ]
         }
     ],
