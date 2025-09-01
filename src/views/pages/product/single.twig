@@ -89,7 +89,7 @@
             <salla-breadcrumb></salla-breadcrumb>
         </nav>
         <div class="flex flex-col items-start md:flex-row" id="product-{{ product.id }}">
-            <div class="sidebar md:sticky top-24 w-full md:!w-2/4 rtl:ml-8 ltr:mr-8 pb-8 md:pb-16 overflow-hidden shrink-0">
+            <div class="sidebar md:sticky top-32 w-full md:!w-2/4 rtl:ml-8 ltr:mr-8 pb-8 md:pb-16 overflow-hidden shrink-0">
                 {% set has_many_images = product.images|length > 1 %}
                 <salla-slider
                         id="details-slider-{{ product.id }}"
@@ -215,14 +215,14 @@
 
                         <div class="flex whitespace-nowrap price-wrapper gap-4 items-center">
                           <div class="{{ product.is_on_sale ? '' : 'hidden' }} price_is_on_sale space-x-2 rtl:space-x-reverse whitespace-nowrap">
-                            <h2 class="text-red-800 font-thin text-xl inline-block">{{product.sale_price|money}}</h2>
+                            <h2 class="text-red-800 text-xl inline-block">{{product.sale_price|money}}</h2>
                             <span class="text-gray-500 line-through">{{product.regular_price|money}}</span>
                           </div>
                           <div class="starting-or-normal-price gap-4 {{ product.is_on_sale ? 'hidden' : 'flex' }}">
                             {% if product.starting_price %} 
                               <span class="starting-price-title">{{ trans('pages.products.starting_price') }}</span>
                             {% endif %} 
-                            <h2 class="total-price text-text-color opacity-80 font-thin text-xl inline-block"> {{product.starting_price ? product.starting_price|money : product.price|money }}</h2>
+                            <h2 class="total-price text-text-color opacity-80 text-xl inline-block"> {{product.starting_price ? product.starting_price|money : product.price|money }}</h2>
                           </div>
                         </div>
 

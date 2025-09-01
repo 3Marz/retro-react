@@ -1054,6 +1054,7 @@ select{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/
 .top-1\.5{top:0.375rem}
 .top-2{top:0.5rem}
 .top-24{top:6rem}
+.top-32{top:8rem}
 .top-4{top:1rem}
 .top-\[11px\]{top:11px}
 .top-full{top:100%}
@@ -1401,11 +1402,9 @@ to{transform:rotate(360deg)}}
 .text-xl\/8{font-size:1.25rem;line-height:2rem}
 .text-xs{font-size:0.75rem;line-height:1rem}
 .font-bold{font-weight:700}
-.font-extralight{font-weight:200}
 .font-medium{font-weight:500}
 .font-normal{font-weight:400}
 .font-semibold{font-weight:600}
-.font-thin{font-weight:100}
 .leading-10{line-height:2.5rem}
 .leading-12{line-height:3rem}
 .leading-5{line-height:1.25rem}
@@ -7123,7 +7122,7 @@ input[type=radio].sr-only:checked ~ div.model-viewer__poster {
   transform: scale(1);
   transition-delay: 0.3s;
 }
-.s-product-card-out-of-stock img.loaded{opacity:0.8;filter:none}
+.s-product-card-out-of-stock img.loaded{filter:none}
 .s-product-card-horizontal .s-product-card-content{margin-bottom:0px}
 @media (max-width: 480px) {
   .s-product-card-horizontal salla-button.s-product-card-wishlist-btn{position:absolute;bottom:0.625rem}
@@ -7958,7 +7957,6 @@ input[type=radio].sr-only:checked ~ div.drawer-background {
 .sm\:gap-4{gap:1rem}
 .sm\:gap-6{gap:1.5rem}
 .sm\:gap-8{gap:2rem}
-.sm\:p-2{padding:0.5rem}
 .sm\:p-4{padding:1rem}
 .sm\:p-6{padding:1.5rem}
 .sm\:px-0{padding-left:0px;padding-right:0px}
