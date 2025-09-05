@@ -1,6 +1,8 @@
 salla-slider{ 
   @apply block;
 
+  .s-slider-block__title
+
   .s-slider-block__title {
     @apply min-h-0 justify-between;
     &:has(.s-slider-block__title-right) {
@@ -12,10 +14,14 @@ salla-slider{
         @apply text-2xl font-black px-0;
       }
     }
+
+    &-nav {
+      @apply space-x-2.5 rtl:space-x-reverse;
+    }
   }
 
   .s-slider-nav-arrow {
-    @apply transition-all hover:scale-110 !border-none shadow-lg !bg-base-100;
+    @apply transition-all hover:scale-110 !border-none shadow-lg !bg-base-100 ml-0 mr-0;
     svg {
       @apply fill-text-color hover:fill-primary;
     }
