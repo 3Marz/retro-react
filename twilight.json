@@ -73,7 +73,7 @@
             "type": "static",
             "format": "description",
             "label": null,
-            "value": "<div><h3>تخصيص ريترو</h3></div>",
+            "value": "<div style='background: #0e1f56;padding: 10;text-align: center;color: #fff;border-radius: 99px;'><h3>تخصيص ريترو</h3></div>",
             "variant": "h1",
             "icon": "sicon-format-size"
         },

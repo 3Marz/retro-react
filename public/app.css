@@ -6843,6 +6843,9 @@ model-viewer[style*=width]:before{display:none}
 .product-slider-retro .s-slider-block__display-all {
   color: var(--slider-text-color);
 }
+custom-salla-product-card {
+  border-color: var(--product-card-border-color);
+}
 .s-add-product-button-main{display:flex;flex-direction:column;gap:0.625rem}
 .s-add-product-button-main:not(.w-full) > salla-button {
   width: 100% !important;

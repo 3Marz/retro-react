@@ -1,4 +1,10 @@
   
+
+custom-salla-product-card {
+  border-color: var(--product-card-border-color); 
+}
+
+
 .s-add-product-button-main {
   @apply flex flex-col gap-2.5;
 
