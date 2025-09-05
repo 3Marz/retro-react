@@ -2272,22 +2272,10 @@
                     "placeholder": "العنوان هنا...",
                     "icon": "sicon-format-text-alt",
                     "value": null,
-                    "multilanguage": false,
+                    "multilanguage": true,
                     "required": false,
                     "minLength": "1",
                     "maxLength": "100"
-                },
-                {
-                    "id": "show_all_link",
-                    "type": "boolean",
-                    "format": "switch",
-                    "label": "عرض زر \"عرض الكل\"",
-                    "description": null,
-                    "labelHTML": null,
-                    "icon": "sicon-toggle-off",
-                    "value": true,
-                    "selected": false,
-                    "required": false
                 },
                 {
                     "id": "reviews",
@@ -2321,7 +2309,7 @@
                             "placeholder": "الاسم هنا",
                             "icon": "sicon-format-text-alt",
                             "value": null,
-                            "multilanguage": false,
+                            "multilanguage": true,
                             "required": true,
                             "minLength": 6,
                             "maxLength": 30
@@ -2336,7 +2324,7 @@
                             "placeholder": "النص هنا",
                             "icon": "sicon-typography",
                             "value": null,
-                            "multilanguage": false,
+                            "multilanguage": true,
                             "required": false,
                             "minLength": 20,
                             "maxLength": 255
