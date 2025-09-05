@@ -2343,50 +2343,18 @@
                         },
                         {
                             "id": "reviews.stars",
-                            "type": "items",
-                            "format": "dropdown-list",
+                            "type": "number",
+                            "format": "slider",
+                            "inputType": "range",
                             "label": "عدد النجوم",
                             "description": null,
                             "labelHTML": null,
-                            "icon": "sicon-keyboard_arrow_down",
-                            "selected": [
-                                {
-                                    "label": "5",
-                                    "value": "five_stars",
-                                    "key": "020654df-a236-4b93-a21e-3bb2fd542fc5"
-                                }
-                            ],
-                            "options": [
-                                {
-                                    "label": "1",
-                                    "value": "one_star",
-                                    "key": "a96e5054-2008-422d-b86b-10a3d504f283"
-                                },
-                                {
-                                    "label": "2",
-                                    "value": "two_stars",
-                                    "key": "8edee192-91d1-48e4-8e25-fd28f13b3bef"
-                                },
-                                {
-                                    "label": "3",
-                                    "value": "three_starts",
-                                    "key": "1ba11090-bd01-42d9-9e60-78b986b84c13"
-                                },
-                                {
-                                    "label": "4",
-                                    "value": "four_stars",
-                                    "key": "f4be3d57-538d-4d55-8117-17e819a42c2f"
-                                },
-                                {
-                                    "label": "5",
-                                    "value": "five_stars",
-                                    "key": "020654df-a236-4b93-a21e-3bb2fd542fc5"
-                                }
-                            ],
-                            "source": "Manual",
-                            "multichoice": false,
-                            "searchable": false,
-                            "required": false
+                            "icon": "sicon-pin",
+                            "value": "5",
+                            "required": false,
+                            "step": "1",
+                            "minimum": "0",
+                            "maximum": "5"
                         }
                     ],
                     "value": [],
