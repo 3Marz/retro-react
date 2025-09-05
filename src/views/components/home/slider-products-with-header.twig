@@ -12,10 +12,10 @@
     <div class="slider-bg" style="background-image: url('{{ component.background }}');">
         <div class="container pt-8 sm:pt-20 relative">
             <div>
-                <h3 class="text-lg font-bold leading-12">
+                <h3 class="text-lg md:text-xl font-black leading-12">
                     {{ component.title }}
                 </h3>
-                <p class="text-sm mb-8 line-clamp-2 max-w-lg">
+                <p class="text-sm md:text-base mb-8 line-clamp-2 max-w-lg">
                     {{ component.description }}
                 </p>
             </div>
@@ -23,7 +23,7 @@
     </div>
 
     {% set display_all = component.display_all_url  %}
-    <div class="container -mt-62 relative overflow-hidden">
+    <div class="container -mt-62 relative">
         <salla-products-slider
             {% if component.products|length %}
               source="selected" 
