@@ -2261,7 +2261,139 @@
             "title": "آراء العملاء مخصص (ريترو)",
             "icon": "sicon-gold-badge",
             "path": "home.custom_reviews",
-            "fields": []
+            "fields": [
+                {
+                    "id": "title",
+                    "type": "string",
+                    "format": "text",
+                    "label": "العنوان",
+                    "description": null,
+                    "labelHTML": null,
+                    "placeholder": "العنوان هنا...",
+                    "icon": "sicon-format-text-alt",
+                    "value": null,
+                    "multilanguage": false,
+                    "required": false,
+                    "minLength": "1",
+                    "maxLength": "100"
+                },
+                {
+                    "id": "show_all_link",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "عرض زر \"عرض الكل\"",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": true,
+                    "selected": false,
+                    "required": false
+                },
+                {
+                    "id": "reviews",
+                    "type": "collection",
+                    "format": "collection",
+                    "label": "التقيمات",
+                    "description": null,
+                    "labelHTML": null,
+                    "item_label": null,
+                    "icon": "sicon-list-add",
+                    "fields": [
+                        {
+                            "id": "reviews.profile_img",
+                            "type": "string",
+                            "format": "image",
+                            "label": "صورة العرض",
+                            "description": null,
+                            "labelHTML": null,
+                            "placeholder": "e.g. https://hostname.com/image.png",
+                            "icon": "sicon-image",
+                            "value": null,
+                            "required": false
+                        },
+                        {
+                            "id": "reviews.name",
+                            "type": "string",
+                            "format": "text",
+                            "label": "الاسم",
+                            "description": null,
+                            "labelHTML": null,
+                            "placeholder": "الاسم هنا",
+                            "icon": "sicon-format-text-alt",
+                            "value": null,
+                            "multilanguage": false,
+                            "required": true,
+                            "minLength": 6,
+                            "maxLength": 30
+                        },
+                        {
+                            "id": "reviews.text",
+                            "type": "string",
+                            "format": "textarea",
+                            "label": "محتوى التقييم",
+                            "description": null,
+                            "labelHTML": null,
+                            "placeholder": "النص هنا",
+                            "icon": "sicon-typography",
+                            "value": null,
+                            "multilanguage": false,
+                            "required": false,
+                            "minLength": 20,
+                            "maxLength": 255
+                        },
+                        {
+                            "id": "reviews.stars",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "label": "عدد النجوم",
+                            "description": null,
+                            "labelHTML": null,
+                            "icon": "sicon-keyboard_arrow_down",
+                            "selected": [
+                                {
+                                    "label": "5",
+                                    "value": "five_stars",
+                                    "key": "020654df-a236-4b93-a21e-3bb2fd542fc5"
+                                }
+                            ],
+                            "options": [
+                                {
+                                    "label": "1",
+                                    "value": "one_star",
+                                    "key": "a96e5054-2008-422d-b86b-10a3d504f283"
+                                },
+                                {
+                                    "label": "2",
+                                    "value": "two_stars",
+                                    "key": "8edee192-91d1-48e4-8e25-fd28f13b3bef"
+                                },
+                                {
+                                    "label": "3",
+                                    "value": "three_starts",
+                                    "key": "1ba11090-bd01-42d9-9e60-78b986b84c13"
+                                },
+                                {
+                                    "label": "4",
+                                    "value": "four_stars",
+                                    "key": "f4be3d57-538d-4d55-8117-17e819a42c2f"
+                                },
+                                {
+                                    "label": "5",
+                                    "value": "five_stars",
+                                    "key": "020654df-a236-4b93-a21e-3bb2fd542fc5"
+                                }
+                            ],
+                            "source": "Manual",
+                            "multichoice": false,
+                            "searchable": false,
+                            "required": false
+                        }
+                    ],
+                    "value": [],
+                    "minLength": 1,
+                    "maxLength": "10"
+                }
+            ]
         }
     ],
     "support_url": "https://3marz.github.io/brutal-docs/docs/intro",
