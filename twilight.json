@@ -2255,6 +2255,13 @@
                     ]
                 }
             ]
+        },
+        {
+            "key": "462fdaad-3120-48dc-a94b-8d41df9f3abe",
+            "title": "آراء العملاء مخصص (ريترو)",
+            "icon": "sicon-gold-badge",
+            "path": "home.custom_reviews",
+            "fields": []
         }
     ],
     "support_url": "https://3marz.github.io/brutal-docs/docs/intro",
