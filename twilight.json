@@ -328,12 +328,13 @@
             "title": "صور متحركة (ريترو)",
             "icon": "sicon-image-carousel",
             "path": "home.enhanced-slider",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/image_slider.png",
             "fields": [
                 {
                     "type": "static",
                     "format": "description",
                     "id": "static-desc",
-                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://l.top4top.io/p_3399ehf5o5.png'></div>"
+                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/image_slider.png'></div>"
                 },
                 {
                     "type": "static",
@@ -490,6 +491,7 @@
             "title": "روابط سريعة (ريترو)",
             "icon": "sicon-layout-grid-rearrange",
             "path": "home.main-links",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/main_links.png",
             "fields": [
                 {
                     "type": "static",
@@ -741,13 +743,13 @@
             "title": "منتجات متحركة مع خلفية",
             "icon": "sicon-list-play",
             "path": "home.slider-products-with-header",
-            "image": "https://c.top4top.io/p_3400na0701.png",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/products_with_header.png",
             "fields": [
                 {
                     "type": "static",
                     "format": "description",
                     "id": "with-bg",
-                    "value": "<div style='padding-top:10px;margin-bottom:30px;border:1px solid #ebebeb;border-radius:5px;text-align:center;overflow:hidden'><h6 style='margin-bottom:10px'>معاينة العنصر</h6><img class='w-full' src='https://c.top4top.io/p_3400na0701.png'></div>"
+                    "value": "<div style='padding-top:10px;margin-bottom:30px;border:1px solid #ebebeb;border-radius:5px;text-align:center;overflow:hidden'><h6 style='margin-bottom:10px'>معاينة العنصر</h6><img class='w-full' src='https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/products_with_header.png'></div>"
                 },
                 {
                     "type": "string",
@@ -881,12 +883,13 @@
             "title": "الماركات التجارية (ريترو)",
             "icon": "sicon-award-ribbon",
             "path": "home.brands",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/brands.png",
             "fields": [
                 {
                     "type": "static",
                     "format": "description",
                     "id": "with-bg",
-                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://i.top4top.io/p_3399d4ady2.png'></div>"
+                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/brands.png'></div>"
                 },
                 {
                     "type": "string",
@@ -926,6 +929,7 @@
             "title": "نص متحرك (ريترو)",
             "icon": "sicon-caret-left-double",
             "path": "home.marquee",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/moving_text.png",
             "fields": [
                 {
                     "id": "moving_text",
@@ -1012,6 +1016,7 @@
             "title": "تصنيفات مميزة  (ريترو)",
             "icon": "sicon-ellipsis-filled",
             "path": "home.categories",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/categories.png",
             "fields": [
                 {
                     "id": "title",
@@ -1050,12 +1055,13 @@
             "title": "صور مربعة (ريترو)",
             "icon": "sicon-images",
             "path": "home.square-banner-brutal",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/square_photo.png",
             "fields": [
                 {
                     "type": "static",
                     "format": "description",
                     "id": "with-bg",
-                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://g.top4top.io/p_3399hrd0i4.png'></div>"
+                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/square_photo.png'></div>"
                 },
                 {
                     "id": "banners",
@@ -1202,6 +1208,7 @@
             "title": "أسئلة شائعة (ريترو)",
             "icon": "sicon-help",
             "path": "home.questions",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/FAQ.png",
             "fields": [
                 {
                     "id": "title",
@@ -1270,12 +1277,13 @@
             "title": "صورة ونص (ريترو)",
             "icon": "sicon-envelope",
             "path": "home.photo-and-text",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/text_photo.png",
             "fields": [
                 {
                     "type": "static",
                     "format": "description",
                     "id": "with-bg",
-                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://e.top4top.io/p_3399nnrq62.png'></div>"
+                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/text_photo.png'></div>"
                 },
                 {
                     "id": "pic_dir",
@@ -1436,12 +1444,13 @@
             "title": "منتجات بعروض (ريترو)",
             "icon": "sicon-percentage",
             "path": "home.offers-products",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/offer_product.png",
             "fields": [
                 {
                     "type": "static",
                     "format": "description",
                     "id": "with-bg",
-                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://j.top4top.io/p_3400m3acx1.png'></div>"
+                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/offer_product.png'></div>"
                 },
                 {
                     "type": "static",
@@ -1502,6 +1511,7 @@
             "title": "آراء العملاء (ريترو)",
             "icon": "sicon-chat-person",
             "path": "home.brutal_testimonials",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/reviews.png",
             "fields": [
                 {
                     "id": "title",
@@ -1601,12 +1611,13 @@
             "title": "نص مع زر (ريترو)",
             "icon": "sicon-align-center",
             "path": "home.text_and_button",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/text_button.png",
             "fields": [
                 {
                     "type": "static",
                     "format": "description",
                     "id": "with-bg",
-                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://d.top4top.io/p_3399wtv8q1.png'></div>"
+                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/text_button.png'></div>"
                 },
                 {
                     "id": "title",
@@ -1735,6 +1746,7 @@
             "title": "إحصائيات (ريترو)",
             "icon": "sicon-graph-line",
             "path": "home.stats",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/stats.png",
             "fields": [
                 {
                     "id": "stats",
@@ -1812,6 +1824,7 @@
             "title": "فاصل (ريترو)",
             "icon": "sicon-hr",
             "path": "home.separator",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/separator.png",
             "fields": [
                 {
                     "id": "theme_colors",
@@ -1896,6 +1909,7 @@
             "title": "بنرات (ريترو)",
             "icon": "sicon-frame-image",
             "path": "home.banners_brutal",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/banners.png",
             "fields": [
                 {
                     "id": "tnbeh",
@@ -2046,6 +2060,7 @@
             "title": "مميزات المتجر (ريترو)",
             "icon": "sicon-trophy",
             "path": "home.store-feat-retro",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/store_features.png",
             "fields": [
                 {
                     "id": "dark_bg",
@@ -2134,6 +2149,7 @@
             "title": "منتجات متحركة (ريترو)",
             "icon": "sicon-carousel",
             "path": "home.product-slider-retro",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/retro_product_slider.png",
             "fields": [
                 {
                     "id": "top_margin",
@@ -2273,6 +2289,7 @@
             "title": "آراء العملاء مخصص (ريترو)",
             "icon": "sicon-gold-badge",
             "path": "home.custom_reviews",
+            "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/reviews.png",
             "fields": [
                 {
                     "id": "title",
