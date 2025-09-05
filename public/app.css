@@ -5859,7 +5859,7 @@ input[type=radio].sr-only:checked ~ div.radio-images__badge {
 .menu-item{font-size:0.875rem;line-height:1.25rem}}
 .menu-item.logout{--tw-text-opacity:1;color:rgba(248, 113, 113, 1);color:rgba(248, 113, 113, var(--tw-text-opacity, 1))}
 .menu-item.is-active{background-color:rgba(229, 231, 235, 0.2);color:#414042;color:var(--color-primary)}
-.header-is-dark .store-header{border-bottom-width:2px;border-color:var(--color-primary-light);background-color:#414042;background-color:var(--color-primary);color:var(--base-50)}
+.header-is-dark .store-header{background-color:#414042;background-color:var(--color-primary);color:var(--base-50)}
 .header-is-dark .store-header .header-btn__icon{color:var(--base-50)}
 .header-is-dark .store-header .s-user-menu-trigger-avatar{border-color:var(--base-50)}
 .header-is-dark .store-header .sub-menu{border-color:var(--color-primary-light);background-color:#414042;background-color:var(--color-primary);color:var(--base-50)}
