@@ -118,6 +118,18 @@
             "required": false
         },
         {
+            "id": "card_border_color",
+            "type": "string",
+            "format": "color",
+            "inputType": "color",
+            "label": "لون حواف بطاقة المنتج",
+            "description": null,
+            "labelHTML": null,
+            "icon": "sicon-format-fill",
+            "value": "#000000",
+            "required": false
+        },
+        {
             "id": "hide_add_to_cart_button",
             "type": "boolean",
             "format": "switch",
