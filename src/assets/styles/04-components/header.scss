@@ -30,7 +30,7 @@
   } 
 
   .topnav-is-dark & {
-    @apply bg-dark text-gray-300;
+    @apply bg-header-bg-color text-gray-300;
 
     .btn--circle-gray,
     .btn--rounded-gray,
@@ -91,7 +91,7 @@
 
 .store-header {
   .header-is-dark & {
-    @apply bg-primary text-base-50;
+    @apply bg-header-bg-color text-base-50;
 
     .header-btn__icon {
       @apply text-base-50;
@@ -102,7 +102,7 @@
     }
 
     .sub-menu {
-      @apply bg-primary border-primary-l text-base-50;
+      @apply bg-header-bg-color border-primary-l text-base-50;
     }
   }
 }
@@ -118,7 +118,7 @@
 
   &.fixed-pinned {
     .header-is-dark & {
-      @apply bg-primary text-base-50;
+      @apply bg-header-bg-color text-base-50;
 
       .inner {
         @apply border-primary-l;
@@ -134,7 +134,7 @@
 
     }
     .header-is-light & {
-      @apply bg-base-50;
+      @apply bg-header-bg-color;
     }
     .inner {
       @apply shadow-xl;

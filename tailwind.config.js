@@ -34,23 +34,24 @@ module.exports = {
                 'dark'         : '#1D1F1F',
                 'darker'       : '#0E0F0F',
 
-				'success'	   : 'var(--success)',
+                'success'	   : 'var(--success)',
                 'danger'       : 'var(--danger)',
-				'warning'	   : 'var(--warning)',
-				'my-dark'	   : 'var(--my-dark)',
-				'my-gray'	   : 'var(--my-gray)',
-				'light'		   : 'var(--light)',
+                'warning'	   : 'var(--warning)',
+                'my-dark'	   : 'var(--my-dark)',
+                'my-gray'	   : 'var(--my-gray)',
+                'light'		   : 'var(--light)',
 
-        'text-color': 'var(--text-color)',
+                'text-color': 'var(--text-color)',
+                'header-bg-color': 'var(--header-bg-color)',
 
-				// 'bc'	   : 'var(--bc)',
-				'bg-base' : 'var(--base)',
-				'base'	  : {
-					50 : 'var(--base-50)' ,
-					100: 'var(--base-100)',
-					200: 'var(--base-200)',
-					300: 'var(--base-300)',
-				}
+                // 'bc'	   : 'var(--bc)',
+                'bg-base' : 'var(--base)',
+                'base'	  : {
+                  50 : 'var(--base-50)' ,
+                  100: 'var(--base-100)',
+                  200: 'var(--base-200)',
+                  300: 'var(--base-300)',
+                }
             },
             spacing: {
               '3.75': '15px',

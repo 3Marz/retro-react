@@ -154,14 +154,26 @@
             "variant": "h6"
         },
         {
+            "id": "header_bg_color",
+            "type": "string",
+            "format": "color",
+            "inputType": "color",
+            "label": "لون رأس الصفحة",
+            "description": null,
+            "labelHTML": null,
+            "icon": "sicon-format-fill",
+            "value": "#000000",
+            "required": false
+        },
+        {
             "type": "boolean",
             "icon": "sicon-toggle-off",
             "label": "الوضع الداكن للرأس",
-            "description": null,
+            "description": "فعل هذا الخيار اذا كان 'لون رأس الصفحة' لون داكن",
             "id": "header_is_dark",
             "format": "switch",
             "required": false,
-            "value": false,
+            "value": true,
             "selected": false
         },
         {
