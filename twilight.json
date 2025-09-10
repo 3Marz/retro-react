@@ -102,7 +102,7 @@
             "description": null,
             "labelHTML": null,
             "icon": "sicon-format-fill",
-            "value": "#f2efdd",
+            "value": "#e6e6e6",
             "required": false
         },
         {
@@ -137,7 +137,7 @@
             "description": null,
             "labelHTML": null,
             "icon": "sicon-toggle-off",
-            "value": true,
+            "value": false,
             "selected": false,
             "required": false
         },
@@ -169,7 +169,7 @@
             "type": "boolean",
             "icon": "sicon-toggle-off",
             "label": "الوضع الداكن للرأس",
-            "description": "فعل هذا الخيار اذا كان 'لون رأس الصفحة' لون داكن",
+            "description": "فعل هذا الخيار اذا كان 'لون رأس الصفحة' لون داكن لجعل لون الخط متناسق مع الخلفية",
             "id": "header_is_dark",
             "format": "switch",
             "required": false,

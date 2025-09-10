@@ -43,6 +43,7 @@ module.exports = {
 
                 'text-color': 'var(--text-color)',
                 'header-bg-color': 'var(--header-bg-color)',
+                'header-bg-color-dark': 'var(--header-bg-color-dark)',
 
                 // 'bc'	   : 'var(--bc)',
                 'bg-base' : 'var(--base)',
