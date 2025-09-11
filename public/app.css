@@ -5862,10 +5862,10 @@ input[type=radio].sr-only:checked ~ div.radio-images__badge {
 .menu-item.is-active{background-color:rgba(229, 231, 235, 0.2);color:#414042;color:var(--color-primary)}
 .header-is-light .store-header{background-color:var(--header-bg-color)}
 .header-is-light .store-header .sub-menu{border-color:var(--header-bg-color-dark);background-color:var(--header-bg-color)}
-.header-is-dark .store-header{background-color:var(--header-bg-color);color:var(--base-50)}
-.header-is-dark .store-header .header-btn__icon{color:var(--base-50)}
-.header-is-dark .store-header .s-user-menu-trigger-avatar{border-color:var(--base-50)}
-.header-is-dark .store-header .sub-menu{border-color:var(--header-bg-color-dark);background-color:var(--header-bg-color);color:var(--base-50)}
+.header-is-dark .store-header{background-color:var(--header-bg-color);--tw-text-opacity:1;color:rgba(255, 255, 255, 1);color:rgba(255, 255, 255, var(--tw-text-opacity, 1))}
+.header-is-dark .store-header .header-btn__icon{--tw-text-opacity:1;color:rgba(255, 255, 255, 1);color:rgba(255, 255, 255, var(--tw-text-opacity, 1))}
+.header-is-dark .store-header .s-user-menu-trigger-avatar{--tw-border-opacity:1;border-color:rgba(255, 255, 255, 1);border-color:rgba(255, 255, 255, var(--tw-border-opacity, 1))}
+.header-is-dark .store-header .sub-menu{border-color:var(--header-bg-color-dark);background-color:var(--header-bg-color);--tw-text-opacity:1;color:rgba(255, 255, 255, 1);color:rgba(255, 255, 255, var(--tw-text-opacity, 1))}
 /* Sticky Header */
 .main-nav-container.animated .inner {
   transition: top 0.5s, transform 0.5s, opacity 0.4s;

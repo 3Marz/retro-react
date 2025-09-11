@@ -107,18 +107,18 @@
   }
 
   .header-is-dark & {
-    @apply bg-header-bg-color text-base-50;
+    @apply bg-header-bg-color text-white;
 
     .header-btn__icon {
-      @apply text-base-50;
+      @apply text-white;
     }
 
     .s-user-menu-trigger-avatar {
-      @apply border-base-50;
+      @apply border-white;
     }
 
     .sub-menu {
-      @apply bg-header-bg-color border-header-bg-color-dark text-base-50;
+      @apply bg-header-bg-color border-header-bg-color-dark text-white;
     }
   }
 }
