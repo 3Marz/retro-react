@@ -7968,6 +7968,7 @@ input[type=radio].sr-only:checked ~ div.drawer-background {
 .sm\:gap-4{gap:1rem}
 .sm\:gap-6{gap:1.5rem}
 .sm\:gap-8{gap:2rem}
+.sm\:bg-transparent{background-color:transparent}
 .sm\:p-4{padding:1rem}
 .sm\:p-6{padding:1.5rem}
 .sm\:px-0{padding-left:0px;padding-right:0px}
