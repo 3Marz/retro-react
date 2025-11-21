@@ -6128,7 +6128,7 @@ input[type=radio].sr-only:checked ~ div.main-menu .sub-menu {
     right: var(--mm-spn-item-indent);
     left: auto;
   }
-  .mm-spn li{border-bottom-width:1px;color:var(--base-100)}
+  .mm-spn li{color:var(--base-100)}
   .mm-spn li a,
   .mm-spn li > span {
     padding: 18px;
@@ -6155,7 +6155,8 @@ input[type=radio].sr-only:checked ~ div.main-menu .sub-menu {
     border-top: none;
   }
   .mm-spn li:after {
-    border-style: none;
+    border-style: solid;
+    width: 100%;
   }
 }
 .dropdown__trigger{height:2.5rem;width:2.5rem;overflow:hidden;border-radius:9999px;font-weight:500}
