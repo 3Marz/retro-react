@@ -215,7 +215,7 @@
     }
 
     li {
-      @apply text-base-100;
+      @apply text-base-100 border-b;
       // background: var(--base-100);
       // &:nth-child(4n+1) {
       //   background: var(--base-50);

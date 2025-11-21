@@ -6128,7 +6128,7 @@ input[type=radio].sr-only:checked ~ div.main-menu .sub-menu {
     right: var(--mm-spn-item-indent);
     left: auto;
   }
-  .mm-spn li{color:var(--base-100)}
+  .mm-spn li{border-bottom-width:1px;color:var(--base-100)}
   .mm-spn li a,
   .mm-spn li > span {
     padding: 18px;
