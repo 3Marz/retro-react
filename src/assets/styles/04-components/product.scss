@@ -546,8 +546,13 @@ salla-count-down {
 }
 
 .center-product-card-info {
-  custom-salla-product-card .product-card-info {
-    @apply text-center;
+  custom-salla-product-card {
+    .product-card-info {
+      @apply text-center;
+    }
+    .s-product-card-sale-price {
+      @apply justify-center;
+    }
   }
 }
 
