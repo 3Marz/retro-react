@@ -7183,6 +7183,7 @@ salla-count-down .s-count-down-item::after {
 salla-count-down[boxed=true] .s-count-down-item{border-radius:1rem;background-color:var(--base-50)}
 salla-count-down[boxed=true] .s-count-down-item-value{color:#414042;color:var(--color-primary)}
 salla-count-down[boxed=true] .s-count-down-item-label{color:#414042;color:var(--color-primary);opacity:1}
+.center-product-card-info custom-salla-product-card .product-card-info{text-align:center}
 .brands-nav{display:flex;flex-wrap:wrap;justify-content:center}
 .brands-nav > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * 0);margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * (1 - 0));margin-left:calc(0.5rem * (1 - var(--tw-space-x-reverse)));margin-left:calc(0.5rem * calc(1 - 0));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)));--tw-space-y-reverse:0;margin-top:calc(0.5rem * (1 - 0));margin-top:calc(0.5rem * (1 - var(--tw-space-y-reverse)));margin-top:calc(0.5rem * calc(1 - 0));margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * 0);margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}
 .brands-nav:where([dir="rtl"], [dir="rtl"] *) > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:1}

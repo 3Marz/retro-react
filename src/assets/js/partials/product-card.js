@@ -213,7 +213,7 @@ class ProductCard extends HTMLElement {
 				
 			</div>
 			<div class="${this.fullImage ? "absolute bottom-0 p-4" : ""} flex flex-grow justify-between w-full flex-col gap-3">
-				<div class="h-full w-full flex flex-col gap-2 ${this.isSpecial ? `lg:gap-4` : ``} px-2 ">
+				<div class="h-full w-full flex flex-col gap-2 ${this.isSpecial ? `lg:gap-4` : ``} px-2 product-card-info">
 					<h5 class="${this.isSpecial ? `lg:text-xl` : `text-base`}">
 						<a class="hover:underline underline-offset-2 ${this.fullImage ? `text-base-100 line-clamp-2` : `text-text-color line-clamp-3`}" href="${this.product?.url}">${this.product?.name}</a>
 					</h5>

@@ -142,6 +142,18 @@
             "required": false
         },
         {
+            "id": "center_product_card_info",
+            "type": "boolean",
+            "format": "switch",
+            "label": "توسيط الاسم والسعر في بطاقة المنتج",
+            "description": null,
+            "labelHTML": null,
+            "icon": "sicon-toggle-off",
+            "value": false,
+            "selected": false,
+            "required": false
+        },
+        {
             "type": "static",
             "id": "static-line1",
             "format": "line"
