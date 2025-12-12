@@ -49,10 +49,9 @@
   <div id="mainnav" class="main-nav-container">
       <div class="inner bg-inherit w-full h-full">
           <div class="h-full container lg:pt-6 in-inner">
-              <div class="flex items-stretch justify-between relative h-full">
+              <div class="flex items-center relative h-full">
 
-                  <div class="flex items-center">
-					  <!--<mobile-drawer class="w-12 h-full"></mobile-drawer>-->
+                  <div class="w-full h-full flex items-center justify-start">
                       <a class="lg:hidden mburger mburger--collapse leading-none h-full w-12 flex items-center justify-center" href="#mobile-menu" aria-label="Open-menu">
                         <i class="sicon-menu text-2xl"></i>
                       </a>
@@ -66,25 +65,20 @@
                         </button>
                         <salla-localization-modal></salla-localization-modal>
                       {% endif %}
-
-                      <div class="w-full h-full absolute pointer-events-none flex justify-center items-center">
-                        <a class="navbar-brand pointer-events-auto" href="{{ store.url }}">
-                          <img fetchpriority="high" width="100%" height="100%" loading="eager" src="{{ theme.settings.get('sub_logo_header') ? theme.settings.get('sub_logo_header') : store.logo }}" alt="{{ store.name }} logo">
-                          {% if is_page('index') %}
-                          <h1 class="sr-only">{{ store.name }}</h1>
-                          {% else %}
-                          <h2 class="sr-only">{{ store.name }}</h2>
-                          {% endif %}
-                        </a>
-                      </div>
                   </div>
 
+                  <div class="w-full h-full flex justify-center items-center">
+                      <a class="navbar-brand pointer-events-auto" href="{{ store.url }}">
+                        <img fetchpriority="high" width="100%" height="100%" loading="eager" src="{{ theme.settings.get('sub_logo_header') ? theme.settings.get('sub_logo_header') : store.logo }}" alt="{{ store.name }} logo">
+                        {% if is_page('index') %}
+                        <h1 class="sr-only">{{ store.name }}</h1>
+                        {% else %}
+                        <h2 class="sr-only">{{ store.name }}</h2>
+                        {% endif %}
+                      </a>
+                  </div>
 
-                  <div class="flex items-center justify-end">
-                      <!-- <button class="header-btn secondary-seaerch-btn" onclick="salla.event.dispatch('search::open')"> -->
-                      <!--  <i class="sicon-search header-btn__icon"></i> -->
-                      <!-- </button> -->
-
+                  <div class="w-full h-full flex items-center justify-end">
                       {% if user.type=='user' %}
                         <salla-user-menu avatar-only show-header></salla-user-menu>
                       {% else %}
@@ -92,30 +86,23 @@
                             <i class="header-btn__icon sicon-user"></i>
                           </button>
                       {% endif %}
+
                       <a class="header-btn relative"
-						href="{{ store.url }}/cart"
-					  >
+                        href="{{ store.url }}/cart"
+                      >
                         <i id="cart-summary-btn" slot="icon" class="header-btn__icon icon sicon-cart2"></i>
-						{% if cart.items_count > 0 %}
-							<span class="absolute w-5 h-5 top-0 -end-1 text-xs text-white flex justify-center items-center bg-danger p-[5px] rounded-full aspect-square">
-								{{ cart.items_count }}
-							</span>
-						{% endif %}
-						<!--<i slot="icon" class="header-btn__icon icon fa-regular fa-cart-shopping"></i>-->
-						<!--<svg class="header-btn__icon icon" xmlns="http://www.w3.org/2000/svg">-->
-						<!--	<path fill="none" d="M0 0h24v24H0V0z"></path>-->
-						<!--	<path d="M15.55 13c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0 0 0 20.01 4H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 15.37 5.48 17 7 17h12v-2H7l1.1-2h7.45zM6.16 6h12.15l-2.76 5H8.53L6.16 6zM7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"></path>-->
-						<!--</svg>-->
+                        {% if cart.items_count > 0 %}
+                          <span class="absolute w-5 h-5 top-0 -end-1 text-xs text-white flex justify-center items-center bg-danger p-[5px] rounded-full aspect-square">
+                            {{ cart.items_count }}
+                          </span>
+                        {% endif %}
                       </a>
-						<!-- <button class="header-btn" onclick='document.querySelector("salla-search").open()'>-->
-						<!--<i class="sicon-search"></i>-->
-						<!-- </button>-->
-						<!-- <salla-search></salla-search>-->
                   </div>
+
               </div>
 
               <custom-main-menu></custom-main-menu>
-              
+
           </div>
       </div>
   </div>
