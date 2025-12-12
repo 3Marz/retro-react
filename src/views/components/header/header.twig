@@ -51,7 +51,7 @@
           <div class="h-full container lg:pt-6 in-inner">
               <div class="flex items-center relative h-full">
 
-                  <div class="w-full h-full flex items-center justify-start">
+                  <div class="w-[30%] h-full flex items-center justify-start">
                       <a class="lg:hidden mburger mburger--collapse leading-none h-full w-12 flex items-center justify-center" href="#mobile-menu" aria-label="Open-menu">
                         <i class="sicon-menu text-2xl"></i>
                       </a>
@@ -67,7 +67,7 @@
                       {% endif %}
                   </div>
 
-                  <div class="w-full h-full flex justify-center items-center">
+                  <div class="w-[40%] h-full flex justify-center items-center">
                       <a class="navbar-brand pointer-events-auto" href="{{ store.url }}">
                         <img fetchpriority="high" width="100%" height="100%" loading="eager" src="{{ theme.settings.get('sub_logo_header') ? theme.settings.get('sub_logo_header') : store.logo }}" alt="{{ store.name }} logo">
                         {% if is_page('index') %}
@@ -78,7 +78,7 @@
                       </a>
                   </div>
 
-                  <div class="w-full h-full flex items-center justify-end">
+                  <div class="w-[30%] h-full flex items-center justify-end">
                       {% if user.type=='user' %}
                         <salla-user-menu avatar-only show-header></salla-user-menu>
                       {% else %}
