@@ -154,6 +154,18 @@
             "required": false
         },
         {
+            "id": "sub_loading_image",
+            "type": "string",
+            "format": "image",
+            "label": "صورة شاشة التحميل البديلة",
+            "description": "الصورة المستخدمة لشاشة تحميل المتجر والتنقل بين الصفحات, اذا لم يتم تحديد اي صورة سيتم استخدام شعار المتجر.",
+            "labelHTML": null,
+            "placeholder": "e.g. https://hostname.com/image.png",
+            "icon": "sicon-image",
+            "value": null,
+            "required": false
+        },
+        {
             "type": "static",
             "id": "static-line1",
             "format": "line"

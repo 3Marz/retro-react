@@ -22,7 +22,7 @@
 
   .loader-init::after {
       content: "";
-	  background-image: url("{{ store.logo }}");
+	  background-image: url("{{ theme.settings.get('sub_loading_image') ? theme.settings.get('sub_loading_image') : store.logo }}");
 	  background-repeat: no-repeat;
 	  background-size: contain;
       width: 150px;
