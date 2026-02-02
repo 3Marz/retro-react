@@ -57,6 +57,15 @@ class ProductCard extends HTMLElement {
 	}
 
 	getProductBadge() {
+    if (this.product?.preorder?.label) {
+			return `
+        <div class="absolute w-full top-0 right-0 flex justify-center px-2.5 py-1.5">
+          <div class="promotion-title !static pointer-events-none">
+            ${this.product.preorder.label}
+          </div>
+        </div>`
+    }
+
 		if (this.product.promotion_title) {
 			return `
         <div class="absolute w-full top-0 right-0 flex justify-center px-2.5 py-1.5">
@@ -109,6 +118,10 @@ class ProductCard extends HTMLElement {
 	}
 
 	getAddButtonLabel() {
+    if(this.product.has_preorder_campaign) {
+        return salla.lang.get('pages.products.pre_order_now');
+    }
+
 		if (this.product.status === 'sale' && this.product.type === 'booking') {
 			return salla.lang.get('pages.cart.book_now');
 		}

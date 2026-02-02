@@ -311,6 +311,13 @@
                     <div class="w-full border-b border-base-200"></div>
                     {% endif %}
 
+                    {# Pre-order Campaign #}
+                    {% if product.has_preorder_campaign %}
+                        <section class="mt-5 p-5">
+                            <salla-count-down pre-order='{{ product.preorder|json_encode }}' boxed labeled></salla-count-down>
+                        </section>
+                    {% endif %}
+
                     <section class="w-full {{theme.settings.get('sticky_add_to_cart') ? 'sticky-product-bar bg-base-50 sm:bg-transparent shadow-sm z-10' : ''}}">
 
                       <div class="flex gap-4 justify-between items-end w-full px-3 sm:px-0">
@@ -350,9 +357,10 @@
 
                         {# Add to cart #}
                         <salla-add-product-button
-								quick-buy
+                                {{product.can_quick_buy ? 'quick-buy' : ''}}
                                 {{theme.settings.get('sticky_add_to_cart') ? ' support-sticky-bar' : ''}}
                                 {{product.is_require_shipping ? 'required-shipping' : ''}}
+                                {{product.has_preorder_campaign ? 'has-pre-order' : ''}}
                                 amount="{{ product.base_currency_price }}"
                                 class="mt-5 w-full sticky-product-bar__btn"
                                 product-status="{{ product.status }}"
