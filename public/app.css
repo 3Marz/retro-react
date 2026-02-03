@@ -8541,8 +8541,8 @@ input[type=radio].sr-only:checked ~ div.drawer-background {
 .sm\:mb-24{margin-bottom:6rem}
 .sm\:mb-6{margin-bottom:1.5rem}
 .sm\:mt-0{margin-top:0px}
-.sm\:mt-8{margin-top:2rem}
 .sm\:mt-16{margin-top:4rem}
+.sm\:mt-8{margin-top:2rem}
 .sm\:block{display:block}
 .sm\:inline-flex{display:inline-flex}
 .sm\:grid{display:grid}
