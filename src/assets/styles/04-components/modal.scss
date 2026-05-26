@@ -1,17 +1,17 @@
 
-salla-modal {
-  .s-login-modal {
-    
-    .s-modal-close {
-      @apply bg-white rounded-br-[50%];
-      svg {
-        @apply fill-red-500;
-      }
+.s-login-modal {
+  
+  .s-modal-close {
+    @apply rounded-br-[50%];
+    background-color: white !important;
+    svg {
+      fill: red !important;
     }
+  }
 
-    .s-modal-body {
-      @apply border-b-0 sm:border-b bg-white border border-base-200 max-h-dvh overflow-scroll;
-    }
+  .s-modal-body {
+    @apply border-b-0 sm:border-b border border-base-200 max-h-dvh overflow-scroll;
+    background-color: white !important;
   }
 }
 

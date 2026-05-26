@@ -44,6 +44,14 @@ salla-gifting {
 }
 
 .s-comments {
+  &-count-label {
+    @apply text-text-color opacity-70;
+  }
+
+  &-item-timestamp {
+    @apply text-text-color opacity-70;
+  }
+
   &-page {
     @apply pt-16;
   }
