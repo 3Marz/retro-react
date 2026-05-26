@@ -44,11 +44,13 @@
                 {% for link in component.links %}
                   {% if link.title %}
                     <div class="swiper-slide w-1/3 sm:w-1/4 lg:w-[16%]">
-                        <a href="{{ link.url }}" class="slide--cat-entry text-sm sm:text-base lg:text-lg text-base-50 bg-primary-d">
-                              <i class="{{ link.icon }} mb-1 lg:mb-3"></i>
-                              <div class="text-center px-2">
-                                <span class="after:bg-text-color text-xs sm:text-sm md:text-base lg:text-lg">{{ link.title }}</span>
-                              </div>
+                        <a href="{{ link.url }}" class="slide--cat-entry text-sm sm:text-base lg:text-lg text-base-50">
+                          <div class="w-full h-full text-center flex flex-col items-center justify-center text-base-50 bg-primary-d/45">
+                            <i class="{{ link.icon }} mb-1 lg:mb-3"></i>
+                            <div class="text-center px-2">
+                              <span class="text-xs sm:text-sm md:text-base lg:text-lg">{{ link.title }}</span>
+                            </div>
+                          </div>
                         </a>
                     </div>
                   {% endif %}
