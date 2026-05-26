@@ -6047,6 +6047,12 @@ input[type=radio].sr-only:checked ~ div.absolute {
 input[type=text]:disabled {
   color: #838383;
 }
+.s-localization-modal-label {
+  color: var(--text-color);
+}
+.s-login-modal-label {
+  color: var(--text-color);
+}
 .form-label{margin-bottom:0.625rem;display:block;font-size:0.875rem;line-height:1.25rem;font-weight:700;--tw-text-opacity:1;color:rgba(55, 65, 81, 1);color:rgba(55, 65, 81, var(--tw-text-opacity, 1))}
 @media (min-width: 640px){
 .form-label{margin-top:1px}}
@@ -8444,6 +8450,9 @@ input[type=radio].sr-only:checked ~ div.drawer-background {
 .s-form-control{border-radius:9999px;border-color:var(--base-300);--tw-bg-opacity:1;background-color:rgba(255, 255, 255, 1);background-color:rgba(255, 255, 255, var(--tw-bg-opacity, 1))}
 .s-form-control:focus{border-color:#414042;border-color:var(--color-primary)}
 .s-product-options-wrapper{background-color:transparent}
+.s-product-options-option-label {
+  color: var(--text-color);
+}
 .s-product-options-colors-item label span {
   border-color: var(--base-300) !important;
 }
