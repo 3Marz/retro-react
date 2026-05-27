@@ -40,14 +40,14 @@ importers:
         specifier: ^7.28.5
         version: 7.29.0(@babel/core@7.29.0)
       '@salla.sa/twilight':
-        specifier: ^2.14.345
-        version: 2.14.345(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.99.9)
+        specifier: ^2.14.453
+        version: 2.14.453(@types/dlv@1.1.5)(webpack@5.99.9)
       '@salla.sa/twilight-components':
         specifier: ^2.14.345
-        version: 2.14.345(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.99.9)
+        version: 2.14.345(@types/dlv@1.1.5)(webpack@5.99.9)
       '@salla.sa/twilight-tailwind-theme':
-        specifier: ^2.14.345
-        version: 2.14.345
+        specifier: ^2.14.453
+        version: 2.14.453
       '@tailwindcss/forms':
         specifier: ^0.5.2
         version: 0.5.10(tailwindcss@3.4.17)
@@ -915,8 +915,10 @@ packages:
     peerDependencies:
       '@jitsu/protocols': 1.10.1
 
-  '@jitsu/protocols@1.10.0':
-    resolution: {integrity: sha512-1mmjtXtQimyevQJXzWqmK5QpxXTOJgX4yS5UWNWqtrXcaXEcYS5aDWLgCRa3l296qpwhXrBWtIlYa5XpqRK4oQ==}
+  '@jitsu/js@1.10.4':
+    resolution: {integrity: sha512-FTMIH7TnfzK+o+wODV/TQ37VeTIKigMqkoWE7iOnEKmBscToYsaEfXShBOcrTq/O//ENujcy/J8no+COuC/bqw==}
+    peerDependencies:
+      '@jitsu/protocols': 1.10.4
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1061,14 +1063,25 @@ packages:
   '@salla.sa/base@2.14.345':
     resolution: {integrity: sha512-uLsfgAcjBLABe4l7yij/KpSW8ChYzLWgQv7RswqVviHPinppAma9gyPW1KnHft/4Ha3IKdgSXI5xMd1pD+EIng==}
 
+  '@salla.sa/base@2.14.453':
+    resolution: {integrity: sha512-1sbAd6URldmoQ29F+K0UmFr8q0pF+kVY8lQwLLm7iPHWYYp0kS3o1Xq5lTLWKQymKUjrUKaA6/Xn1SmElcuw/A==}
+
   '@salla.sa/twilight-components@2.14.345':
     resolution: {integrity: sha512-4T0RVQ+omj35w1C6ZEnjibqH3ErzB6ueWs/wugekCe6F8iBZayNmen/0ffkCEqVOIwRPdkNQN91ADyN+/U2IOQ==}
 
   '@salla.sa/twilight-tailwind-theme@2.14.345':
     resolution: {integrity: sha512-UUCB+5Qj/iLT7ARen6n1F5qxqcZSP5khQOdjzbU0FWQ9hlkfCt1dG1RXVVCcay/89h1esKvj96AAkXsu/0tvkw==}
 
+  '@salla.sa/twilight-tailwind-theme@2.14.453':
+    resolution: {integrity: sha512-7JIFKYvXE+o4LuSW48FGMm2SqrqHlWvj9taJ25X0+8r8w0j7gXd7rqQF9Pss2mCbgemPWHLI6HFARxx+rmeNTg==}
+
   '@salla.sa/twilight@2.14.345':
     resolution: {integrity: sha512-3HdqpC4oxvRX02JT+9vAhl2wIWPjrwACaiPvEEc03KEF/XpwFR4wTuqsmdgw81ibtrgm9M8plzIrLKfxTdKnAA==}
+    peerDependencies:
+      webpack: ^4 || ^5
+
+  '@salla.sa/twilight@2.14.453':
+    resolution: {integrity: sha512-qkJK0TBcJbXHgNg1zuxq90BGd0rjkg18uXBi4YSdBHhjh4NWz30eiyBuxhnA2MunfvoXiO3aRoEnQXPXAOLKYQ==}
     peerDependencies:
       webpack: ^4 || ^5
 
@@ -1220,6 +1233,10 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
+  agent-base@6.0.2:
+    resolution: {integrity: sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==}
+    engines: {node: '>= 6.0.0'}
+
   ajv-formats@2.1.1:
     resolution: {integrity: sha512-Wx0Kx52hxE7C18hkMEggYlEifqWZtYaRgouJor+WMdPnQyEK13vgEWyVNup7SoeeoLMsr4kf5h6dOW11I15MUA==}
     peerDependencies:
@@ -1288,6 +1305,9 @@ packages:
 
   axios@1.10.0:
     resolution: {integrity: sha512-/1xYAC4MP/HEG+3duIhFr4ZQXR4sQXOIe+o6sdqzeykGLx6Upp/1p8MHqhINOvGeP7xyNHe7tsiJByc4SSVUxw==}
+
+  axios@1.16.1:
+    resolution: {integrity: sha512-caYkukvroVPO8KrzuJEb50Hm07KwfBZPEC3VeFHTsqWHvKTsy54hjJz9BS/cdaypROE2rH6xvm9mHX4fgWkr3A==}
 
   babel-loader-exclude-node-modules-except@1.2.1:
     resolution: {integrity: sha512-kp/JcdRhhYKprE9fYRquyasqtrdRKXqBj0BVGB9OYxEzdBTpD/8e6w1K1gafyHgntj7f9JxLhi4phOrnCMKD6Q==}
@@ -1850,12 +1870,25 @@ packages:
       debug:
         optional: true
 
+  follow-redirects@1.16.0:
+    resolution: {integrity: sha512-y5rN/uOsadFT/JfYwhxRS5R7Qce+g3zG97+JrtFZlC9klX/W5hD7iiLzScI4nZqUS7DNUdhPgw4xI8W2LuXlUw==}
+    engines: {node: '>=4.0'}
+    peerDependencies:
+      debug: '*'
+    peerDependenciesMeta:
+      debug:
+        optional: true
+
   foreground-child@3.3.1:
     resolution: {integrity: sha512-gIXjKqtFuWEgzFRJA9WCQeSJLZDjgJUOMCMzxtvFq/37KojM1BFGufqsCy0r4qSQmYLsZYMeyRqzIWOMup03sw==}
     engines: {node: '>=14'}
 
   form-data@4.0.3:
     resolution: {integrity: sha512-qsITQPfmvMOSAdeyZ+12I1c+CKSstAFAwu+97zrnWAbIr5u8wfsExUzCesVLC8NgHuRUqNN4Zy6UPWUTRGslcA==}
+    engines: {node: '>= 6'}
+
+  form-data@4.0.5:
+    resolution: {integrity: sha512-8RipRLol37bNs2bhoV67fiTEvdTrbMUYcFTiy3+wuuOnUog2QBHCZWXDRijWQfAkhBj2Uf5UnVaiWwA5vdd82w==}
     engines: {node: '>= 6'}
 
   fraction.js@4.3.7:
@@ -1933,6 +1966,14 @@ packages:
   hasown@2.0.2:
     resolution: {integrity: sha512-0hJU9SCPvmMzIBdZFqNPXWa6dqh7WdH0cII9y+CyS8rG3nL48Bclra9HmKhVVUHyPWNH5Y7xDwAB7bfgSjkUMQ==}
     engines: {node: '>= 0.4'}
+
+  hasown@2.0.3:
+    resolution: {integrity: sha512-ej4AhfhfL2Q2zpMmLo7U1Uv9+PyhIZpgQLGT1F9miIGmiCJIoCgSmczFdrc97mWT4kVY72KA+WnnhJ5pghSvSg==}
+    engines: {node: '>= 0.4'}
+
+  https-proxy-agent@5.0.1:
+    resolution: {integrity: sha512-dFcAjpTQFgoLMzC2VwU+C/CbS7uRL0lWmxDITmqm7C+7F0Odmj6s9l6alZc6AELXhrnggM2CeWSXHGOdX2YtwA==}
+    engines: {node: '>= 6'}
 
   icss-utils@5.1.0:
     resolution: {integrity: sha512-soFhflCVWLfRNOPU3iv5Z9VUdT44xFRbzjLsEzSr5AQmgqPMTHdU3PMT1Cf1ssx8fLNJDA1juftYl+PUcv3MqA==}
@@ -2102,6 +2143,9 @@ packages:
 
   lodash@4.17.21:
     resolution: {integrity: sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg==}
+
+  lodash@4.18.1:
+    resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
 
   lru-cache@10.4.3:
     resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
@@ -2703,6 +2747,10 @@ packages:
 
   proxy-from-env@1.1.0:
     resolution: {integrity: sha512-D+zkORCbA9f1tdWRK0RaCR3GPv50cMxcrz4X8k5LTSUD1Dkw47mKJEZQNunItRTkWwgtaUSo1RVFRIG9ZXiFYg==}
+
+  proxy-from-env@2.1.0:
+    resolution: {integrity: sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==}
+    engines: {node: '>=10'}
 
   queue-microtask@1.2.3:
     resolution: {integrity: sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==}
@@ -4115,14 +4163,17 @@ snapshots:
       '@types/yargs': 17.0.35
       chalk: 4.1.2
 
-  '@jitsu/js@1.10.1(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)':
+  '@jitsu/js@1.10.1(@types/dlv@1.1.5)':
     dependencies:
-      '@jitsu/protocols': 1.10.0
       analytics: 0.8.9(@types/dlv@1.1.5)
     transitivePeerDependencies:
       - '@types/dlv'
 
-  '@jitsu/protocols@1.10.0': {}
+  '@jitsu/js@1.10.4(@types/dlv@1.1.5)':
+    dependencies:
+      analytics: 0.8.9(@types/dlv@1.1.5)
+    transitivePeerDependencies:
+      - '@types/dlv'
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -4262,10 +4313,17 @@ snapshots:
       lodash: 4.17.21
       store: 2.0.12
 
-  '@salla.sa/twilight-components@2.14.345(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.99.9)':
+  '@salla.sa/base@2.14.453':
+    dependencies:
+      '@types/applepayjs': 14.0.9
+      eventemitter2: 6.4.9
+      lodash: 4.18.1
+      store: 2.0.12
+
+  '@salla.sa/twilight-components@2.14.345(@types/dlv@1.1.5)(webpack@5.99.9)':
     dependencies:
       '@salla.sa/applepay': 2.14.345
-      '@salla.sa/twilight': 2.14.345(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.99.9)
+      '@salla.sa/twilight': 2.14.345(@types/dlv@1.1.5)(webpack@5.99.9)
       '@salla.sa/twilight-tailwind-theme': 2.14.345
       '@types/node': 20.19.2
       animejs: 3.2.2
@@ -4292,11 +4350,29 @@ snapshots:
 
   '@salla.sa/twilight-tailwind-theme@2.14.345': {}
 
-  '@salla.sa/twilight@2.14.345(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.99.9)':
+  '@salla.sa/twilight-tailwind-theme@2.14.453': {}
+
+  '@salla.sa/twilight@2.14.345(@types/dlv@1.1.5)(webpack@5.99.9)':
     dependencies:
-      '@jitsu/js': 1.10.1(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)
+      '@jitsu/js': 1.10.1(@types/dlv@1.1.5)
       '@salla.sa/base': 2.14.345
       axios: 1.10.0
+      infinite-scroll: 4.0.1
+      jwt-decode: 4.0.0
+      lang.js: 1.1.14
+      webpack: 5.99.9(webpack-cli@5.1.4)
+      websocket: 1.0.35
+    transitivePeerDependencies:
+      - '@jitsu/protocols'
+      - '@types/dlv'
+      - debug
+      - supports-color
+
+  '@salla.sa/twilight@2.14.453(@types/dlv@1.1.5)(webpack@5.99.9)':
+    dependencies:
+      '@jitsu/js': 1.10.4(@types/dlv@1.1.5)
+      '@salla.sa/base': 2.14.453
+      axios: 1.16.1
       infinite-scroll: 4.0.1
       jwt-decode: 4.0.0
       lang.js: 1.1.14
@@ -4469,6 +4545,12 @@ snapshots:
 
   acorn@8.14.1: {}
 
+  agent-base@6.0.2:
+    dependencies:
+      debug: 4.4.3
+    transitivePeerDependencies:
+      - supports-color
+
   ajv-formats@2.1.1(ajv@8.17.1):
     optionalDependencies:
       ajv: 8.17.1
@@ -4540,6 +4622,16 @@ snapshots:
       proxy-from-env: 1.1.0
     transitivePeerDependencies:
       - debug
+
+  axios@1.16.1:
+    dependencies:
+      follow-redirects: 1.16.0
+      form-data: 4.0.5
+      https-proxy-agent: 5.0.1
+      proxy-from-env: 2.1.0
+    transitivePeerDependencies:
+      - debug
+      - supports-color
 
   babel-loader-exclude-node-modules-except@1.2.1:
     dependencies:
@@ -5083,6 +5175,8 @@ snapshots:
 
   follow-redirects@1.15.9: {}
 
+  follow-redirects@1.16.0: {}
+
   foreground-child@3.3.1:
     dependencies:
       cross-spawn: 7.0.6
@@ -5094,6 +5188,14 @@ snapshots:
       combined-stream: 1.0.8
       es-set-tostringtag: 2.1.0
       hasown: 2.0.2
+      mime-types: 2.1.35
+
+  form-data@4.0.5:
+    dependencies:
+      asynckit: 0.4.0
+      combined-stream: 1.0.8
+      es-set-tostringtag: 2.1.0
+      hasown: 2.0.3
       mime-types: 2.1.35
 
   fraction.js@4.3.7: {}
@@ -5174,6 +5276,17 @@ snapshots:
   hasown@2.0.2:
     dependencies:
       function-bind: 1.1.2
+
+  hasown@2.0.3:
+    dependencies:
+      function-bind: 1.1.2
+
+  https-proxy-agent@5.0.1:
+    dependencies:
+      agent-base: 6.0.2
+      debug: 4.4.3
+    transitivePeerDependencies:
+      - supports-color
 
   icss-utils@5.1.0(postcss@8.5.3):
     dependencies:
@@ -5312,6 +5425,8 @@ snapshots:
   lodash.uniq@4.5.0: {}
 
   lodash@4.17.21: {}
+
+  lodash@4.18.1: {}
 
   lru-cache@10.4.3: {}
 
@@ -5893,6 +6008,8 @@ snapshots:
       source-map-js: 1.2.1
 
   proxy-from-env@1.1.0: {}
+
+  proxy-from-env@2.1.0: {}
 
   queue-microtask@1.2.3: {}
 
