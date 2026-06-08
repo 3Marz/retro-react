@@ -52,10 +52,12 @@
 
         </div>
 
+      {% if not theme.settings.get('disable_salla_menu') %}
 			<div>
 				<h3>{{ trans('blocks.footer.pages_links') }}</h3>
 				<salla-menu source="footer"></salla-menu>
 			</div>
+      {% endif %}
 
 			<div>
 				<salla-contacts></salla-contacts>

@@ -283,6 +283,18 @@
             "required": false
         },
         {
+            "id": "disable_salla_menu",
+            "type": "boolean",
+            "format": "switch",
+            "label": "إخفاء قائمة الروابط المهمة",
+            "description": null,
+            "labelHTML": null,
+            "icon": "sicon-toggle-off",
+            "value": false,
+            "selected": false,
+            "required": false
+        },
+        {
             "type": "static",
             "id": "static-line5",
             "format": "line"
