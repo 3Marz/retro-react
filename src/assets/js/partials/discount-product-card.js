@@ -143,7 +143,7 @@ class DiscountProductCard extends HTMLElement {
             <salla-button
               size="medium"
               shape="icon"
-              color="dark"
+              color="primary"
               fill="outline"
               name="product-name-${this.product.id}"
               aria-label="Quick view product"
