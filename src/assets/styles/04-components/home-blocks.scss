@@ -470,8 +470,21 @@
 .s-blocks-wrapper{
   @apply empty:hidden;
 
-  .s-block{ 
+  :not(.s-information-page) .s-block{ 
     @apply first:mt-0;
+  }
+
+  &:empty {   
+    + .container--products-list,
+    + .container--product-details{
+      @apply mt-0 #{!important}
+    }
+  }
+
+  &.s-information-page{
+    &.s-block.s-block--full-bg:first-of-type{
+      @apply mt-0;
+    }
   }
 }
 
