@@ -1079,6 +1079,7 @@ select{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/
 .my-10{margin-top:2.5rem;margin-bottom:2.5rem}
 .my-2{margin-top:0.5rem;margin-bottom:0.5rem}
 .\!mb-0{margin-bottom:0px !important}
+.\!mt-0{margin-top:0px !important}
 .-mb-52{margin-bottom:-13rem}
 .-mt-62{margin-top:-248px}
 .mb-1{margin-bottom:0.25rem}
@@ -1102,7 +1103,6 @@ select{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/
 .mt-10{margin-top:2.5rem}
 .mt-16{margin-top:4rem}
 .mt-2{margin-top:0.5rem}
-.mt-2\.5{margin-top:0.625rem}
 .mt-3{margin-top:0.75rem}
 .mt-4{margin-top:1rem}
 .mt-5{margin-top:1.25rem}
@@ -1163,7 +1163,6 @@ select{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/
 .min-h-\[34px\]{min-height:34px}
 .min-h-\[528px\]{min-height:528px}
 .min-h-full{min-height:100%}
-.min-h-screen{min-height:100vh}
 .\!w-36{width:9rem !important}
 .\!w-\[160px\]{width:160px !important}
 .w-1\/3{width:33.333333%}
@@ -1182,7 +1181,6 @@ select{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/
 .w-6{width:1.5rem}
 .w-62{width:248px}
 .w-7{width:1.75rem}
-.w-8{width:2rem}
 .w-\[200\%\]{width:200%}
 .w-\[30\%\]{width:30%}
 .w-\[4\.5rem\]{width:4.5rem}
@@ -1263,8 +1261,8 @@ to{transform:rotate(360deg)}}
 .divide-base-300 > :not([hidden]) ~ :not([hidden]){border-color:var(--base-300)}
 .self-start{align-self:flex-start}
 .justify-self-center{justify-self:center}
+.overflow-auto{overflow:auto}
 .overflow-hidden{overflow:hidden}
-.overflow-visible{overflow:visible}
 .overflow-x-hidden{overflow-x:hidden}
 .text-ellipsis{text-overflow:ellipsis}
 .whitespace-nowrap{white-space:nowrap}
@@ -1298,7 +1296,6 @@ to{transform:rotate(360deg)}}
 .border-green-300{--tw-border-opacity:1;border-color:rgba(134, 239, 172, 1);border-color:rgba(134, 239, 172, var(--tw-border-opacity, 1))}
 .border-primary{border-color:#414042;border-color:var(--color-primary)}
 .border-b-primary{border-bottom-color:#414042;border-bottom-color:var(--color-primary)}
-.\!bg-white{--tw-bg-opacity:1 !important;background-color:rgba(255, 255, 255, 1) !important;background-color:rgba(255, 255, 255, var(--tw-bg-opacity, 1)) !important}
 .bg-\[\#7a0000\]{--tw-bg-opacity:1;background-color:rgba(122, 0, 0, 1);background-color:rgba(122, 0, 0, var(--tw-bg-opacity, 1))}
 .bg-base-100{background-color:var(--base-100)}
 .bg-base-200{background-color:var(--base-200)}
@@ -1371,7 +1368,6 @@ to{transform:rotate(360deg)}}
 .pb-5{padding-bottom:1.25rem}
 .pb-6{padding-bottom:1.5rem}
 .pb-7{padding-bottom:1.75rem}
-.pb-8{padding-bottom:2rem}
 .pl-5{padding-left:1.25rem}
 .pr-14{padding-right:3.5rem}
 .pt-0{padding-top:0px}
@@ -1435,7 +1431,6 @@ to{transform:rotate(360deg)}}
 .text-red-400{--tw-text-opacity:1;color:rgba(248, 113, 113, 1);color:rgba(248, 113, 113, var(--tw-text-opacity, 1))}
 .text-red-500{--tw-text-opacity:1;color:rgba(239, 68, 68, 1);color:rgba(239, 68, 68, var(--tw-text-opacity, 1))}
 .text-red-600{--tw-text-opacity:1;color:rgba(220, 38, 38, 1);color:rgba(220, 38, 38, var(--tw-text-opacity, 1))}
-.text-red-700{--tw-text-opacity:1;color:rgba(185, 28, 28, 1);color:rgba(185, 28, 28, var(--tw-text-opacity, 1))}
 .text-red-800{--tw-text-opacity:1;color:rgba(153, 27, 27, 1);color:rgba(153, 27, 27, var(--tw-text-opacity, 1))}
 .text-text-color{color:var(--text-color)}
 .text-white{--tw-text-opacity:1;color:rgba(255, 255, 255, 1);color:rgba(255, 255, 255, var(--tw-text-opacity, 1))}
@@ -8615,6 +8610,9 @@ input[type=radio].sr-only:checked ~ div.s-block--slider-with-bg .slider-bg:befor
 .s-block--tabs-produtcs + .s-block--tabs-produtcs {
   padding-top: 2em;
 }
+.s-blocks-wrapper:empty{display:none}
+.s-blocks-wrapper .s-block:first-child{margin-top:0px}
+.container--breadcrumbs, .container--breadcrumbs + .s-blocks-wrapper{margin-top:0px !important}
 salla-slider{display:block}
 salla-slider .s-slider-block__title .s-slider-block__title{min-height:0px;justify-content:space-between}
 salla-slider .s-slider-block__title .s-slider-block__title:has(.s-slider-block__title-right){min-height:2.5rem}
@@ -8829,9 +8827,9 @@ salla-gifting .s-list-tile-item{gap:0.75rem;--tw-bg-opacity:1;background-color:r
 .s-comments-item{border-color:var(--base-300)}
 .s-comments-item-content{color:var(--text-color);opacity:0.7}
 .s-comments-item-avatar-img{border-width:1px;border-color:var(--base-200)}
-.s-comments-product{margin-bottom:1rem;background-color:var(--base-100);padding-top:1rem;padding-bottom:1rem}
+.s-comments-product{background-color:var(--base-100);padding-top:1rem;padding-bottom:1rem}
 @media (min-width: 768px){
-.s-comments-product{margin-bottom:3.5rem;padding-top:3.5rem;padding-bottom:3.5rem}}
+.s-comments-product{padding-top:3.5rem;padding-bottom:3.5rem}}
 .s-comments-product .s-comments-container{width:100%;margin-right:auto;margin-left:auto;padding-right:10px;padding-left:10px}
 @media (min-width: 1200px){
 .s-comments-product .s-comments-container{max-width:1200px}}
@@ -9910,6 +9908,7 @@ input[type=radio].sr-only:checked ~ div.drawer-background {
 .sm\:mb-0{margin-bottom:0px}
 .sm\:mb-24{margin-bottom:6rem}
 .sm\:mb-6{margin-bottom:1.5rem}
+.sm\:mb-8{margin-bottom:2rem}
 .sm\:mt-0{margin-top:0px}
 .sm\:mt-16{margin-top:4rem}
 .sm\:mt-8{margin-top:2rem}
@@ -9937,6 +9936,7 @@ input[type=radio].sr-only:checked ~ div.drawer-background {
 .sm\:gap-4{gap:1rem}
 .sm\:gap-6{gap:1.5rem}
 .sm\:gap-8{gap:2rem}
+.sm\:space-y-16 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(4rem * (1 - 0));margin-top:calc(4rem * (1 - var(--tw-space-y-reverse)));margin-top:calc(4rem * calc(1 - 0));margin-top:calc(4rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(4rem * 0);margin-bottom:calc(4rem * var(--tw-space-y-reverse))}
 .sm\:bg-transparent{background-color:transparent}
 .sm\:p-4{padding:1rem}
 .sm\:p-6{padding:1.5rem}
@@ -10000,7 +10000,6 @@ input[type=radio].sr-only:checked ~ div.drawer-background {
 .md\:space-y-0 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0px * (1 - 0));margin-top:calc(0px * (1 - var(--tw-space-y-reverse)));margin-top:calc(0px * calc(1 - 0));margin-top:calc(0px * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0px * 0);margin-bottom:calc(0px * var(--tw-space-y-reverse))}
 .md\:overflow-hidden{overflow:hidden}
 .md\:border-t{border-top-width:1px}
-.md\:border-none{border-style:none}
 .md\:p-0{padding:0px}
 .md\:p-14{padding:3.5rem}
 .md\:p-3{padding:0.75rem}
@@ -10010,7 +10009,6 @@ input[type=radio].sr-only:checked ~ div.drawer-background {
 .md\:px-6{padding-left:1.5rem;padding-right:1.5rem}
 .md\:py-0{padding-top:0px;padding-bottom:0px}
 .md\:py-4{padding-top:1rem;padding-bottom:1rem}
-.md\:pb-16{padding-bottom:4rem}
 .md\:text-2xl{font-size:1.5rem;line-height:2rem}
 .md\:text-2xl\/10{font-size:1.5rem;line-height:2.5rem}
 .md\:text-3xl{font-size:1.875rem;line-height:2.25rem}
