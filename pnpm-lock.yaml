@@ -40,14 +40,14 @@ importers:
         specifier: ^7.28.5
         version: 7.29.0(@babel/core@7.29.0)
       '@salla.sa/twilight':
-        specifier: ^2.14.483
-        version: 2.14.484(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(webpack@5.99.9)
+        specifier: ^2.14.492
+        version: 2.14.492(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(webpack@5.99.9)
       '@salla.sa/twilight-components':
-        specifier: ^2.14.483
-        version: 2.14.484(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(lit@3.3.3)(webpack@5.99.9)
+        specifier: ^2.14.492
+        version: 2.14.492(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(lit@3.3.3)(webpack@5.99.9)
       '@salla.sa/twilight-tailwind-theme':
-        specifier: ^2.14.483
-        version: 2.14.484
+        specifier: ^2.14.492
+        version: 2.14.492
       '@tailwindcss/forms':
         specifier: ^0.5.2
         version: 0.5.10(tailwindcss@3.4.17)
@@ -1070,20 +1070,20 @@ packages:
     resolution: {integrity: sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==}
     engines: {node: '>=14'}
 
-  '@salla.sa/applepay@2.14.484':
-    resolution: {integrity: sha512-M03iVuip/CwlwKZ7V63eaIsNh8gEWTRdjCNMxQW+YlHVsVqnHnaAU8tt2bSBHXjoO7uk3NZPoUynaia7ZMVGaw==}
+  '@salla.sa/applepay@2.14.492':
+    resolution: {integrity: sha512-7AfvgZQ3Xnmp/bvluC4oQTtCxquSEEd8sLCI1TV+Ds1O9k6dz3hZM+0PRaVHZ0FUSM3CV0OXzgJH7XRn0eymSg==}
 
-  '@salla.sa/base@2.14.484':
-    resolution: {integrity: sha512-jvzS5upMbSfWr5Bv1QWUO3LXzAVFXt1OP2+6aICT2+YLlS7R2ncYIpNb5zsLFiKXBXoAC0JK2I9Hlbgqs6IbTQ==}
+  '@salla.sa/base@2.14.492':
+    resolution: {integrity: sha512-NcLaS2ZngNa1lbdy+5AAg+aTpdVdH5D+K0n0zAmx2XwvbA9mOxjVUC6Ezq5aLqezJLVh8oMhMj50yUCbB3F1vg==}
 
-  '@salla.sa/twilight-components@2.14.484':
-    resolution: {integrity: sha512-ef4wLfkHKVozW2kIdxdYVqCq3OF62nnru/b3VSD/J55LMe+tfBHG+0+980A1c9KEPERAhkmPiVE3/A3PR7k5OA==}
+  '@salla.sa/twilight-components@2.14.492':
+    resolution: {integrity: sha512-s3mgBL/Qix8UZjw7611zKemaTbqH/hKAWCyIDt8cYucJ3rxLpTqtQqHRxm5ih76zMU/up0rZnrp7Wp5lipYIOw==}
 
-  '@salla.sa/twilight-tailwind-theme@2.14.484':
-    resolution: {integrity: sha512-A9pHV4u0bmgPLIunzQ5G4kvsDHXzflN7QI84lvWftfyfgnkh8RypvVKu3pQl9hImSFXhGnUFmjNsaIN26++EKg==}
+  '@salla.sa/twilight-tailwind-theme@2.14.492':
+    resolution: {integrity: sha512-tDm+r1a32QyOC1C40fGQ2I1j0p4txFDYusbkcF6xBz/Fgk3QGRmGUKy9F5AS1mDQyvZ6cnEKm+htjwvDe7+Oew==}
 
-  '@salla.sa/twilight@2.14.484':
-    resolution: {integrity: sha512-P+PAQ5TSHvvJbT+KL0JvC9HVrtW2RxZbsFetk4+HNgK/JQtnVEgqfU/UYWfpvOdhFdWFP/0XJOPh+10qE1QNag==}
+  '@salla.sa/twilight@2.14.492':
+    resolution: {integrity: sha512-05w4qC47wXIvnY6hJVaiRFWufqj7h3KH6uIgln+sMxBhM3vEtCbhdoTprJuITh6PGICPgPAHeytXG5QL3SDWfA==}
     peerDependencies:
       webpack: ^4 || ^5
 
@@ -4336,26 +4336,26 @@ snapshots:
   '@pkgjs/parseargs@0.11.0':
     optional: true
 
-  '@salla.sa/applepay@2.14.484':
+  '@salla.sa/applepay@2.14.492':
     dependencies:
       axios: 1.16.1
     transitivePeerDependencies:
       - debug
       - supports-color
 
-  '@salla.sa/base@2.14.484':
+  '@salla.sa/base@2.14.492':
     dependencies:
       '@types/applepayjs': 14.0.9
       eventemitter2: 6.4.9
       lodash: 4.18.1
       store: 2.0.12
 
-  '@salla.sa/twilight-components@2.14.484(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(lit@3.3.3)(webpack@5.99.9)':
+  '@salla.sa/twilight-components@2.14.492(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(lit@3.3.3)(webpack@5.99.9)':
     dependencies:
       '@googlemaps/markerclusterer': 2.6.2
-      '@salla.sa/applepay': 2.14.484
-      '@salla.sa/twilight': 2.14.484(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(webpack@5.99.9)
-      '@salla.sa/twilight-tailwind-theme': 2.14.484
+      '@salla.sa/applepay': 2.14.492
+      '@salla.sa/twilight': 2.14.492(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(webpack@5.99.9)
+      '@salla.sa/twilight-tailwind-theme': 2.14.492
       '@salla.sa/ui-address-autocomplete-widget': 1.2.1
       '@salla.sa/ui-google-map-render': 1.2.1(@googlemaps/markerclusterer@2.6.2)(@salla.sa/ui-address-autocomplete-widget@1.2.1)(lit@3.3.3)
       '@types/node': 20.19.2
@@ -4383,12 +4383,12 @@ snapshots:
       - supports-color
       - webpack
 
-  '@salla.sa/twilight-tailwind-theme@2.14.484': {}
+  '@salla.sa/twilight-tailwind-theme@2.14.492': {}
 
-  '@salla.sa/twilight@2.14.484(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(webpack@5.99.9)':
+  '@salla.sa/twilight@2.14.492(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(webpack@5.99.9)':
     dependencies:
       '@jitsu/js': 1.10.4(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)
-      '@salla.sa/base': 2.14.484
+      '@salla.sa/base': 2.14.492
       axios: 1.16.1
       infinite-scroll: 4.0.1
       jwt-decode: 4.0.0

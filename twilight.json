@@ -24,6 +24,12 @@
         "menu-images",
         "filters"
     ],
+    "groups": [
+        {"id": "general", "icon": "sicon-home", "type": "main", "label": "خيارات الثيم العامة"},
+        {"id": "header", "icon": "sicon-add_row_before", "type": "header", "label": "Header"},
+        {"id": "footer", "icon": "sicon-add_row_after", "type": "footer", "label": "Footer"},
+        {"id": "product-page", "icon": "sicon-clothes-hanger", "type": "page", "label": "خيارات صفحة المنتج"}
+    ],
     "settings": [
         {
             "id": "squar_photo_bg_image_size",
@@ -53,45 +59,25 @@
                 }
             ],
             "source": "Manual",
-            "required": true
+            "required": true,
+            "groups": ["general"]
         },
         {
             "type": "boolean",
             "id": "is_more_button_enabled",
             "label": "عرض (زر الكل) في الصفحة الرئيسية",
-            "format": "switch"
-        },
-        {
-            "id": "line",
-            "type": "static",
-            "format": "line",
-            "label": "Line",
-            "icon": "sicon-minus"
+            "format": "switch",
+            "groups": ["general"]
         },
         {
             "id": "begin_title",
             "type": "static",
             "format": "description",
             "label": null,
-            "value": "<div style='background: #0e1f56;padding: 10;text-align: center;color: #fff;border-radius: 99px;'><h3>تخصيص ريترو</h3></div>",
+            "value": "<div style='background: #0e1f56;padding: 10px;text-align: center;color: #fff;border-radius: 99px;'><h3>تخصيص ريترو</h3></div>",
             "variant": "h1",
-            "icon": "sicon-format-size"
-        },
-        {
-            "id": "line2",
-            "type": "static",
-            "format": "line",
-            "label": "Line",
-            "icon": "sicon-minus"
-        },
-        {
-            "id": "altsmem",
-            "type": "static",
-            "format": "title",
-            "label": "الخيارات العامة",
-            "value": "الخيارات العامة",
-            "variant": "h6",
-            "icon": "sicon-format-text"
+            "icon": "sicon-format-size",
+            "groups": ["general"]
         },
         {
             "id": "bg_color",
@@ -103,7 +89,8 @@
             "labelHTML": null,
             "icon": "sicon-format-fill",
             "value": "#e6e6e6",
-            "required": false
+            "required": false,
+            "groups": ["general"]
         },
         {
             "id": "text_color",
@@ -115,7 +102,8 @@
             "labelHTML": null,
             "icon": "sicon-format-fill",
             "value": "#000000",
-            "required": false
+            "required": false,
+            "groups": ["general"]
         },
         {
             "id": "card_border_color",
@@ -127,7 +115,8 @@
             "labelHTML": null,
             "icon": "sicon-format-fill",
             "value": "#000000",
-            "required": false
+            "required": false,
+            "groups": ["general"]
         },
         {
             "id": "hide_add_to_cart_button",
@@ -139,7 +128,8 @@
             "icon": "sicon-toggle-off",
             "value": false,
             "selected": false,
-            "required": false
+            "required": false,
+            "groups": ["general"]
         },
         {
             "id": "center_product_card_info",
@@ -151,7 +141,8 @@
             "icon": "sicon-toggle-off",
             "value": false,
             "selected": false,
-            "required": false
+            "required": false,
+            "groups": ["general"]
         },
         {
             "id": "sub_loading_image",
@@ -163,19 +154,8 @@
             "placeholder": "e.g. https://hostname.com/image.png",
             "icon": "sicon-image",
             "value": null,
-            "required": false
-        },
-        {
-            "type": "static",
-            "id": "static-line1",
-            "format": "line"
-        },
-        {
-            "type": "static",
-            "format": "title",
-            "id": "static-label2",
-            "value": "خيارات أعلى الصفحة",
-            "variant": "h6"
+            "required": false,
+            "groups": ["general"]
         },
         {
             "id": "header_bg_color",
@@ -187,7 +167,8 @@
             "labelHTML": null,
             "icon": "sicon-format-fill",
             "value": "#000000",
-            "required": false
+            "required": false,
+            "groups": ["header"]
         },
         {
             "type": "boolean",
@@ -198,7 +179,8 @@
             "format": "switch",
             "required": false,
             "value": true,
-            "selected": false
+            "selected": false,
+            "groups": ["header"]
         },
         {
             "id": "sub_logo_header",
@@ -210,7 +192,8 @@
             "placeholder": "e.g. https://hostname.com/image.png",
             "icon": "sicon-image",
             "value": null,
-            "required": false
+            "required": false,
+            "groups": ["header"]
         },
         {
             "id": "header_is_sticky",
@@ -221,19 +204,8 @@
             "format": "switch",
             "required": false,
             "value": true,
-            "selected": true
-        },
-        {
-            "type": "static",
-            "id": "static-line3",
-            "format": "line"
-        },
-        {
-            "type": "static",
-            "format": "title",
-            "id": "static-label4",
-            "value": "خيارات أسفل الصفحة",
-            "variant": "h6"
+            "selected": true,
+            "groups": ["header"]
         },
         {
             "type": "boolean",
@@ -244,7 +216,8 @@
             "format": "switch",
             "required": false,
             "value": true,
-            "selected": false
+            "selected": false,
+            "groups": ["footer"]
         },
         {
             "id": "sub_logo_footer",
@@ -256,7 +229,8 @@
             "placeholder": "e.g. https://hostname.com/image.png",
             "icon": "sicon-image",
             "value": null,
-            "required": false
+            "required": false,
+            "groups": ["footer"]
         },
         {
             "id": "lang_button_bottom",
@@ -268,7 +242,8 @@
             "icon": "sicon-toggle-off",
             "value": true,
             "selected": true,
-            "required": false
+            "required": false,
+            "groups": ["footer"]
         },
         {
             "id": "show_store_name_footer",
@@ -280,7 +255,8 @@
             "icon": "sicon-toggle-off",
             "value": true,
             "selected": false,
-            "required": false
+            "required": false,
+            "groups": ["footer"]
         },
         {
             "id": "disable_salla_menu",
@@ -292,19 +268,8 @@
             "icon": "sicon-toggle-off",
             "value": false,
             "selected": false,
-            "required": false
-        },
-        {
-            "type": "static",
-            "id": "static-line5",
-            "format": "line"
-        },
-        {
-            "type": "static",
-            "format": "title",
-            "id": "static-label6",
-            "value": "خيارات صفحة المنتج",
-            "variant": "h6"
+            "required": false,
+            "groups": ["footer"]
         },
         {
             "type": "boolean",
@@ -315,7 +280,8 @@
             "format": "switch",
             "required": false,
             "value": true,
-            "selected": true
+            "selected": true,
+            "groups": ["product-page"]
         },
         {
             "type": "boolean",
@@ -326,7 +292,8 @@
             "format": "switch",
             "required": false,
             "value": true,
-            "selected": true
+            "selected": true,
+            "groups": ["product-page"]
         },
         {
             "type": "boolean",
@@ -337,7 +304,8 @@
             "format": "switch",
             "required": false,
             "value": true,
-            "selected": true
+            "selected": true,
+            "groups": ["product-page"]
         },
         {
             "type": "boolean",
@@ -348,7 +316,8 @@
             "format": "switch",
             "required": false,
             "value": true,
-            "selected": true
+            "selected": true,
+            "groups": ["product-page"]
         },
         {
             "id": "slider_background_size",
@@ -378,7 +347,8 @@
                 }
             ],
             "source": "Manual",
-            "required": true
+            "required": true,
+            "groups": ["product-page"]
         },
         {
             "type": "boolean",
@@ -389,7 +359,8 @@
             "format": "switch",
             "required": false,
             "value": false,
-            "selected": false
+            "selected": false,
+            "groups": ["product-page"]
         }
     ],
     "components": [
