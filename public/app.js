@@ -101,10 +101,9 @@ eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _ba
 /*!************************************!*\
   !*** ./src/assets/styles/app.scss ***!
   \************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+() {
 
-"use strict";
-eval("{__webpack_require__.r(__webpack_exports__);\n// extracted by mini-css-extract-plugin\n\n\n//# sourceURL=webpack://theme-raed/./src/assets/styles/app.scss?\n}");
+eval("{throw new Error(\"Module build failed (from ./node_modules/.pnpm/mini-css-extract-plugin@2.10.2_webpack@5.108.4/node_modules/mini-css-extract-plugin/dist/loader.js):\\nError: Execution of module code from module graph (./src/assets/styles/app.scss.webpack[javascript/auto]!=!./node_modules/.pnpm/css-loader@6.11.0_webpack@5.108.4/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/.pnpm/postcss-loader@7.3.4_postcss@8.5.17_webpack@5.108.4/node_modules/postcss-loader/dist/cjs.js!./node_modules/.pnpm/sass-loader@13.3.3_sass@1.101.0_webpack@5.108.4/node_modules/sass-loader/dist/cjs.js!./src/assets/styles/app.scss) failed: Module build failed (from ./node_modules/.pnpm/postcss-loader@7.3.4_postcss@8.5.17_webpack@5.108.4/node_modules/postcss-loader/dist/cjs.js):\\n\\nSyntaxError\\n\\n(56:1) /home/omar/Projects/Git/retro/src/assets/styles/app.scss The `text-primary-dark` class does not exist. If `text-primary-dark` is a custom class, make sure it is defined within a `@layer` directive.\\n\\n \\u001b[90m 54 | \\u001b[39m\\u001b[36m@tailwind\\u001b[39m base\\u001b[33m;\\u001b[39m\\n \\u001b[90m 55 | \\u001b[39m\\u001b[36m@tailwind\\u001b[39m components\\u001b[33m;\\u001b[39m\\n\\u001b[1m\\u001b[31m>\\u001b[39m\\u001b[22m\\u001b[90m 56 | \\u001b[39m\\u001b[36m@tailwind\\u001b[39m utilities\\u001b[33m;\\u001b[39m\\n \\u001b[90m    | \\u001b[39m\\u001b[1m\\u001b[31m^\\u001b[39m\\u001b[22m\\n \\u001b[90m 57 | \\u001b[39m\\u001b[33m:\\u001b[39mroot \\u001b[33m{\\u001b[39m\\n \\u001b[90m 58 | \\u001b[39m  --infinte-color\\u001b[33m:\\u001b[39m \\u001b[35m#a3a3a3\\u001b[39m\\u001b[33m;\\u001b[39m\\n\");\n\n//# sourceURL=webpack://theme-raed/./src/assets/styles/app.scss?\n}");
 
 /***/ },
 
@@ -573,7 +572,7 @@ eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpa
 /******/ 	
 /******/ 	// startup
 /******/ 	// Load entry module and return exports
-/******/ 	// This entry module can't be inlined because the eval devtool is used.
+/******/ 	// This entry module doesn't tell about it's top-level declarations so it can't be inlined
 /******/ 	__webpack_require__("./src/assets/styles/app.scss");
 /******/ 	__webpack_require__("./src/assets/js/wishlist.js");
 /******/ 	__webpack_require__("./src/assets/js/app.js");
