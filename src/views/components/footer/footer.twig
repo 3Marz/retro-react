@@ -77,6 +77,7 @@
 			<div class="header-buttons">
 			  {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
 				  <button type="button" onclick="salla.event.dispatch('localization::open')" class="btn--rounded-gray basis-0">
+            <span class="rtl:ml-1.5 ltr:mr-1.5 flex"><i class="sicon-world"></i></span>
 					  <span>{{ user.language.name }}</span>
 					  <span class="mx-1.5">|</span> <span>{{ currency.symbol }}</span>
 				  </button>
