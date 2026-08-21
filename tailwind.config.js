@@ -3,8 +3,6 @@ module.exports = {
     content: [
         "src/views/**/*.twig",
         "src/assets/js/**/*.js",
-        //todo:: inject it via the plugin or easier way
-        'node_modules/@salla.sa/twilight-tailwind-theme/safe-list-css.txt',
     ],
     darkMode: 'class', // or 'media' or 'class'
     theme   : {
@@ -40,6 +38,10 @@ module.exports = {
                 'my-dark'	   : 'var(--my-dark)',
                 'my-gray'	   : 'var(--my-gray)',
                 'light'		   : 'var(--light)',
+                'primary'         : 'var(--color-primary)',
+                'primary-d'       : 'var(--color-primary-dark)',
+                'primary-l'       : 'var(--color-primary-light)',
+                'primary-reverse' : 'var(--color-primary-reverse)',
 
                 'text-color': 'var(--text-color)',
                 'header-bg-color': 'var(--header-bg-color)',
@@ -161,7 +163,6 @@ module.exports = {
       outline: false,
     },
     plugins: [
-      require('@salla.sa/twilight-tailwind-theme'),
       require('@tailwindcss/forms'),
       require('@tailwindcss/line-clamp'),
     ],
