@@ -46,7 +46,6 @@
                       source="{{ section.products.source }}"
                       limit="{{ section.products.limit }}"
                       source-value="{{ section.products.source_value|json_encode }}"
-                      {{is_vertical ? '' : 'horizontal-cards'}}
                       >
                     </salla-products-list>
                 {% endif %}
