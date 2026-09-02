@@ -87,23 +87,23 @@
                                             
                                         </a>
                                         <div class="space-y-1">
-                                            <h1 class="text-gray-900 leading-6 text-lg">
+                                            <h1 class="text-text-color opacity-85 leading-6 text-lg">
                                                 <a href="{{ item.url }}" class="text-base">{{ item.product_name }}</a>
                                             </h1>
 
-                                            <span class="text-sm text-gray-500 line-through item-regular-price {{ item.offer ? '' : 'hidden' }}">{{ item.product_price|money }}</span>
-                                            <span class="inline-flex gap-1 leading-4 text-sm text-gray-500 line-through item-original-price {{ item.is_on_sale ? '' : 'hidden' }}" id="original_price">{{ item.original_price|money }}</span>
-                                            <span class="inline-flex gap-1 leading-4 item-price {{ item.has_discount ?  'text-red-800' : 'text-sm text-gray-500' }}" id="has_discount">{{ item.price|money }}</span>
+                                            <span class="text-sm text-text-color opacity-70 line-through item-regular-price {{ item.offer ? '' : 'hidden' }}">{{ item.product_price|money }}</span>
+                                            <span class="inline-flex gap-1 leading-4 text-sm text-text-color opacity-70 line-through item-original-price {{ item.is_on_sale ? '' : 'hidden' }}" id="original_price">{{ item.original_price|money }}</span>
+                                            <span class="inline-flex gap-1 leading-4 item-price {{ item.has_discount ?  'text-red-800' : 'text-sm text-text-color opacity-70' }}" id="has_discount">{{ item.price|money }}</span>
 
                                             {% if item.weight_label %}
-                                            <p class="text-sm text-gray-500 "> {{ trans('pages.products.weight') }}
+                                            <p class="text-sm text-text-color opacity-70 "> {{ trans('pages.products.weight') }}
                                              <span>{{ item.weight_label }}</span>
                                             </p>
                                             {% endif %}
 
                                             <span class="old-offers flex items-center gap-1 mx-1.5  {{ item.detailed_offers ? 'hidden' : '' }}">
-                                                <i class="sicon-discount-calculator text-gray-500 offer-icon {{ item.offer?'':'hidden' }}"></i>
-                                                <span class="text-sm text-gray-500 offer-name {{ item.offer ?  '' : 'hidden' }}">{{ item.offer.names }}</span>
+                                                <i class="sicon-discount-calculator text-text-color opacity-70 offer-icon {{ item.offer?'':'hidden' }}"></i>
+                                                <span class="text-sm text-text-color opacity-70 offer-name {{ item.offer ?  '' : 'hidden' }}">{{ item.offer.names }}</span>
                                             </span>
                                             {# Cart Item Offers #}
                                             <salla-cart-item-offers
@@ -177,13 +177,13 @@
             <!-- sidebar -->
             {% if cart.items|length %}
                 <div class="sticky top-24 w-full lg:w-96 rtl:lg:mr-8 ltr:lg:ml-8">
-                    <div class="bg-white p-5 xs:p-7 mb-5 relative border border-base-200 rounded-2xl shadow-md {{ cart.free_shipping_bar ? '' : 'hidden' }}" id="free-shipping">
+                    <div class="bg-base-50 p-5 xs:p-7 mb-5 relative border border-base-200 rounded-2xl shadow-md {{ cart.free_shipping_bar ? '' : 'hidden' }}" id="free-shipping">
                         <div class="flex rtl:space-x-reverse space-x-3 items-center">
                             <i class="bg-primary text-white rounded-icon sicon-shipping-fast {{ theme.is_rtl ? 'flip-x':'' }}"></i>
                             {% set is_free=cart.free_shipping_bar.has_free_shipping %}
                             <div class="flex-1">
                                 <h4 class="shipping-item font-bold text-sm mb-1.5">{{ trans('pages.cart.free_shipping') }}</h4>
-                                <p class="shipping-item text-sm font- text-gray-500">
+                                <p class="shipping-item text-sm font- text-text-color opacity-70">
                                         <span id="free-shipping-msg">{{ (is_free
                                             ?trans('pages.cart.has_free_shipping')
                                             :trans('pages.cart.free_shipping_alert', {'amount': cart.free_shipping_bar.remaining|money}))
@@ -206,31 +206,31 @@
                         </salla-loyalty-panel>
                     {% endif %}
 
-                    <div id="cart-gifting" class="border border-base-200 rounded-2xl shadow-md bg-white xs:p-2 mb-5 relative  {{gift.enabled ? '' : 'hidden' }}">
+                    <div id="cart-gifting" class="border border-base-200 rounded-2xl shadow-md bg-base-50 xs:p-2 mb-5 relative  {{gift.enabled ? '' : 'hidden' }}">
                         <salla-gifting id="salla-gifting" class="mt-5" widget-title="{{ trans("pages.cart.gift_widget_title") }}"  widget-subtitle="{{ gift.text }}" class="mt-5" {{gift.type}}-products  vertical></salla-gifting>
                     </div>
 
-                    <div class="bg-white p-4 mb-5 relative transition-height duration-1000 border border-base-200 rounded-2xl shadow-md">
+                    <div class="bg-base-50 p-4 mb-5 relative transition-height duration-1000 border border-base-200 rounded-2xl shadow-md">
                         <div class="w-full h-full space-y-4">
                           <h2 class="font-bold text-base ">{{ trans('pages.cart.summary') }}</h2>
 
                           <hr class="border border-base-200"/>
 
                           <div class="flex justify-between text-sm">
-                            <span class="text-gray-500"> {{ trans(cart.tax_amount ? "pages.cart.items_total_without_tax" : "pages.cart.items_total") }} </span>
+                            <span class="text-text-color opacity-70"> {{ trans(cart.tax_amount ? "pages.cart.items_total_without_tax" : "pages.cart.items_total") }} </span>
                             <b id="sub-total">{{ cart.sub_total|money }}</b>
                           </div>
 
                           {% if cart.options|length %}
                             <div class="flex justify-between text-sm">
-                            <span class="text-gray-500">{{ trans('pages.cart.order_options_total') }}</span>
+                            <span class="text-text-color opacity-70">{{ trans('pages.cart.order_options_total') }}</span>
                             <b id="cart-options-total">{{ cart.options_total|money }}</b>
                             </div>
                           {% endif %}
 
                           <div id="shipping-cost"
                              class="flex justify-between text-sm {{ cart.has_shipping ? '' : 'hidden' }}">
-                            <span class="text-gray-500">{{ trans('pages.cart.shipping_cost') }}</span>
+                            <span class="text-text-color opacity-70">{{ trans('pages.cart.shipping_cost') }}</span>
                             <b>{{ cart.real_shipping_cost|money }}</b>
                           </div>
 
@@ -242,19 +242,19 @@
 
                           <!-- coupon discount -->
                           <div id="total-discount" class="flex justify-between text-sm {{ cart.total_discount ? '' : 'hidden' }}">
-                            <span class="text-gray-500 block  h-10">{{ trans('pages.cart.discount') }}</span>
+                            <span class="text-text-color opacity-70 block  h-10">{{ trans('pages.cart.discount') }}</span>
                             <b>- {{ cart.total_discount|money }}</b>
                           </div>
 
                           {% if cart.tax_amount %}
                             <div class="flex justify-between text-sm">
-                              <span class="text-gray-500">{{ trans('pages.cart.VAT_tax_amount') }}</span>
+                              <span class="text-text-color opacity-70">{{ trans('pages.cart.VAT_tax_amount') }}</span>
                               <b id="tax-amount">{{ cart.tax_amount|money }}</b>
                             </div>
                           {% endif %}
                           
                           <div class="flex justify-between text-lg">
-                            <span class="text-gray-500">{{ trans('pages.cart.final_total') }}</span>
+                            <span class="text-text-color opacity-80">{{ trans('pages.cart.final_total') }}</span>
                             <b data-cart-total>{{ cart.total|money }}</b>
                           </div>
                         </div>
