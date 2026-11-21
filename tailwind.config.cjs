@@ -41,12 +41,35 @@ module.exports = {
       gridTemplateColumns: {
         'auto-fill': 'repeat(auto-fill, 290px)',
       },
+      gridTemplateRows: {
+        // Twig's square-banner mosaic uses eight rows on phones.
+        8: 'repeat(8, minmax(0, 1fr))',
+      },
       colors: {
         dark: '#1D1F1F',
         darker: '#0E0F0F',
         danger: '#AE0A0A',
+        success: 'var(--success)',
+        warning: 'var(--warning)',
+        'my-dark': 'var(--my-dark)',
+        'my-gray': 'var(--my-gray)',
+        light: 'var(--light)',
         primary: 'var(--color-primary)',
         'primary-dark': 'var(--color-primary-dark)',
+        // Twig theme aliases, kept so ported blocks read the same utilities.
+        'primary-d': 'var(--color-primary-dark)',
+        'primary-l': 'var(--color-primary-light)',
+        'primary-reverse': 'var(--color-primary-reverse)',
+        'text-color': 'var(--text-color)',
+        'header-bg-color': 'var(--header-bg-color)',
+        'header-bg-color-dark': 'var(--header-bg-color-dark)',
+        'bg-base': 'var(--base)',
+        base: {
+          50: 'var(--base-50)',
+          100: 'var(--base-100)',
+          200: 'var(--base-200)',
+          300: 'var(--base-300)',
+        },
       },
       spacing: {
         3.75: '15px',
@@ -63,6 +86,8 @@ module.exports = {
         big: '40px',
         tiny: '3px',
         DEFAULT: '16px',
+        // Twig theme's own radius token, used by the ported home blocks.
+        neo: 'var(--br, 1.25rem)',
       },
       fontSize: {
         'icon-lg': '33px',

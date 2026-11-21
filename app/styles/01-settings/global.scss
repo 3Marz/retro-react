@@ -21,6 +21,26 @@ $main-text-color: var(--main-text-color);
   --bg-gray: #c6c7ce1a;
   --color-grey: #f5f7f9;
   --color-light-grey: #eeeeee;
+
+  /* Ported Twig theme tokens. The merchant-driven ones (--base*, --text-color,
+     --header-bg-color*, --product-card-border-color) are written by
+     `ThemeTokens` from `twilight.json`; these are their fallbacks. */
+  --br: 1.25rem;
+  --base: #e6e6e6;
+  --base-50: #e7e7e7;
+  --base-100: #e6e6e6;
+  --base-200: #bdbdbd;
+  --base-300: #a6a6a6;
+  --text-color: #000000;
+  --product-card-border-color: #000000;
+  --header-bg-color: #000000;
+  --header-bg-color-dark: #000000;
+  --success: #00b74a;
+  --danger: #ef4444;
+  --warning: #fbc524;
+  --my-dark: #0e0f0f;
+  --my-gray: #4c4d4b;
+  --light: #e8e8e8;
   
   /* font-size */
   --font-sm: 0.8685714286rem;

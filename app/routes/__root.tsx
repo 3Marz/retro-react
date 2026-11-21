@@ -11,6 +11,7 @@ import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import themeTranslations from 'virtual:twilight/theme-translations';
 import devSchema from 'virtual:twilight/schema';
 import { ThemeLayout } from '../components/layout/ThemeLayout';
+import { ThemeLoadingScreen } from '../components/layout/ThemeLoadingScreen';
 import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../lib/routeIds';
 import appCssUrl from '../styles/app.css?url';
 import homeCriticalCss from '../styles/critical.scss?inline';
@@ -59,6 +60,7 @@ function RootComponent() {
         <TwilightProvider
           translations={themeTranslations}
           layout={ThemeLayout}
+          skeleton={<ThemeLoadingScreen />}
           toastMobilePosition="top-center"
         >
           <Outlet />

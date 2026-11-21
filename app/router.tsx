@@ -6,10 +6,18 @@ import {
   registerHomeComponentConfig,
   DefaultHomeComponents,
 } from '@salla.sa/twilight-theme-engine/routes/home';
-import { SliderSkeleton } from '@salla.sa/twilight-components-react';
+import {
+  ProductsListSkeleton,
+  ProductsSliderSkeleton,
+  SliderSkeleton,
+} from '@salla.sa/twilight-components-react';
 import { routeTree } from './routeTree.gen';
 import {
+  Banners,
   Brands,
+  BrutalTestimonials,
+  Categories,
+  CustomReviews,
   CustomTestimonials,
   EnhancedSlider,
   FeaturedProducts,
@@ -17,9 +25,19 @@ import {
   FixedProducts,
   LatestProducts,
   MainLinks,
+  Marquee,
+  OffersProducts,
+  PhotoAndText,
   PhotosSlider,
+  ProductSliderRetro,
   ProductsSlider,
+  Questions,
+  Separator,
   SliderProductsWithHeader,
+  SquareBanner,
+  Stats,
+  StoreFeatures,
+  TextAndButton,
   EnhancedSquareBanners,
 } from './components/home';
 import { Blog } from './components/home/Blog';
@@ -30,6 +48,7 @@ import {
 import { PhotosSliderWithText } from './components/home/PhotosSliderWithText';
 import { registerThemeHooks } from './hooks';
 import { ProductListSkeleton } from './components/product/ProductListSkeleton';
+import { blockFlag } from './lib/blockValue';
 
 const ProductListPage = lazy(() =>
   import('./components/product/ProductListPage').then((m) => ({ default: m.ProductListPage }))
@@ -77,6 +96,23 @@ registerHomeComponents({
   'slider-products-with-header': SliderProductsWithHeader,
   'enhanced-square-banners': EnhancedSquareBanners,
   blog: Blog,
+  // Ported Twig blocks (batch A): static / markup-only.
+  marquee: Marquee,
+  categories: Categories,
+  separator: Separator,
+  stats: Stats,
+  text_and_button: TextAndButton,
+  'store-feat-retro': StoreFeatures,
+  banners_brutal: Banners,
+  // Ported Twig blocks (batch B): collections and the product band.
+  'square-banner-brutal': SquareBanner,
+  questions: Questions,
+  'photo-and-text': PhotoAndText,
+  'product-slider-retro': ProductSliderRetro,
+  // Ported Twig blocks (batch C): custom-element replacements.
+  'offers-products': OffersProducts,
+  brutal_testimonials: BrutalTestimonials,
+  custom_reviews: CustomReviews,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
@@ -138,6 +174,85 @@ registerHomeComponentConfig({
     placeholder: <SliderSkeleton />,
     className: (data) =>
       `s-block s-block--photos-slider-with-text${data.in_container ? ' s-block--photos-slider-with-text-boxed' : ''}`,
+  },
+
+  // Ported Twig blocks (batch A). `s-block` supplies the top margin; blocks
+  // whose `top_margin` is off drop it, as in their Twig templates. They are
+  // static markup, so they mount with the page rather than lazily.
+  marquee: {
+    height: '48px',
+    renderOnMount: true,
+    className: (data) =>
+      blockFlag(data.top_margin, true) ? 's-block s-block--marquee' : 's-block--marquee',
+  },
+  categories: {
+    height: '320px',
+    renderOnMount: true,
+  },
+  separator: {
+    height: '24px',
+    renderOnMount: true,
+  },
+  stats: {
+    height: '200px',
+    renderOnMount: true,
+  },
+  text_and_button: {
+    height: '260px',
+    renderOnMount: true,
+  },
+  'store-feat-retro': {
+    height: '280px',
+    renderOnMount: true,
+    className: (data) =>
+      [
+        blockFlag(data.top_margin, true) ? 's-block' : '',
+        's-block--store-feat-retro',
+        blockFlag(data.dark_bg, true) ? 's-block--store-feat-retro-dark' : '',
+      ]
+        .filter(Boolean)
+        .join(' '),
+  },
+  banners_brutal: {
+    // A 2.4:1 banner at container width, plus the pager row.
+    height: 'calc(min(1260px, 100vw - 3rem) / 2.4 + 3rem)',
+    placeholder: <SliderSkeleton />,
+    className: (data) =>
+      `${blockFlag(data.top_margin, true) ? 's-block ' : ''}s-block--banners_brutal`.trim(),
+  },
+
+  // Batch B: collections and the coloured product band.
+  'square-banner-brutal': {
+    // Twig's fixed mosaic: 50rem on phones, 45rem from `md`.
+    height: '50rem',
+  },
+  questions: {
+    height: '360px',
+    renderOnMount: true,
+  },
+  'photo-and-text': {
+    height: 'clamp(320px, 40vw, 560px)',
+  },
+  'product-slider-retro': {
+    height: 'clamp(420px, 42vw, 520px)', // a card plus the heading row
+    placeholder: <ProductsListSkeleton />,
+    className: (data) =>
+      `${blockFlag(data.top_margin, true) ? 's-block ' : ''}s-block--product-slider-retro`.trim(),
+  },
+
+  // Batch C: custom-element replacements.
+  'offers-products': {
+    // One wide promo card, its title and (when the product has one) the countdown.
+    height: 'clamp(420px, 42vw, 520px)',
+    placeholder: <ProductsListSkeleton count={1} />,
+  },
+  brutal_testimonials: {
+    height: 'clamp(480px, 45vw, 640px)',
+    placeholder: <ProductsSliderSkeleton />,
+  },
+  custom_reviews: {
+    height: 'clamp(440px, 40vw, 560px)',
+    renderOnMount: true,
   },
 });
 

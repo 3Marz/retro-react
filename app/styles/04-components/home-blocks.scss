@@ -1716,3 +1716,127 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
     @apply mt-2 text-sm leading-relaxed text-gray-500 line-clamp-2 lg:mt-3 lg:text-base;
   }
 }
+
+/* =========================================================================
+   Ported Twig blocks
+   ========================================================================= */
+
+/* `marquee` — a strip of repeated text, translated by one full width. The
+   direction flips with the document (`[dir='rtl']`), matching Twig's
+   `rtl:animate-*` / `ltr:animate-*` pair. */
+.marquee-container:hover .marquee-item {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  animation-name: marquee-effect-ltr;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+[dir='rtl'] .marquee-item {
+  animation-name: marquee-effect-rtl;
+}
+
+@keyframes marquee-effect-ltr {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes marquee-effect-rtl {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* `store-feat-retro` — Twig put the brand band on the section itself, outside
+   the container, so it runs edge to edge. */
+.s-block--store-feat-retro-dark {
+  background-color: var(--color-primary);
+  padding-block: 2.5rem;
+}
+
+/* Twig used `outline-8 outline`, but this theme disables Tailwind's outline
+   core plugin, so the halo is spelled out here. */
+.s-feat-icon {
+  @apply border-2 w-[4.5rem] h-[4.5rem] rounded-full flex items-center justify-center;
+  outline: 8px solid;
+}
+
+.s-feat-base-outline {
+  outline-color: color-mix(in srgb, var(--base-100) 20%, transparent);
+}
+
+.s-feat-primary-outline {
+  outline-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+/* `questions` — Twig's FAQ accordion, reimplemented with `<details>`/`<summary>`
+   instead of hidden checkboxes. */
+.tab {
+  @apply relative;
+
+  &__label {
+    @apply cursor-pointer border-b border-base-300 pb-2 flex justify-between items-center gap-4 text-base font-bold;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &__content {
+    @apply max-h-0 overflow-hidden opacity-0 transition-all duration-300;
+  }
+
+  &[open] &__content {
+    @apply max-h-[40rem] opacity-100 pt-3;
+  }
+
+  &[open] &__label i {
+    @apply rotate-180;
+  }
+}
+
+/* `product-slider-retro` — the coloured band's title/count/arrows follow the
+   merchant's `text_color` through `--slider-text-color`. */
+.s-block--product-slider-retro {
+  .s-products-carousel__title,
+  .s-block__display-all,
+  .scroll-carousel__count {
+    color: var(--slider-text-color, inherit);
+  }
+
+  .scroll-carousel__nav button {
+    color: var(--slider-text-color, inherit);
+    border-color: currentColor;
+  }
+}
+
+/* `offers-products` — one wide promo card per slide. Twig's custom element
+   showed a single card per view; keep that, with a peek on phones. */
+.offers-products__slide {
+  flex: 0 0 88%;
+  scroll-snap-align: start;
+
+  @media (min-width: 768px) {
+    flex-basis: 92%;
+  }
+}
+
+.offers-products__title {
+  @apply text-lg text-center underline underline-offset-8 md:text-xl font-bold mb-4;
+}
+
+.offers-products__countdown {
+  @apply mt-4 flex justify-center;
+}

@@ -235,6 +235,27 @@
   object-fit: contain;
 }
 
+/* `hide_add_to_cart_button`, set on `.app-inner` by ThemeLayout (SSR, no flash)
+   and on `<body>` for completeness. Covers every card, including ones the
+   engine renders directly and the deferred loader's bare wrapper. */
+.hide-add-to-cart .s-product-card-content-footer {
+  > salla-add-product-button,
+  > div:has(salla-add-product-button) {
+    display: none;
+  }
+}
+
+/* `center_product_card_info`: centre the name, price and footer row. Also set
+   on `.app-inner` by ThemeLayout so the SSR markup is already centred. */
+.center-product-card-info .s-product-card {
+  .s-product-card-content-main,
+  .s-product-card-content-sub,
+  .s-product-card-content-footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
 /*
   Product-card image ratio — auto / square / landscape / portrait.
   `ThemeLayout` puts `product-card-img--<ratio>` on `.app-inner` from the

@@ -5,8 +5,10 @@ import themeTranslations from 'virtual:twilight/theme-translations';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useUser } from '@salla.sa/twilight-theme-engine/hooks/useUser';
+import { useDocumentClass } from '@salla.sa/twilight-theme-engine/hooks/useDocumentClass';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { ThemeTokens } from './ThemeTokens';
 import { ImportantLinksSheet } from './ImportantLinksSheet';
 import { MobileAccountSheet } from './MobileAccountSheet';
 import { MobileBottomBar } from './MobileBottomBar';
@@ -164,10 +166,28 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
     ? ' square-photos--cover'
     : '';
 
+  // Twig settings the engine does not turn into body classes itself. The
+  // engine owns `footer-is-dark` / `topnav-is-dark` / `is-sticky-product-bar`.
+  const settings = (theme?.settings ?? {}) as Record<string, unknown>;
+  useDocumentClass({
+    body: {
+      class: [
+        settings.header_is_dark ? 'header-is-dark' : 'header-is-light',
+        settings.hide_add_to_cart_button ? 'hide-add-to-cart' : '',
+        settings.center_product_card_info ? 'center-product-card-info' : '',
+      ]
+        .filter(Boolean)
+        .join(' '),
+    },
+  });
+
   return (
     <>
+      <ThemeTokens />
       <div
-        className={`app-inner flex flex-col min-h-full product-card-img--${imgRatio}${squarePhotos}`}
+        className={`app-inner flex flex-col min-h-full product-card-img--${imgRatio}${squarePhotos}${
+          settings.hide_add_to_cart_button ? ' hide-add-to-cart' : ''
+        }${settings.center_product_card_info ? ' center-product-card-info' : ''}`}
         suppressHydrationWarning
       >
         <Header navOpen={navOpen} onNavOpenChange={setNavOpen} />

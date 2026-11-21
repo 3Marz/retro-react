@@ -13,6 +13,9 @@ import { Link, Image } from '@salla.sa/twilight-theme-engine/common';
 import { ImageModal } from '@salla.sa/twilight-theme-engine/modal';
 import { MadeWithSalla } from '@salla.sa/twilight-theme-engine/layout';
 import { menu } from '@salla.sa/twilight-theme-engine/api/menu';
+import { settingString } from '../../lib/settingValue';
+import { openStoreSwitcher } from '../../lib/storeSwitchers';
+import { LanguagesIcon } from '../icons';
 
 /** Salla's value-added-tax badge icon (70×70, CDN-resized) — a platform
  *  asset shared by every store, not specific to any one theme. */
@@ -157,6 +160,8 @@ function FooterLinksMenu({
   dark: boolean;
 }) {
   const { locale } = useTranslation();
+  const { theme } = useTwilight();
+  const settings = theme?.settings as Record<string, unknown> | undefined;
   // Loaded and empty: no column, so no heading over nothing. Shown while loading.
   const { data: items, isSuccess } = useQuery({
     queryKey: ['menus', 'footer', locale],
@@ -164,7 +169,8 @@ function FooterLinksMenu({
     staleTime: 5 * 60 * 1000,
     enabled: !inSheet,
   });
-  if (inSheet || (isSuccess && !items?.length)) return null;
+  // `disable_salla_menu` hides the platform's "important links" footer menu.
+  if (inSheet || settings?.disable_salla_menu || (isSuccess && !items?.length)) return null;
 
   const links = <SallaMenu source="footer" className={className} suppressHydrationWarning />;
   if (!heading) return links;
@@ -176,6 +182,37 @@ function FooterLinksMenu({
       </h3>
       {links}
     </div>
+  );
+}
+
+/**
+ * The language / currency trigger in the footer's bottom row (Twig's
+ * `lang_button_bottom`). Opens the same localization modal the header drawer
+ * uses, or the app's own sheet inside the Salla app. Rendered only when the
+ * store actually has more than one language or currency.
+ */
+function FooterLocalization() {
+  const { store, currency } = useTwilight();
+  const { languageName } = useTranslation();
+  if (!store?.settings?.is_multilingual && !store?.settings?.currencies_enabled) return null;
+
+  const currencyLabel = currency?.symbol || currency?.code || '';
+
+  return (
+    <button
+      type="button"
+      className="store-footer__localization inline-flex items-center gap-1.5 text-sm transition-opacity hover:opacity-75"
+      onClick={() => openStoreSwitcher('language')}
+    >
+      <LanguagesIcon className="h-4 w-4" aria-hidden="true" />
+      <span>{languageName}</span>
+      {currencyLabel && (
+        <>
+          <span aria-hidden="true">|</span>
+          <span>{currencyLabel}</span>
+        </>
+      )}
+    </button>
   );
 }
 
@@ -200,22 +237,31 @@ function FooterApps({ className }: { className: string }) {
   );
 }
 
-/** The logo link, same shape in both layouts -- only its own spacing differs. */
+/** The logo link, same shape in both layouts -- only its own spacing differs.
+ *  `sub_logo_footer` replaces the store logo when set, and
+ *  `show_store_name_footer` adds the store name beside it (Twig footer). */
 function FooterLogo({ className }: { className: string }) {
-  const { store } = useTwilight();
+  const { store, theme } = useTwilight();
+  const settings = theme?.settings as Record<string, unknown> | undefined;
+  const logo = settingString(settings?.sub_logo_footer) || store.logo;
+  const showName = settings?.show_store_name_footer !== false;
+
   return (
     <Link
       to="/"
-      className={`store-footer__logo inline-flex items-center m-0 transition-opacity hover:opacity-75 ${className}`}
+      className={`store-footer__logo inline-flex items-center gap-3 m-0 transition-opacity hover:opacity-75 ${className}`}
     >
       <Image
-        src={store.logo}
+        src={logo}
         alt={store.name || 'Store'}
         width={150}
         height={44}
         objectFit="contain"
         className="h-11 w-auto max-w-[180px]"
       />
+      {showName && store.name && (
+        <span className="store-footer__name text-lg font-bold">{store.name}</span>
+      )}
     </Link>
   );
 }
@@ -365,8 +411,9 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
   const { store, theme } = useTwilight();
   const { t } = useTranslation();
   const year = new Date().getFullYear();
-  const isCentered = theme.settings?.footer_layout === 'centered';
-  const isDark = !!theme.settings?.footer_is_dark;
+  const settings = theme.settings as Record<string, unknown> | undefined;
+  const isCentered = settings?.footer_layout === 'centered';
+  const isDark = !!settings?.footer_is_dark;
 
   const Root = inSheet ? 'div' : 'footer';
 
@@ -409,6 +456,8 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
             }
           />
         </span>
+
+        {settings?.lang_button_bottom !== false && <FooterLocalization />}
 
         <SallaPayments />
       </div>
