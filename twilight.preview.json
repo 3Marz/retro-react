@@ -1,0 +1,1492 @@
+{
+  "enabled": true,
+  "settings": {},
+  "layout": [
+    {
+      "id": "b-0e27fb78cbe9",
+      "path": "enhanced-slider",
+      "fields": {
+        "key": "186b3f4f-25cf-4d3c-abca-cef7eed6f0ab",
+        "slides": [
+          {
+            "ar": {
+              "title": "شعرك مسؤليتنا",
+              "ns_alrabt": "تسوق منتجات الشعر",
+              "description": "مع شامبو ريترو غذي وقوي شعرك بأفضل انواع الشامبو الطبيعي"
+            },
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/-/c1074648913",
+            "image": "https://cdn.salla.sa/form-builder/ViBJca5mHr0JEpVBMUNcc0G9nxdE0hHcVxacMZnU.png",
+            "title": "شعرك مسؤليتنا",
+            "ns_alrabt": "تسوق منتجات الشعر",
+            "description": "مع شامبو ريترو غذي وقوي شعرك بأفضل انواع الشامبو الطبيعي"
+          },
+          {
+            "ar": {
+              "title": "نظافة ونظارة وانتعاش.",
+              "ns_alrabt": "",
+              "description": "مع منتجات ريترو يمكنك استعادة نظارة بشرتك والمحافضة عليها لأطول فترة ممكنة"
+            },
+            "url": "#",
+            "image": "https://cdn.salla.sa/form-builder/71es7P75l8ipHNh9TcKQIz0xVic9uqnFSxXdaGhC.png",
+            "title": "نظافة ونظارة وانتعاش.",
+            "ns_alrabt": "",
+            "description": "مع منتجات ريترو يمكنك استعادة نظارة بشرتك والمحافضة عليها لأطول فترة ممكنة"
+          }
+        ],
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-90d6babac0b6",
+      "path": "marquee",
+      "fields": {
+        "ar": {
+          "moving_text": "تخفيضات تصل إلى 85% على جميع منتجات الشامبو"
+        },
+        "key": "478a5c1b-8ab0-4869-b3c1-d5d9d5e5a90c",
+        "bg_color": "#7a0000",
+        "text_color": "#ffffff",
+        "top_margin": false,
+        "default_colors": false,
+        "animation_speed": 3,
+        "moving_text": "تخفيضات تصل إلى 85% على جميع منتجات الشامبو",
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-4b9f8ac86fe5",
+      "path": "products-slider",
+      "fields": {
+        "products": {
+          "source": "sales"
+        },
+        "title": "الأكثر مبيعا",
+        "limit": 8,
+        "display_all_url": "",
+        "position": 1,
+        "key": null,
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-7d02f3900b62",
+      "path": "photo-and-text",
+      "fields": {
+        "ar": {
+          "sub_text": "لمسة أناقة من الماضي... وفعالية مبتكرة من الحاضر! ريترو تقدم لكِ مجموعة منتجات العناية بالشعر المستوحاة من أجمل حقبات الأناقة، مصممة خصيصاً لتحقيق استعادة جمال شعرك في كل يوم.",
+          "link_title": "منتجات العناية بالشعر",
+          "main_title": "غذي شعرك"
+        },
+        "key": "803d7adf-315e-471b-8d43-c7cb22d6c867",
+        "image": "https://cdn.salla.sa/form-builder/voc4ngZ4k2tVbzjHu6IaMG7jEcRYluGDRw7cglCh.png",
+        "pic_dir": "right",
+        "link_url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/-/c1074648913",
+        "sub_text": "لمسة أناقة من الماضي... وفعالية مبتكرة من الحاضر! ريترو تقدم لكِ مجموعة منتجات العناية بالشعر المستوحاة من أجمل حقبات الأناقة، مصممة خصيصاً لتحقيق استعادة جمال شعرك في كل يوم.",
+        "link_title": "منتجات العناية بالشعر",
+        "main_title": "غذي شعرك",
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-e42b0ab1fbf0",
+      "path": "photo-and-text",
+      "fields": {
+        "ar": {
+          "sub_text": "بفخر نقدم لكم خط العناية بالبشرة الرجالي الجديد حصرياً في \"ريترو\". تصاميمنا المستوحاة من العصر الكلاسيكي تمنحك شعوراً بالقوة والأناقة، تعيدك إلى زمن الرجال الأصيل. منتجاتنا مصنوعة من مكونات طبيعية قوية تحافظ على نضارة بشرتك وتحميها من عوامل الحياة اليومية. من جل الحلاقة إلى مرطبات الوجه ذات الرائحة البارزة، كل قطعة في \"ريترو\" هي إكسسوار ضروري للرجل العصري الذي يقدر الجودة والبساطة.",
+          "link_title": "منتجات العناية بالجسم",
+          "main_title": "انعش بشرتك"
+        },
+        "key": "803d7adf-315e-471b-8d43-c7cb22d6c867",
+        "image": "https://cdn.salla.sa/form-builder/jZomndOMBj6iJaxafW4lSkJ1fwWBEsiGzelAwAy6.png",
+        "pic_dir": "left",
+        "link_url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/-/c609986903",
+        "sub_text": "بفخر نقدم لكم خط العناية بالبشرة الرجالي الجديد حصرياً في \"ريترو\". تصاميمنا المستوحاة من العصر الكلاسيكي تمنحك شعوراً بالقوة والأناقة، تعيدك إلى زمن الرجال الأصيل. منتجاتنا مصنوعة من مكونات طبيعية قوية تحافظ على نضارة بشرتك وتحميها من عوامل الحياة اليومية. من جل الحلاقة إلى مرطبات الوجه ذات الرائحة البارزة، كل قطعة في \"ريترو\" هي إكسسوار ضروري للرجل العصري الذي يقدر الجودة والبساطة.",
+        "link_title": "منتجات العناية بالجسم",
+        "main_title": "انعش بشرتك",
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-81c5d37dd67b",
+      "path": "featured-products",
+      "fields": {
+        "items": [
+          {
+            "products": [
+              {
+                "id": 1564165598,
+                "name": "مجموعة غسول وجه وجسم",
+                "price": 99
+              },
+              {
+                "id": 2104979960,
+                "name": "مجموعة العناية بالشعر",
+                "price": 359
+              },
+              {
+                "id": 1396143412,
+                "name": "مجموعة ريترو المتكاملة",
+                "price": 249
+              },
+              {
+                "id": 767107876,
+                "name": "مجموعة المرطبات الكاملة",
+                "price": 199
+              }
+            ],
+            "label": "مجموعات ريترو"
+          },
+          {
+            "products": [
+              {
+                "id": 767107876,
+                "name": "مجموعة المرطبات الكاملة",
+                "price": 199
+              },
+              {
+                "id": 1314516587,
+                "name": "كونديشنر شعر - 300ML",
+                "price": 52
+              },
+              {
+                "id": 331309780,
+                "name": "ليفة استحمام",
+                "price": 9
+              },
+              {
+                "id": 185135238,
+                "name": "حقيبة ريترو",
+                "price": 19
+              },
+              {
+                "id": 1396143412,
+                "name": "مجموعة ريترو المتكاملة",
+                "price": 249
+              },
+              {
+                "id": 1218371199,
+                "name": "مرطب جسم - 490ML",
+                "price": 25
+              },
+              {
+                "id": 2104979960,
+                "name": "مجموعة العناية بالشعر",
+                "price": 359
+              },
+              {
+                "id": 1791537592,
+                "name": "شامبو شعر - 700ML",
+                "price": 99
+              }
+            ],
+            "label": "أحدث المنتجات"
+          }
+        ],
+        "is_slider": false,
+        "position": null,
+        "is_repeated": false,
+        "view_style": "products_without_special_product",
+        "key": null,
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-d70e20886ff2",
+      "path": "categories",
+      "fields": {
+        "ar": {
+          "title": "تسوق حسب الأقسام"
+        },
+        "key": "4db147de-aef1-4d88-b601-1d552cafc841",
+        "categories": [
+          {
+            "name": "جسم",
+            "id": 609986903,
+            "sub_categories": null,
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/جسم/c609986903",
+            "icon": "sicon-store",
+            "image": "https://cdn.salla.sa/mQqjPE/categories/0AD8V04alKPpRkq1tXjwINkONpHDRGjPzbxmmhaF.png"
+          },
+          {
+            "name": "شعر",
+            "id": 1074648913,
+            "sub_categories": [
+              {
+                "name": "شامبو",
+                "id": 2134228526,
+                "sub_categories": null,
+                "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/شامبو/c2134228526",
+                "icon": "sicon-store",
+                "image": "https://cdn.salla.sa/mQqjPE/K65JoEfgCVRczFGDvKeqW6jDYRjYE1dqLgizd4Om.png"
+              },
+              {
+                "name": "كونديشنر",
+                "id": 1009878837,
+                "sub_categories": null,
+                "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/كونديشنر/c1009878837",
+                "icon": "sicon-store",
+                "image": "https://cdn.salla.sa/mQqjPE/Q7aZJFWTLmf7pexURnfEOvhqfyUcHakn1d2Xl7Vv.png"
+              }
+            ],
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/شعر/c1074648913",
+            "icon": "sicon-store",
+            "image": "https://cdn.salla.sa/mQqjPE/categories/nLwW1LJkSrm1dV3xx7a165kJM6RvQflG1LPew2DG.png"
+          },
+          {
+            "name": "وجه",
+            "id": 440556197,
+            "sub_categories": null,
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/وجه/c440556197",
+            "icon": "sicon-store",
+            "image": "https://cdn.salla.sa/mQqjPE/H07TAjXH9uPgDWWMDsr1XhDETdBdhv0pF1J573dB.jpg"
+          },
+          {
+            "name": "كونديشنر",
+            "id": 1009878837,
+            "sub_categories": null,
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/كونديشنر/c1009878837",
+            "icon": "sicon-store",
+            "image": "https://cdn.salla.sa/mQqjPE/Q7aZJFWTLmf7pexURnfEOvhqfyUcHakn1d2Xl7Vv.png"
+          },
+          {
+            "name": "إكسسوارات",
+            "id": 1543226679,
+            "sub_categories": null,
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/إكسسوارات/c1543226679",
+            "icon": "sicon-store",
+            "image": "https://cdn.salla.sa/mQqjPE/categories/pqbdWysO16NvFsXEaKi2KjW3YIwSjaqm0fKfIGq5.png"
+          },
+          {
+            "name": "مجموعات",
+            "id": 332572576,
+            "sub_categories": null,
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/مجموعات/c332572576",
+            "icon": "sicon-store",
+            "image": "https://cdn.salla.sa/mQqjPE/RCDkulzPZ5YZU1vOv2HhWuhwyjojceNQIkOrx9X4.png"
+          }
+        ],
+        "title": "تسوق حسب الأقسام",
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-19460a1ca377",
+      "path": "offers-products",
+      "fields": {
+        "key": "d8a33b89-3f21-4d96-964f-cbc2dd9dec9f",
+        "offers": [
+          {
+            "ar": {
+              "title": "خصومات الجمعة السوداء"
+            },
+            "product": [
+              1396143412
+            ],
+            "title": "خصومات الجمعة السوداء"
+          },
+          {
+            "ar": {
+              "title": "عرض الاسبوع"
+            },
+            "product": [
+              1118882172
+            ],
+            "title": "عرض الاسبوع"
+          }
+        ],
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-f2f50aaded85",
+      "path": "text_and_button",
+      "fields": {
+        "ar": {
+          "text": "نصنع أفضل منتجات الرجال عطرًا في العالم. إنها نباتية ١٠٠٪، وخالية من المواد الكيميائية الضارة، ومصنوعة في المملكة العربية السعودية.",
+          "title": "",
+          "button_title": ""
+        },
+        "key": "a899e36e-fa56-4cef-8eb8-3a011d5679ae",
+        "url": "#",
+        "doted_bg": true,
+        "text": "نصنع أفضل منتجات الرجال عطرًا في العالم. إنها نباتية ١٠٠٪، وخالية من المواد الكيميائية الضارة، ومصنوعة في المملكة العربية السعودية.",
+        "title": "",
+        "button_title": "",
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-984347d04525",
+      "path": "store-feat-retro",
+      "fields": {
+        "key": "0d166f5e-d732-46c9-8647-2057376475c1",
+        "dark_bg": true,
+        "features": [
+          {
+            "ar": {
+              "title": "منتجات متخصصة مصممة للرجل الحديث",
+              "sub_title": "نقدم مجموعة مختارة بعناية من المستحضرات والمستلزمات المصممة خصيصًا لاحتياجات البشرة واللعية الرجالية، من عناية باللحية إلى حلاقة مثالية وحماية من عوامل الحياة اليومية."
+            },
+            "icon": "sicon-man-fancy",
+            "title": "منتجات متخصصة مصممة للرجل الحديث",
+            "sub_title": "نقدم مجموعة مختارة بعناية من المستحضرات والمستلزمات المصممة خصيصًا لاحتياجات البشرة واللعية الرجالية، من عناية باللحية إلى حلاقة مثالية وحماية من عوامل الحياة اليومية."
+          },
+          {
+            "ar": {
+              "title": "جودة عالية من مصادر طبيعية وموثوقة",
+              "sub_title": "نؤمن بالشفافية والفعالية. لذلك، جميع منتجاتنا مصنوعة من مكونات طبيعية وفعالة، خالية من المواد الضارة، لضمان أفضل النتائج لعملائنا الذين لا يتنازلون عن الجودة."
+            },
+            "icon": "sicon-macro",
+            "title": "جودة عالية من مصادر طبيعية وموثوقة",
+            "sub_title": "نؤمن بالشفافية والفعالية. لذلك، جميع منتجاتنا مصنوعة من مكونات طبيعية وفعالة، خالية من المواد الضارة، لضمان أفضل النتائج لعملائنا الذين لا يتنازلون عن الجودة."
+          },
+          {
+            "ar": {
+              "title": "تجربة تسوق سهلة ومباشرة",
+              "sub_title": "صممنا متجرنا الإلكتروني ليكون سهل الاستخدام وواضحًا. تجد ما تبحث عنه بسرعة، مع توصيف دقيق لكل منتج لمساعدتك على اتخاذ أفضل خيار لعروضك اليومية."
+            },
+            "icon": "sicon-cart2",
+            "title": "تجربة تسوق سهلة ومباشرة",
+            "sub_title": "صممنا متجرنا الإلكتروني ليكون سهل الاستخدام وواضحًا. تجد ما تبحث عنه بسرعة، مع توصيف دقيق لكل منتج لمساعدتك على اتخاذ أفضل خيار لعروضك اليومية."
+          },
+          {
+            "ar": {
+              "title": "نصائح خبراء ونادي مجتمعي خاص",
+              "sub_title": "نحن أكثر من مجرد متجر عادي بل مصدر للمعرفة. نقدم نصائح خبراء في العناية الشخصية، وندعوك للانضمام إلى مجتمعنا الخاص حيث تتبادل الخبرات مع رجال آخرين يهتمون بأناقتهم وصحتهم."
+            },
+            "icon": "sicon-chat-person-alt",
+            "title": "نصائح خبراء ونادي مجتمعي خاص",
+            "sub_title": "نحن أكثر من مجرد متجر عادي بل مصدر للمعرفة. نقدم نصائح خبراء في العناية الشخصية، وندعوك للانضمام إلى مجتمعنا الخاص حيث تتبادل الخبرات مع رجال آخرين يهتمون بأناقتهم وصحتهم."
+          }
+        ],
+        "top_margin": false,
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-68423b16ab08",
+      "path": "product-slider-retro",
+      "fields": {
+        "key": "6dd2d7e3-107c-45f9-b542-9b04ac1e2450",
+        "title": "",
+        "bg_color": "#101b49",
+        "products": [
+          {
+            "id": 1791537592,
+            "name": "شامبو شعر - 700ML",
+            "sku": null,
+            "barcode": null,
+            "shows_sku": false,
+            "shows_barcode": false,
+            "mpn": null,
+            "subtitle": null,
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/شامبو-شعر-700ml/p1791537592",
+            "promotion_title": null,
+            "status": "out",
+            "type": "product",
+            "description": "",
+            "quantity": 0,
+            "max_quantity": 0,
+            "sold_quantity": null,
+            "price": [],
+            "regular_price": [],
+            "sale_price": [],
+            "starting_price": null,
+            "discount_ends": null,
+            "discount_percentage": "23.255813953488%",
+            "image": {
+              "url": "https://cdn.salla.sa/mQqjPE/products/EEqiQOmi8SxZEkjWJudj9pvNdvzB7gsUQvKFskjR.png",
+              "alt": "شامبو شعر - 700ML"
+            },
+            "calories": null,
+            "weight": null,
+            "base_currency_price": [],
+            "currency": "SAR",
+            "donation": null,
+            "images": [
+              {
+                "id": 224121584,
+                "url": "https://cdn.salla.sa/mQqjPE/products/EEqiQOmi8SxZEkjWJudj9pvNdvzB7gsUQvKFskjR.png",
+                "main": false,
+                "three_d_image_url": "",
+                "alt": "شامبو شعر - 700ML",
+                "video_url": null,
+                "video_type": null,
+                "type": "image",
+                "sort": 1
+              }
+            ],
+            "rating": null,
+            "options": [],
+            "tags": [],
+            "brand": null,
+            "notify_availability": null,
+            "category": {
+              "id": 1074648913,
+              "name": "شعر",
+              "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/شعر/c1074648913",
+              "image": "https://cdn.salla.sa/mQqjPE/categories/nLwW1LJkSrm1dV3xx7a165kJM6RvQflG1LPew2DG.png"
+            },
+            "bundle": null,
+            "advance_bundle_price": {
+              "amount": "9900",
+              "currency": "SAR"
+            },
+            "can_add_note": false,
+            "can_donate": false,
+            "can_upload_file": false,
+            "can_show_sold": false,
+            "can_show_remained_quantity": false,
+            "has_3d_image": false,
+            "has_custom_form": false,
+            "has_options": false,
+            "has_read_more": false,
+            "has_size_guide": false,
+            "has_metadata": false,
+            "is_available": false,
+            "is_hidden_quantity": true,
+            "is_in_wishlist": false,
+            "is_on_sale": true,
+            "is_out_of_stock": true,
+            "is_require_shipping": false,
+            "is_wallet_gift_card": false,
+            "is_taxable": false,
+            "is_giftable": false,
+            "supports_pickup": false,
+            "supports_delivery": false,
+            "can_quick_buy": true,
+            "has_bundle_products": false,
+            "is_donation": false,
+            "is_booking": false,
+            "brand_id": null,
+            "target_donating_enable": false,
+            "price_as_float": 99,
+            "price_as_float_for_payment": 99,
+            "currency_for_payment": "SAR",
+            "sale_end": null,
+            "customized_sku_quantity": null,
+            "auto_include_tax": null,
+            "with_tax": true,
+            "enabled_image_upload": null,
+            "max_quantity_per_order": null,
+            "source": null,
+            "available": null,
+            "notes": null,
+            "attachments": null,
+            "add_to_cart_label": "نفدت الكمية",
+            "show_availability": false,
+            "unlimited_quantity": false,
+            "preorder": null,
+            "has_preorder_campaign": false,
+            "digital_files_settings": null
+          },
+          {
+            "id": 1218371199,
+            "name": "مرطب جسم - 490ML",
+            "sku": null,
+            "barcode": null,
+            "shows_sku": false,
+            "shows_barcode": false,
+            "mpn": null,
+            "subtitle": null,
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/مرطب-جسم-490ml/p1218371199",
+            "promotion_title": null,
+            "status": "sale",
+            "type": "product",
+            "description": "<h2>ما هو \"لوريم إيبسوم\" ؟</h2><p class=\"ql-direction-rtl\">لوريم إيبسوم(Lorem Ipsum) هو ببساطة نص شكلي (بمعنى أن الغاية هي الشكل وليس المحتوى) ويُستخدم في صناعات المطابع ودور النشر. كان لوريم إيبسوم ولايزال المعيار للنص الشكلي منذ القرن الخامس عشر عندما قامت مطبعة مجهولة برص مجموعة من الأحرف بشكل عشوائي أخذتها من نص، لتكوّن كتيّب بمثابة دليل أو مرجع شكلي لهذه الأحرف. خمسة قرون من الزمن لم تقضي على هذا النص، بل انه حتى صار مستخدماً وبشكله الأصلي في الطباعة والتنضيد الإلكتروني. انتشر بشكل كبير في ستينيّات هذا القرن مع إصدار رقائق \"ليتراسيت\" (Letraset) البلاستيكية تحوي مقاطع من هذا النص، وعاد لينتشر مرة أخرى مؤخراَ مع ظهور برامج النشر الإلكتروني مثل \"ألدوس بايج مايكر\" (Aldus PageMaker) والتي حوت أيضاً على نسخ من نص لوريم إيبسوم.</p><p><br></p><h2>ما فائدته ؟</h2><p class=\"ql-direction-rtl\">هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات في الصفحة التي يقرأها. ولذلك يتم استخدام طريقة لوريم إيبسوم لأنها تعطي توزيعاَ طبيعياَ -إلى حد ما- للأحرف عوضاً عن استخدام \"هنا يوجد محتوى نصي، هنا يوجد محتوى نصي\" فتجعلها تبدو (أي الأحرف) وكأنها نص مقروء. العديد من برامح النشر المكتبي وبرامح تحرير صفحات الويب تستخدم لوريم إيبسوم بشكل إفتراضي كنموذج عن النص، وإذا قمت بإدخال \"lorem ipsum\" في أي محرك بحث ستظهر العديد من المواقع الحديثة العهد في نتائج البحث. على مدى السنين ظهرت نسخ جديدة ومختلفة من نص لوريم إيبسوم، أحياناً عن طريق الصدفة، وأحياناً عن عمد كإدخال بعض العبارات الفكاهية إليها.</p><p><br></p>",
+            "quantity": 10,
+            "max_quantity": 10,
+            "sold_quantity": null,
+            "price": [],
+            "regular_price": [],
+            "sale_price": [],
+            "starting_price": null,
+            "discount_ends": null,
+            "discount_percentage": "",
+            "image": {
+              "url": "https://cdn.salla.sa/mQqjPE/products/Pfn29yuc14a7jcZNfJmwjjm1S5YgxXp9EpIqqOoP.png",
+              "alt": "مرطب جسم - 490ML"
+            },
+            "calories": null,
+            "weight": null,
+            "base_currency_price": [],
+            "currency": "SAR",
+            "donation": null,
+            "images": [
+              {
+                "id": 224124012,
+                "url": "https://cdn.salla.sa/mQqjPE/products/Pfn29yuc14a7jcZNfJmwjjm1S5YgxXp9EpIqqOoP.png",
+                "main": false,
+                "three_d_image_url": "",
+                "alt": "مرطب جسم - 490ML",
+                "video_url": null,
+                "video_type": null,
+                "type": "image",
+                "sort": 1
+              }
+            ],
+            "rating": null,
+            "options": [],
+            "tags": [],
+            "brand": null,
+            "notify_availability": null,
+            "category": {
+              "id": 609986903,
+              "name": "جسم",
+              "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/جسم/c609986903",
+              "image": "https://cdn.salla.sa/mQqjPE/categories/0AD8V04alKPpRkq1tXjwINkONpHDRGjPzbxmmhaF.png"
+            },
+            "bundle": null,
+            "advance_bundle_price": {
+              "amount": "2500",
+              "currency": "SAR"
+            },
+            "can_add_note": false,
+            "can_donate": false,
+            "can_upload_file": false,
+            "can_show_sold": false,
+            "can_show_remained_quantity": false,
+            "has_3d_image": false,
+            "has_custom_form": false,
+            "has_options": false,
+            "has_read_more": false,
+            "has_size_guide": false,
+            "has_metadata": false,
+            "is_available": true,
+            "is_hidden_quantity": false,
+            "is_in_wishlist": false,
+            "is_on_sale": false,
+            "is_out_of_stock": false,
+            "is_require_shipping": false,
+            "is_wallet_gift_card": false,
+            "is_taxable": false,
+            "is_giftable": false,
+            "supports_pickup": false,
+            "supports_delivery": false,
+            "can_quick_buy": true,
+            "has_bundle_products": false,
+            "is_donation": false,
+            "is_booking": false,
+            "brand_id": null,
+            "target_donating_enable": false,
+            "price_as_float": 25,
+            "price_as_float_for_payment": 25,
+            "currency_for_payment": "SAR",
+            "sale_end": null,
+            "customized_sku_quantity": null,
+            "auto_include_tax": null,
+            "with_tax": true,
+            "enabled_image_upload": null,
+            "max_quantity_per_order": null,
+            "source": null,
+            "available": null,
+            "notes": null,
+            "attachments": null,
+            "add_to_cart_label": "أضف إلى السلة",
+            "show_availability": false,
+            "unlimited_quantity": false,
+            "preorder": null,
+            "has_preorder_campaign": false,
+            "digital_files_settings": null
+          },
+          {
+            "id": 1564165598,
+            "name": "مجموعة غسول وجه وجسم",
+            "sku": null,
+            "barcode": null,
+            "shows_sku": false,
+            "shows_barcode": false,
+            "mpn": null,
+            "subtitle": null,
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/مجموعة-غسول-وجه-وجسم/p1564165598",
+            "promotion_title": null,
+            "status": "sale",
+            "type": "product",
+            "description": "<h2>ما هو \"لوريم إيبسوم\" ؟</h2><p class=\"ql-direction-rtl\">لوريم إيبسوم(Lorem Ipsum) هو ببساطة نص شكلي (بمعنى أن الغاية هي الشكل وليس المحتوى) ويُستخدم في صناعات المطابع ودور النشر. كان لوريم إيبسوم ولايزال المعيار للنص الشكلي منذ القرن الخامس عشر عندما قامت مطبعة مجهولة برص مجموعة من الأحرف بشكل عشوائي أخذتها من نص، لتكوّن كتيّب بمثابة دليل أو مرجع شكلي لهذه الأحرف. خمسة قرون من الزمن لم تقضي على هذا النص، بل انه حتى صار مستخدماً وبشكله الأصلي في الطباعة والتنضيد الإلكتروني. انتشر بشكل كبير في ستينيّات هذا القرن مع إصدار رقائق \"ليتراسيت\" (Letraset) البلاستيكية تحوي مقاطع من هذا النص، وعاد لينتشر مرة أخرى مؤخراَ مع ظهور برامج النشر الإلكتروني مثل \"ألدوس بايج مايكر\" (Aldus PageMaker) والتي حوت أيضاً على نسخ من نص لوريم إيبسوم.</p><p><br></p><h2>ما فائدته ؟</h2><p class=\"ql-direction-rtl\">هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات في الصفحة التي يقرأها. ولذلك يتم استخدام طريقة لوريم إيبسوم لأنها تعطي توزيعاَ طبيعياَ -إلى حد ما- للأحرف عوضاً عن استخدام \"هنا يوجد محتوى نصي، هنا يوجد محتوى نصي\" فتجعلها تبدو (أي الأحرف) وكأنها نص مقروء. العديد من برامح النشر المكتبي وبرامح تحرير صفحات الويب تستخدم لوريم إيبسوم بشكل إفتراضي كنموذج عن النص، وإذا قمت بإدخال \"lorem ipsum\" في أي محرك بحث ستظهر العديد من المواقع الحديثة العهد في نتائج البحث. على مدى السنين ظهرت نسخ جديدة ومختلفة من نص لوريم إيبسوم، أحياناً عن طريق الصدفة، وأحياناً عن عمد كإدخال بعض العبارات الفكاهية إليها.</p><p><br></p>",
+            "quantity": 12,
+            "max_quantity": 12,
+            "sold_quantity": null,
+            "price": [],
+            "regular_price": [],
+            "sale_price": [],
+            "starting_price": null,
+            "discount_ends": null,
+            "discount_percentage": "",
+            "image": {
+              "url": "https://cdn.salla.sa/mQqjPE/0a353953-e3d2-467f-a108-873d3f696058-500x375-RxTmREgTVC9ieKbp6zSpJ5J4oVHei4DyiW9AgYhJ.png",
+              "alt": "مجموعة غسول وجه وجسم"
+            },
+            "calories": null,
+            "weight": null,
+            "base_currency_price": [],
+            "currency": "SAR",
+            "donation": null,
+            "images": [
+              {
+                "id": 224035576,
+                "url": "https://cdn.salla.sa/mQqjPE/c747dbd5-2c75-42a0-be00-a4767f15242c-1000x750-RxTmREgTVC9ieKbp6zSpJ5J4oVHei4DyiW9AgYhJ.png",
+                "main": true,
+                "three_d_image_url": "",
+                "alt": "مجموعة غسول وجه وجسم",
+                "video_url": null,
+                "video_type": null,
+                "type": "image",
+                "sort": 0
+              },
+              {
+                "id": 224114133,
+                "url": "https://cdn.salla.sa/mQqjPE/cfaa0ccf-becc-428f-95c3-b68b985726b4-1000x750-N1qm2ncHCEKUHDXonMJLLGQmEQ61tZxcUFEGbqSC.png",
+                "main": false,
+                "three_d_image_url": "",
+                "alt": "مجموعة غسول وجه وجسم",
+                "video_url": null,
+                "video_type": null,
+                "type": "image",
+                "sort": 2
+              },
+              {
+                "id": 224114131,
+                "url": "https://cdn.salla.sa/mQqjPE/cbd15b6a-efe9-4109-b4d8-35c5a4cdb96d-1000x750-t303IWrEUgb0eFRg0rpX4SFMKYF9fHMuTUJJ8yW1.png",
+                "main": false,
+                "three_d_image_url": "",
+                "alt": "مجموعة غسول وجه وجسم",
+                "video_url": null,
+                "video_type": null,
+                "type": "image",
+                "sort": 3
+              }
+            ],
+            "rating": null,
+            "options": [],
+            "tags": [],
+            "brand": null,
+            "notify_availability": null,
+            "category": {
+              "id": 332572576,
+              "name": "مجموعات",
+              "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/مجموعات/c332572576",
+              "image": "https://cdn.salla.sa/mQqjPE/RCDkulzPZ5YZU1vOv2HhWuhwyjojceNQIkOrx9X4.png"
+            },
+            "bundle": null,
+            "advance_bundle_price": {
+              "amount": "9900",
+              "currency": "SAR"
+            },
+            "can_add_note": false,
+            "can_donate": false,
+            "can_upload_file": false,
+            "can_show_sold": false,
+            "can_show_remained_quantity": false,
+            "has_3d_image": false,
+            "has_custom_form": false,
+            "has_options": false,
+            "has_read_more": false,
+            "has_size_guide": false,
+            "has_metadata": false,
+            "is_available": true,
+            "is_hidden_quantity": false,
+            "is_in_wishlist": false,
+            "is_on_sale": false,
+            "is_out_of_stock": false,
+            "is_require_shipping": false,
+            "is_wallet_gift_card": false,
+            "is_taxable": false,
+            "is_giftable": false,
+            "supports_pickup": false,
+            "supports_delivery": false,
+            "can_quick_buy": true,
+            "has_bundle_products": false,
+            "is_donation": false,
+            "is_booking": false,
+            "brand_id": null,
+            "target_donating_enable": false,
+            "price_as_float": 99,
+            "price_as_float_for_payment": 99,
+            "currency_for_payment": "SAR",
+            "sale_end": null,
+            "customized_sku_quantity": null,
+            "auto_include_tax": null,
+            "with_tax": false,
+            "enabled_image_upload": null,
+            "max_quantity_per_order": null,
+            "source": null,
+            "available": null,
+            "notes": null,
+            "attachments": null,
+            "add_to_cart_label": "أضف إلى السلة",
+            "show_availability": false,
+            "unlimited_quantity": false,
+            "preorder": null,
+            "has_preorder_campaign": false,
+            "digital_files_settings": null
+          },
+          {
+            "id": 1396143412,
+            "name": "مجموعة ريترو المتكاملة",
+            "sku": null,
+            "barcode": null,
+            "shows_sku": false,
+            "shows_barcode": false,
+            "mpn": null,
+            "subtitle": null,
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/مجموعة-ريترو-المتكاملة/p1396143412",
+            "promotion_title": "الأن بسعر يابلاش !",
+            "status": "sale",
+            "type": "product",
+            "description": "<h2>ما هو \"لوريم إيبسوم\" ؟</h2><p class=\"ql-direction-rtl\">لوريم إيبسوم(Lorem Ipsum) هو ببساطة نص شكلي (بمعنى أن الغاية هي الشكل وليس المحتوى) ويُستخدم في صناعات المطابع ودور النشر. كان لوريم إيبسوم ولايزال المعيار للنص الشكلي منذ القرن الخامس عشر عندما قامت مطبعة مجهولة برص مجموعة من الأحرف بشكل عشوائي أخذتها من نص، لتكوّن كتيّب بمثابة دليل أو مرجع شكلي لهذه الأحرف. خمسة قرون من الزمن لم تقضي على هذا النص، بل انه حتى صار مستخدماً وبشكله الأصلي في الطباعة والتنضيد الإلكتروني. انتشر بشكل كبير في ستينيّات هذا القرن مع إصدار رقائق \"ليتراسيت\" (Letraset) البلاستيكية تحوي مقاطع من هذا النص، وعاد لينتشر مرة أخرى مؤخراَ مع ظهور برامج النشر الإلكتروني مثل \"ألدوس بايج مايكر\" (Aldus PageMaker) والتي حوت أيضاً على نسخ من نص لوريم إيبسوم.</p><p><br></p><h2>ما فائدته ؟</h2><p class=\"ql-direction-rtl\">هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات في الصفحة التي يقرأها. ولذلك يتم استخدام طريقة لوريم إيبسوم لأنها تعطي توزيعاَ طبيعياَ -إلى حد ما- للأحرف عوضاً عن استخدام \"هنا يوجد محتوى نصي، هنا يوجد محتوى نصي\" فتجعلها تبدو (أي الأحرف) وكأنها نص مقروء. العديد من برامح النشر المكتبي وبرامح تحرير صفحات الويب تستخدم لوريم إيبسوم بشكل إفتراضي كنموذج عن النص، وإذا قمت بإدخال \"lorem ipsum\" في أي محرك بحث ستظهر العديد من المواقع الحديثة العهد في نتائج البحث. على مدى السنين ظهرت نسخ جديدة ومختلفة من نص لوريم إيبسوم، أحياناً عن طريق الصدفة، وأحياناً عن عمد كإدخال بعض العبارات الفكاهية إليها.</p><p><br></p>",
+            "quantity": 10,
+            "max_quantity": 10,
+            "sold_quantity": null,
+            "price": [],
+            "regular_price": [],
+            "sale_price": [],
+            "starting_price": null,
+            "discount_ends": "2029-09-11",
+            "discount_percentage": "16.722408026756%",
+            "image": {
+              "url": "https://cdn.salla.sa/mQqjPE/products/h8AFIKHTRTj5ukMjVtzx7B0Q5SywqCd4lJJd9k5u.png",
+              "alt": "مجموعة ريترو المتكاملة"
+            },
+            "calories": null,
+            "weight": null,
+            "base_currency_price": [],
+            "currency": "SAR",
+            "donation": null,
+            "images": [
+              {
+                "id": 224332714,
+                "url": "https://cdn.salla.sa/mQqjPE/products/h8AFIKHTRTj5ukMjVtzx7B0Q5SywqCd4lJJd9k5u.png",
+                "main": false,
+                "three_d_image_url": "",
+                "alt": "مجموعة ريترو المتكاملة",
+                "video_url": null,
+                "video_type": null,
+                "type": "image",
+                "sort": 1
+              }
+            ],
+            "rating": null,
+            "options": [],
+            "tags": [],
+            "brand": null,
+            "notify_availability": null,
+            "category": {
+              "id": 332572576,
+              "name": "مجموعات",
+              "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/مجموعات/c332572576",
+              "image": "https://cdn.salla.sa/mQqjPE/RCDkulzPZ5YZU1vOv2HhWuhwyjojceNQIkOrx9X4.png"
+            },
+            "bundle": null,
+            "advance_bundle_price": {
+              "amount": "24900",
+              "currency": "SAR"
+            },
+            "can_add_note": false,
+            "can_donate": false,
+            "can_upload_file": false,
+            "can_show_sold": false,
+            "can_show_remained_quantity": false,
+            "has_3d_image": false,
+            "has_custom_form": false,
+            "has_options": false,
+            "has_read_more": false,
+            "has_size_guide": false,
+            "has_metadata": false,
+            "is_available": true,
+            "is_hidden_quantity": false,
+            "is_in_wishlist": false,
+            "is_on_sale": true,
+            "is_out_of_stock": false,
+            "is_require_shipping": false,
+            "is_wallet_gift_card": false,
+            "is_taxable": false,
+            "is_giftable": false,
+            "supports_pickup": false,
+            "supports_delivery": false,
+            "can_quick_buy": true,
+            "has_bundle_products": false,
+            "is_donation": false,
+            "is_booking": false,
+            "brand_id": null,
+            "target_donating_enable": false,
+            "price_as_float": 249,
+            "price_as_float_for_payment": 249,
+            "currency_for_payment": "SAR",
+            "sale_end": "2029-09-11",
+            "customized_sku_quantity": null,
+            "auto_include_tax": null,
+            "with_tax": true,
+            "enabled_image_upload": null,
+            "max_quantity_per_order": null,
+            "source": null,
+            "available": null,
+            "notes": null,
+            "attachments": null,
+            "add_to_cart_label": "أضف إلى السلة",
+            "show_availability": false,
+            "unlimited_quantity": false,
+            "preorder": null,
+            "has_preorder_campaign": false,
+            "digital_files_settings": null
+          },
+          {
+            "id": 1477665488,
+            "name": "مرطب وجه - 219ML",
+            "sku": null,
+            "barcode": null,
+            "shows_sku": false,
+            "shows_barcode": false,
+            "mpn": null,
+            "subtitle": null,
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/مرطب-وجه-219ml/p1477665488",
+            "promotion_title": null,
+            "status": "sale",
+            "type": "product",
+            "description": "<h2>ما هو \"لوريم إيبسوم\" ؟</h2><p class=\"ql-direction-rtl\">لوريم إيبسوم(Lorem Ipsum) هو ببساطة نص شكلي (بمعنى أن الغاية هي الشكل وليس المحتوى) ويُستخدم في صناعات المطابع ودور النشر. كان لوريم إيبسوم ولايزال المعيار للنص الشكلي منذ القرن الخامس عشر عندما قامت مطبعة مجهولة برص مجموعة من الأحرف بشكل عشوائي أخذتها من نص، لتكوّن كتيّب بمثابة دليل أو مرجع شكلي لهذه الأحرف. خمسة قرون من الزمن لم تقضي على هذا النص، بل انه حتى صار مستخدماً وبشكله الأصلي في الطباعة والتنضيد الإلكتروني. انتشر بشكل كبير في ستينيّات هذا القرن مع إصدار رقائق \"ليتراسيت\" (Letraset) البلاستيكية تحوي مقاطع من هذا النص، وعاد لينتشر مرة أخرى مؤخراَ مع ظهور برامج النشر الإلكتروني مثل \"ألدوس بايج مايكر\" (Aldus PageMaker) والتي حوت أيضاً على نسخ من نص لوريم إيبسوم.</p><p><br></p><h2>ما فائدته ؟</h2><p class=\"ql-direction-rtl\">هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات في الصفحة التي يقرأها. ولذلك يتم استخدام طريقة لوريم إيبسوم لأنها تعطي توزيعاَ طبيعياَ -إلى حد ما- للأحرف عوضاً عن استخدام \"هنا يوجد محتوى نصي، هنا يوجد محتوى نصي\" فتجعلها تبدو (أي الأحرف) وكأنها نص مقروء. العديد من برامح النشر المكتبي وبرامح تحرير صفحات الويب تستخدم لوريم إيبسوم بشكل إفتراضي كنموذج عن النص، وإذا قمت بإدخال \"lorem ipsum\" في أي محرك بحث ستظهر العديد من المواقع الحديثة العهد في نتائج البحث. على مدى السنين ظهرت نسخ جديدة ومختلفة من نص لوريم إيبسوم، أحياناً عن طريق الصدفة، وأحياناً عن عمد كإدخال بعض العبارات الفكاهية إليها.</p><p><br></p>",
+            "quantity": 5,
+            "max_quantity": 5,
+            "sold_quantity": null,
+            "price": [],
+            "regular_price": [],
+            "sale_price": [],
+            "starting_price": null,
+            "discount_ends": null,
+            "discount_percentage": "",
+            "image": {
+              "url": "https://cdn.salla.sa/mQqjPE/31f71bef-a120-4acc-ada5-7ce6bb281edd-500x500-oXElM43hxBAxklMXtf06aJ9rH0Czz6IvwYZduS1n.png",
+              "alt": "مرطب وجه - 219ML"
+            },
+            "calories": null,
+            "weight": null,
+            "base_currency_price": [],
+            "currency": "SAR",
+            "donation": null,
+            "images": [
+              {
+                "id": 224113496,
+                "url": "https://cdn.salla.sa/mQqjPE/dfc2b9f2-a147-4c0a-b45a-fde01e70315c-1000x1000-oXElM43hxBAxklMXtf06aJ9rH0Czz6IvwYZduS1n.png",
+                "main": true,
+                "three_d_image_url": "",
+                "alt": "مرطب وجه - 219ML",
+                "video_url": null,
+                "video_type": null,
+                "type": "image",
+                "sort": 2
+              },
+              {
+                "id": 224113949,
+                "url": "https://cdn.salla.sa/mQqjPE/237ca3e2-9f2d-4af8-bde7-e4fc37876147-750x1000-Gn4ikmPEiduTMs5SqRqxLDVwqt0B7agFndxC8Gzr.png",
+                "main": false,
+                "three_d_image_url": "",
+                "alt": "مرطب وجه - 219ML",
+                "video_url": null,
+                "video_type": null,
+                "type": "image",
+                "sort": 2
+              }
+            ],
+            "rating": null,
+            "options": [],
+            "tags": [],
+            "brand": null,
+            "notify_availability": null,
+            "category": {
+              "id": 440556197,
+              "name": "وجه",
+              "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/وجه/c440556197",
+              "image": "https://cdn.salla.sa/mQqjPE/H07TAjXH9uPgDWWMDsr1XhDETdBdhv0pF1J573dB.jpg"
+            },
+            "bundle": null,
+            "advance_bundle_price": {
+              "amount": "2900",
+              "currency": "SAR"
+            },
+            "can_add_note": false,
+            "can_donate": false,
+            "can_upload_file": false,
+            "can_show_sold": false,
+            "can_show_remained_quantity": false,
+            "has_3d_image": false,
+            "has_custom_form": false,
+            "has_options": false,
+            "has_read_more": false,
+            "has_size_guide": false,
+            "has_metadata": false,
+            "is_available": true,
+            "is_hidden_quantity": false,
+            "is_in_wishlist": false,
+            "is_on_sale": false,
+            "is_out_of_stock": false,
+            "is_require_shipping": false,
+            "is_wallet_gift_card": false,
+            "is_taxable": false,
+            "is_giftable": false,
+            "supports_pickup": false,
+            "supports_delivery": false,
+            "can_quick_buy": true,
+            "has_bundle_products": false,
+            "is_donation": false,
+            "is_booking": false,
+            "brand_id": null,
+            "target_donating_enable": false,
+            "price_as_float": 29,
+            "price_as_float_for_payment": 29,
+            "currency_for_payment": "SAR",
+            "sale_end": null,
+            "customized_sku_quantity": null,
+            "auto_include_tax": null,
+            "with_tax": false,
+            "enabled_image_upload": null,
+            "max_quantity_per_order": null,
+            "source": null,
+            "available": null,
+            "notes": null,
+            "attachments": null,
+            "add_to_cart_label": "أضف إلى السلة",
+            "show_availability": false,
+            "unlimited_quantity": false,
+            "preorder": null,
+            "has_preorder_campaign": false,
+            "digital_files_settings": null
+          },
+          {
+            "id": 185135238,
+            "name": "حقيبة ريترو",
+            "sku": null,
+            "barcode": null,
+            "shows_sku": false,
+            "shows_barcode": false,
+            "mpn": null,
+            "subtitle": "تأتي كهدية للطلبات فوق ال100 ريال",
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/حقيبة-ريترو/p185135238",
+            "promotion_title": null,
+            "status": "sale",
+            "type": "product",
+            "description": "<h2>ما هو \"لوريم إيبسوم\" ؟</h2><p class=\"ql-direction-rtl\">لوريم إيبسوم(Lorem Ipsum) هو ببساطة نص شكلي (بمعنى أن الغاية هي الشكل وليس المحتوى) ويُستخدم في صناعات المطابع ودور النشر. كان لوريم إيبسوم ولايزال المعيار للنص الشكلي منذ القرن الخامس عشر عندما قامت مطبعة مجهولة برص مجموعة من الأحرف بشكل عشوائي أخذتها من نص، لتكوّن كتيّب بمثابة دليل أو مرجع شكلي لهذه الأحرف. خمسة قرون من الزمن لم تقضي على هذا النص، بل انه حتى صار مستخدماً وبشكله الأصلي في الطباعة والتنضيد الإلكتروني. انتشر بشكل كبير في ستينيّات هذا القرن مع إصدار رقائق \"ليتراسيت\" (Letraset) البلاستيكية تحوي مقاطع من هذا النص، وعاد لينتشر مرة أخرى مؤخراَ مع ظهور برامج النشر الإلكتروني مثل \"ألدوس بايج مايكر\" (Aldus PageMaker) والتي حوت أيضاً على نسخ من نص لوريم إيبسوم.</p><p><br></p><h2>ما فائدته ؟</h2><p class=\"ql-direction-rtl\">هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات في الصفحة التي يقرأها. ولذلك يتم استخدام طريقة لوريم إيبسوم لأنها تعطي توزيعاَ طبيعياَ -إلى حد ما- للأحرف عوضاً عن استخدام \"هنا يوجد محتوى نصي، هنا يوجد محتوى نصي\" فتجعلها تبدو (أي الأحرف) وكأنها نص مقروء. العديد من برامح النشر المكتبي وبرامح تحرير صفحات الويب تستخدم لوريم إيبسوم بشكل إفتراضي كنموذج عن النص، وإذا قمت بإدخال \"lorem ipsum\" في أي محرك بحث ستظهر العديد من المواقع الحديثة العهد في نتائج البحث. على مدى السنين ظهرت نسخ جديدة ومختلفة من نص لوريم إيبسوم، أحياناً عن طريق الصدفة، وأحياناً عن عمد كإدخال بعض العبارات الفكاهية إليها.</p><p><br></p>",
+            "quantity": 18,
+            "max_quantity": 18,
+            "sold_quantity": null,
+            "price": [],
+            "regular_price": [],
+            "sale_price": [],
+            "starting_price": null,
+            "discount_ends": null,
+            "discount_percentage": "",
+            "image": {
+              "url": "https://cdn.salla.sa/mQqjPE/products/kkAyiNgY9dxd6DNd4f3LLywW3dzwWCNW20dndMuH.png",
+              "alt": "حقيبة ريترو"
+            },
+            "calories": null,
+            "weight": null,
+            "base_currency_price": [],
+            "currency": "SAR",
+            "donation": null,
+            "images": [
+              {
+                "id": 224506228,
+                "url": "https://cdn.salla.sa/mQqjPE/products/kkAyiNgY9dxd6DNd4f3LLywW3dzwWCNW20dndMuH.png",
+                "main": false,
+                "three_d_image_url": "",
+                "alt": "حقيبة ريترو",
+                "video_url": null,
+                "video_type": null,
+                "type": "image",
+                "sort": 1
+              },
+              {
+                "id": 224506229,
+                "url": "https://cdn.salla.sa/mQqjPE/products/Fn3v5646XLJqasyK2WGaEYX2sBy12GCDQSjbpQxE.png",
+                "main": false,
+                "three_d_image_url": "",
+                "alt": "حقيبة ريترو",
+                "video_url": null,
+                "video_type": null,
+                "type": "image",
+                "sort": 2
+              }
+            ],
+            "rating": null,
+            "options": [],
+            "tags": [],
+            "brand": null,
+            "notify_availability": null,
+            "category": {
+              "id": 1543226679,
+              "name": "إكسسوارات",
+              "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/إكسسوارات/c1543226679",
+              "image": "https://cdn.salla.sa/mQqjPE/categories/pqbdWysO16NvFsXEaKi2KjW3YIwSjaqm0fKfIGq5.png"
+            },
+            "bundle": null,
+            "advance_bundle_price": {
+              "amount": "1900",
+              "currency": "SAR"
+            },
+            "can_add_note": false,
+            "can_donate": false,
+            "can_upload_file": false,
+            "can_show_sold": false,
+            "can_show_remained_quantity": false,
+            "has_3d_image": false,
+            "has_custom_form": false,
+            "has_options": false,
+            "has_read_more": false,
+            "has_size_guide": false,
+            "has_metadata": false,
+            "is_available": true,
+            "is_hidden_quantity": false,
+            "is_in_wishlist": false,
+            "is_on_sale": false,
+            "is_out_of_stock": false,
+            "is_require_shipping": false,
+            "is_wallet_gift_card": false,
+            "is_taxable": false,
+            "is_giftable": false,
+            "supports_pickup": false,
+            "supports_delivery": false,
+            "can_quick_buy": true,
+            "has_bundle_products": false,
+            "is_donation": false,
+            "is_booking": false,
+            "brand_id": null,
+            "target_donating_enable": false,
+            "price_as_float": 19,
+            "price_as_float_for_payment": 19,
+            "currency_for_payment": "SAR",
+            "sale_end": null,
+            "customized_sku_quantity": null,
+            "auto_include_tax": null,
+            "with_tax": true,
+            "enabled_image_upload": null,
+            "max_quantity_per_order": null,
+            "source": null,
+            "available": null,
+            "notes": null,
+            "attachments": null,
+            "add_to_cart_label": "أضف إلى السلة",
+            "show_availability": false,
+            "unlimited_quantity": false,
+            "preorder": null,
+            "has_preorder_campaign": false,
+            "digital_files_settings": null
+          }
+        ],
+        "text_color": "#ffffff",
+        "top_margin": false,
+        "display_all_url": "#",
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-4e9ea492d53b",
+      "path": "square-banner-brutal",
+      "fields": {
+        "key": "6eae83e4-10f8-4c9d-b60f-4606d801b14e",
+        "banners": [
+          {
+            "ar": {
+              "title": "تصفَّح منتجات الشعر"
+            },
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/-/c1074648913",
+            "image": "https://cdn.salla.sa/form-builder/yS9op64JtKTWns1F8E0g3CL2e7pfNk1aDyFM2mry.png",
+            "title": "تصفَّح منتجات الشعر"
+          },
+          {
+            "ar": {
+              "title": "تصفَّح منتجات الوجه"
+            },
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/-/c440556197",
+            "image": "https://cdn.salla.sa/form-builder/oNu3YYvGG7Dfux4TyCvXzG49ROmt8YjJM4CxZy5j.jpg",
+            "title": "تصفَّح منتجات الوجه"
+          },
+          {
+            "ar": {
+              "title": "تصفَّح الإكسسوارات"
+            },
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/-/c1543226679",
+            "image": "https://cdn.salla.sa/form-builder/JywzhO2ebZFiTho6l346IugUKwJkOwvKT6OWA62M.png",
+            "title": "تصفَّح الإكسسوارات"
+          },
+          {
+            "ar": {
+              "title": "تصفَّح التخفيضات"
+            },
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/offers",
+            "image": "https://cdn.salla.sa/form-builder/ZJeY5Bim5eR4093KmNt756AdM0W31so42ikzVe8C.jpg",
+            "title": "تصفَّح التخفيضات"
+          },
+          {
+            "ar": {
+              "title": "تصفَّح المجموعات"
+            },
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/-/c332572576",
+            "image": "https://cdn.salla.sa/form-builder/gdBAa4CXIkcvYwyaHKazRpotSvUBV9aawCwu2mkc.png",
+            "title": "تصفَّح المجموعات"
+          },
+          {
+            "ar": {
+              "title": "تصفَّح الكونديشنر"
+            },
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/-/c1009878837",
+            "image": "https://cdn.salla.sa/form-builder/GKJUdu0NqgMRoX0GQ6EoGlvz9sJiAcE7VaV1chrx.png",
+            "title": "تصفَّح الكونديشنر"
+          }
+        ],
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-cfbbb50804da",
+      "path": "separator",
+      "fields": {
+        "key": "b134ede8-7102-4556-bbe1-e870f0139220",
+        "border_color": "#9a9996",
+        "border_style": "dashed",
+        "border_width": 2,
+        "theme_colors": true,
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-97838c7a0649",
+      "path": "stats",
+      "fields": {
+        "key": "575b1985-c2e0-422b-b4ba-7f76fbf22f58",
+        "stats": [
+          {
+            "ar": {
+              "title": "مبيعات"
+            },
+            "icon": "sicon-cart2",
+            "number": 1000,
+            "more_then": true,
+            "title": "مبيعات"
+          },
+          {
+            "ar": {
+              "title": "عميل سعيد"
+            },
+            "icon": "sicon-cool",
+            "number": 900,
+            "more_then": true,
+            "title": "عميل سعيد"
+          },
+          {
+            "ar": {
+              "title": "منتج رهيب"
+            },
+            "icon": "sicon-packed-box",
+            "number": 100,
+            "more_then": true,
+            "title": "منتج رهيب"
+          },
+          {
+            "ar": {
+              "title": "شهادات عالمية"
+            },
+            "icon": "sicon-gold-badge",
+            "number": 20,
+            "more_then": true,
+            "title": "شهادات عالمية"
+          }
+        ],
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-35b1f68db31a",
+      "path": "separator",
+      "fields": {
+        "key": "b134ede8-7102-4556-bbe1-e870f0139220",
+        "border_color": "#9a9996",
+        "border_style": "dashed",
+        "border_width": 2,
+        "theme_colors": true,
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-5d222b29abf1",
+      "path": "banners_brutal",
+      "fields": {
+        "key": "18d3a9d9-e4f6-415c-a3b4-eb3913d252f0",
+        "banners": [
+          {
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/-/c2134228526",
+            "image": "https://cdn.salla.sa/form-builder/pNowWdjmpBsidhku3Nz0qwI8J6fYr7pyJdnoK123.png"
+          },
+          {
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/-/c609986903",
+            "image": "https://cdn.salla.sa/form-builder/u8xWakbD5F0F0zFEl5DLneAWPKn0j95oDaSdJ7KX.png"
+          }
+        ],
+        "top_margin": true,
+        "full_banners": true,
+        "rounded_banners": false,
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-d77b191829e7",
+      "path": "main-links",
+      "fields": {
+        "ar": {
+          "title": "الأقسام"
+        },
+        "key": "2b1b130b-5b37-422a-9683-e0fd367460c0",
+        "show_cats": true,
+        "categories": [
+          {
+            "name": "مجموعات",
+            "id": 332572576,
+            "sub_categories": null,
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/مجموعات/c332572576",
+            "icon": "sicon-store",
+            "image": "https://cdn.salla.sa/mQqjPE/RCDkulzPZ5YZU1vOv2HhWuhwyjojceNQIkOrx9X4.png"
+          },
+          {
+            "name": "إكسسوارات",
+            "id": 1543226679,
+            "sub_categories": null,
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/إكسسوارات/c1543226679",
+            "icon": "sicon-store",
+            "image": "https://cdn.salla.sa/mQqjPE/categories/pqbdWysO16NvFsXEaKi2KjW3YIwSjaqm0fKfIGq5.png"
+          },
+          {
+            "name": "كونديشنر",
+            "id": 1009878837,
+            "sub_categories": null,
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/كونديشنر/c1009878837",
+            "icon": "sicon-store",
+            "image": "https://cdn.salla.sa/mQqjPE/Q7aZJFWTLmf7pexURnfEOvhqfyUcHakn1d2Xl7Vv.png"
+          },
+          {
+            "name": "وجه",
+            "id": 440556197,
+            "sub_categories": null,
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/وجه/c440556197",
+            "icon": "sicon-store",
+            "image": "https://cdn.salla.sa/mQqjPE/H07TAjXH9uPgDWWMDsr1XhDETdBdhv0pF1J573dB.jpg"
+          },
+          {
+            "name": "شعر",
+            "id": 1074648913,
+            "sub_categories": [
+              {
+                "name": "شامبو",
+                "id": 2134228526,
+                "sub_categories": null,
+                "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/شامبو/c2134228526",
+                "icon": "sicon-store",
+                "image": "https://cdn.salla.sa/mQqjPE/K65JoEfgCVRczFGDvKeqW6jDYRjYE1dqLgizd4Om.png"
+              },
+              {
+                "name": "كونديشنر",
+                "id": 1009878837,
+                "sub_categories": null,
+                "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/كونديشنر/c1009878837",
+                "icon": "sicon-store",
+                "image": "https://cdn.salla.sa/mQqjPE/Q7aZJFWTLmf7pexURnfEOvhqfyUcHakn1d2Xl7Vv.png"
+              }
+            ],
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/شعر/c1074648913",
+            "icon": "sicon-store",
+            "image": "https://cdn.salla.sa/mQqjPE/categories/nLwW1LJkSrm1dV3xx7a165kJM6RvQflG1LPew2DG.png"
+          },
+          {
+            "name": "شامبو",
+            "id": 2134228526,
+            "sub_categories": null,
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/شامبو/c2134228526",
+            "icon": "sicon-store",
+            "image": "https://cdn.salla.sa/mQqjPE/K65JoEfgCVRczFGDvKeqW6jDYRjYE1dqLgizd4Om.png"
+          },
+          {
+            "name": "جسم",
+            "id": 609986903,
+            "sub_categories": null,
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/جسم/c609986903",
+            "icon": "sicon-store",
+            "image": "https://cdn.salla.sa/mQqjPE/categories/0AD8V04alKPpRkq1tXjwINkONpHDRGjPzbxmmhaF.png"
+          }
+        ],
+        "show_controls": true,
+        "merge_with_top_component": false,
+        "title": "الأقسام",
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-dba3a5d8c513",
+      "path": "custom_reviews",
+      "fields": {
+        "ar": {
+          "title": "مجرب ومثوق"
+        },
+        "key": "462fdaad-3120-48dc-a94b-8d41df9f3abe",
+        "reviews": [
+          {
+            "ar": {
+              "name": "محمد السعد",
+              "text": "أخيرًا وجدت متجرًا يفهم احتياجات الرجل حقًا! المنتجات في 'ريترو' غيرت روتيني اليومي. جل الحلاقة خاصتهم ممتاز والبشرة لم تعد جافة بعد الآن. شكرًا على الجودة والاهتمام بالتفاصيل"
+            },
+            "stars": 5,
+            "profile_img": "https://cdn.salla.sa/form-builder/RDGDBJqvRkSZu9yMY8ooCD6JI39XvouGqTOvSgk1.png",
+            "name": "محمد السعد",
+            "text": "أخيرًا وجدت متجرًا يفهم احتياجات الرجل حقًا! المنتجات في 'ريترو' غيرت روتيني اليومي. جل الحلاقة خاصتهم ممتاز والبشرة لم تعد جافة بعد الآن. شكرًا على الجودة والاهتمام بالتفاصيل"
+          },
+          {
+            "ar": {
+              "name": "خالد الفضلي",
+              "text": "التغليف والتوصيل كانا في غاية الاحترافية! لم أتوقع أن تكون تجربة التسوق عبر الإنترنت ممتعة بهذا الشكل. المنتجات وصلت سليمة وبوقت قياسي، والرائحة? تذكرك بأزمنة الأناقة الحقيقية. أنصح الجميع به"
+            },
+            "stars": 5,
+            "profile_img": "https://cdn.salla.sa/form-builder/J8yGH9Cwo1lS6xARpgyORImb7q6YrZqAGn1cMbUl.png",
+            "name": "خالد الفضلي",
+            "text": "التغليف والتوصيل كانا في غاية الاحترافية! لم أتوقع أن تكون تجربة التسوق عبر الإنترنت ممتعة بهذا الشكل. المنتجات وصلت سليمة وبوقت قياسي، والرائحة? تذكرك بأزمنة الأناقة الحقيقية. أنصح الجميع به"
+          },
+          {
+            "ar": {
+              "name": "فيصل ناصر",
+              "text": "كنت أبحث عن منتجات طبيعية ولطيفة على البشرة، و'ريترو' كان الخيار الأمثل. مرطب الوجه خفيف ولا يلمع، ويوفر حماية ممتازة طوال اليوم. أصبح إكسيري السري للثقة بالنفس"
+            },
+            "stars": 4,
+            "profile_img": "https://cdn.salla.sa/form-builder/nU7PVxRYP2xnxlprdqAiUuCqdyQW800wGglaucJD.png",
+            "name": "فيصل ناصر",
+            "text": "كنت أبحث عن منتجات طبيعية ولطيفة على البشرة، و'ريترو' كان الخيار الأمثل. مرطب الوجه خفيف ولا يلمع، ويوفر حماية ممتازة طوال اليوم. أصبح إكسيري السري للثقة بالنفس"
+          },
+          {
+            "ar": {
+              "name": "تركي الحربي",
+              "text": "ليس مجرد منتج، إنها تجربة. من لحظة فتح العلبة حتى الاستخدام، تشعر أنك تحصل على قيمة مقابل ما تدفعه. الدعم الفني كان ردودهم سريعة وساعدوني في اختيار المنتج المثالي لشعري. 10/10"
+            },
+            "stars": 5,
+            "profile_img": "https://cdn.salla.sa/form-builder/tovI9bFepfsT49ydPrS3qNYTPgcEQduRg9h98BOw.png",
+            "name": "تركي الحربي",
+            "text": "ليس مجرد منتج، إنها تجربة. من لحظة فتح العلبة حتى الاستخدام، تشعر أنك تحصل على قيمة مقابل ما تدفعه. الدعم الفني كان ردودهم سريعة وساعدوني في اختيار المنتج المثالي لشعري. 10/10"
+          }
+        ],
+        "title": "مجرب ومثوق",
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-3e5dc134b400",
+      "path": "questions",
+      "fields": {
+        "ar": {
+          "title": "نجواب على كل تساؤلاتك"
+        },
+        "key": "d6a9fe9f-9fdf-46ac-8663-ceaca83e40af",
+        "questions": [
+          {
+            "ar": {
+              "answer": "نقبل مجموعة متنوعة من طرق الدفع لتوفير الراحة لكم،Mada, Visa, Mastercard, و Apple Pay. كما يمكنك الدفع نقداً عند الاستلام داخل مدينة الرياض.",
+              "question": "ما هي طرق الدفع المتاحة على موقعكم؟"
+            },
+            "answer": "نقبل مجموعة متنوعة من طرق الدفع لتوفير الراحة لكم،Mada, Visa, Mastercard, و Apple Pay. كما يمكنك الدفع نقداً عند الاستلام داخل مدينة الرياض.",
+            "question": "ما هي طرق الدفع المتاحة على موقعكم؟"
+          },
+          {
+            "ar": {
+              "answer": "التكلفة: نقدم شحنًا مجانيًا لجميع الطلبات التي تزيد عن 200 ريال. للطلبات الأقل، تبلغ رسوم الشحن 25 ريالاً.\n\n    المدة: مدة التوصيل من 2 إلى 5 أيام عمل داخل المملكة العربية السعودية.",
+              "question": "كم تبلغ تكلفة الشحن، وماهي مدة التوصيل؟"
+            },
+            "answer": "التكلفة: نقدم شحنًا مجانيًا لجميع الطلبات التي تزيد عن 200 ريال. للطلبات الأقل، تبلغ رسوم الشحن 25 ريالاً.\n\n    المدة: مدة التوصيل من 2 إلى 5 أيام عمل داخل المملكة العربية السعودية.",
+            "question": "كم تبلغ تكلفة الشحن، وماهي مدة التوصيل؟"
+          },
+          {
+            "ar": {
+              "answer": "نضمن رضاكم التام عن كل منتج. يمكنكم إرجاع أو استبدال أي منتج غير مفتوح خلال 14 يومًا من تاريخ الاستلام، شريطة أن يكون بحالته الأصلية ومع الفاتورة.",
+              "question": "ما هي سياسة الإرجاع والاستبدال؟"
+            },
+            "answer": "نضمن رضاكم التام عن كل منتج. يمكنكم إرجاع أو استبدال أي منتج غير مفتوح خلال 14 يومًا من تاريخ الاستلام، شريطة أن يكون بحالته الأصلية ومع الفاتورة.",
+            "question": "ما هي سياسة الإرجاع والاستبدال؟"
+          },
+          {
+            "ar": {
+              "answer": "يمكنك الاطلاع على الوصف التفصيلي لكل منتج والذي يتضمن مكوناته ونوع البشرة المناسبة له. إذا كنت لا تزال غير متأكد، فلا تتردد في التواصل معنا عبر الدعم الفني على الواتساب، وسيسعد فريقنا بمساعدتك في اختيار المنتج الأمثل.",
+              "question": "كيف أتأكد من أن المنتج مناسب لنوع بشرتي؟"
+            },
+            "answer": "يمكنك الاطلاع على الوصف التفصيلي لكل منتج والذي يتضمن مكوناته ونوع البشرة المناسبة له. إذا كنت لا تزال غير متأكد، فلا تتردد في التواصل معنا عبر الدعم الفني على الواتساب، وسيسعد فريقنا بمساعدتك في اختيار المنتج الأمثل.",
+            "question": "كيف أتأكد من أن المنتج مناسب لنوع بشرتي؟"
+          },
+          {
+            "ar": {
+              "answer": "نعم، هذا هو أساسنا. نحن نحرص على اختيار منتجات مصنوعة من مكونات طبيعية وفعالة، وخالية من المواد الضارة مثل البارابين والكبريتات، لضمان أفضل عناية ممكنة لبشرتك.",
+              "question": "هل منتجاتكم مصنوعة من مكونات طبيعية وآمنة؟"
+            },
+            "answer": "نعم، هذا هو أساسنا. نحن نحرص على اختيار منتجات مصنوعة من مكونات طبيعية وفعالة، وخالية من المواد الضارة مثل البارابين والكبريتات، لضمان أفضل عناية ممكنة لبشرتك.",
+            "question": "هل منتجاتكم مصنوعة من مكونات طبيعية وآمنة؟"
+          },
+          {
+            "ar": {
+              "answer": "بعد تأكيد طلبك وتغليفه، سنرسل لك رسالة على بريدك الإلكتروني أو جوالك تحتوي على رقم الشحنة ورابط لتتبع شحنتك لحظة بلحظة حتى وصولها إلى باب منزلك.",
+              "question": "كيف يمكنني تتبع طلبي؟"
+            },
+            "answer": "بعد تأكيد طلبك وتغليفه، سنرسل لك رسالة على بريدك الإلكتروني أو جوالك تحتوي على رقم الشحنة ورابط لتتبع شحنتك لحظة بلحظة حتى وصولها إلى باب منزلك.",
+            "question": "كيف يمكنني تتبع طلبي؟"
+          }
+        ],
+        "title": "نجواب على كل تساؤلاتك",
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    }
+  ]
+}

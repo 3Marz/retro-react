@@ -27,4 +27,15 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 .DS_Store
 
+.wrangler/
+
+# React/TanStack theme build output and local config
+dist/
+coverage/
+.env
+.env.*
+.tanstack/
+tsconfig.tsbuildinfo
+stats.html
+app/routeTree.gen.ts
 
