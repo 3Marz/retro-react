@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { ProductCard as EngineProductCard } from '@salla.sa/twilight-theme-engine/product';
 import { useWishlist } from '@salla.sa/twilight-theme-engine/hooks/useWishlist';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
+import { SallaRatingStars } from '@salla.sa/twilight-components-react/rating-stars';
 import { registerNativeBookingHook } from '../../lib/nativeBooking';
 import { withImageFallback } from '../../lib/productImage';
 import { WishlistHeartButton } from './WishlistHeartButton';
@@ -26,7 +27,12 @@ type ProductCardProps = ComponentProps<typeof EngineProductCard>;
  *    React tried to `removeChild` it from a parent it was no longer inside,
  *    throwing `NotFoundError`. A portal keeps this button fully React-managed
  *    at its real DOM location instead.
- *  - sets `loader-position="center"` on the add-to-cart button (grid + list).
+ *  - sets `loader-position="center"` on the add-to-cart button (grid + list),
+ *    and keeps it `fill="outline"` like the Twig card.
+ *  - portals the Twig promotion badge and out-of-stock ribbon onto the card
+ *    shell (not the image tile), so neither is clipped by the image's rounded
+ *    corners. The engine only renders an out-of-stock badge for `withQuantity`
+ *    cards, which this theme does not use.
  * A product with no photo shows the theme's placeholder, as the Twig card does
  * (the engine `Image` renders nothing without a `src`).
  * Inside the Salla app, a booking product's "Book now" fires `mobile::booking.open`
@@ -34,12 +40,26 @@ type ProductCardProps = ComponentProps<typeof EngineProductCard>;
  * Styling: `04-components/product.scss`.
  */
 export function ProductCard(props: ProductCardProps) {
+  const { t } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
   const [footerEl, setFooterEl] = useState<HTMLElement | null>(null);
+  const [cardEl, setCardEl] = useState<HTMLElement | null>(null);
+  const [mainEl, setMainEl] = useState<HTMLElement | null>(null);
   const { product, isPlaceholder } = useMemo(
     () => withImageFallback(props.product),
     [props.product]
   );
+  const ratingStars = Number(product.rating?.stars) || 0;
+  const ratingCount = Number(product.rating?.count) || 0;
+  // Same precedence as the engine badge; rendered on the card shell instead of
+  // inside the image (see `sync`), so it is not clipped by the image tile.
+  const preorder = product.preorder as { label?: unknown } | undefined;
+  const promotionLabel =
+    typeof preorder?.label === 'string' && preorder.label
+      ? preorder.label
+      : typeof product.promotion_title === 'string'
+        ? product.promotion_title
+        : '';
 
   useEffect(() => {
     registerNativeBookingHook();
@@ -48,12 +68,16 @@ export function ProductCard(props: ProductCardProps) {
 
     const sync = () => {
       root.querySelectorAll<HTMLElement>('salla-add-product-button').forEach((el) => {
-        // engine ships the card button fill="outline"; make it solid + centre its spinner
-        el.setAttribute('fill', 'solid');
+        // Twig's card is an outline, pill-rounded button; keep the engine's fill.
+        el.setAttribute('fill', 'outline');
         el.setAttribute('loader-position', 'center');
       });
 
-      const vertical = root.querySelector<HTMLElement>('.s-product-card-vertical');
+      // `special` is its own layout in the engine (no `-vertical` class), but
+      // the theme treats it as the same padded image-on-top card.
+      const vertical = root.querySelector<HTMLElement>(
+        '.s-product-card-vertical, .s-product-card-special'
+      );
       if (!vertical) return;
 
       const originalWishlistBtn = vertical.querySelector<HTMLElement>(
@@ -61,22 +85,56 @@ export function ProductCard(props: ProductCardProps) {
       );
       if (originalWishlistBtn) originalWishlistBtn.style.display = 'none';
 
+      // The full star row below the title replaces the engine's compact
+      // "star icon + number" row next to the price.
+      if (ratingStars > 0) {
+        const engineRating = vertical.querySelector<HTMLElement>('.s-product-card-rating');
+        if (engineRating) engineRating.style.display = 'none';
+      }
+
       setFooterEl(vertical.querySelector<HTMLElement>('.s-product-card-content-footer'));
+      setCardEl(vertical);
+      setMainEl(vertical.querySelector<HTMLElement>('.s-product-card-content-main'));
     };
 
     sync();
     const observer = new MutationObserver(sync);
     observer.observe(root, { childList: true, subtree: true });
     return () => observer.disconnect();
-  }, []);
+  }, [ratingStars]);
 
   return (
     <div
       ref={ref}
       style={{ display: 'contents' }}
+      data-theme-product-card=""
       data-image-placeholder={isPlaceholder ? 'true' : undefined}
     >
       <EngineProductCard {...props} product={product} />
+      {mainEl &&
+        ratingStars > 0 &&
+        createPortal(
+          <div className="product-card-rating">
+            <SallaRatingStars
+              value={ratingStars}
+              reviews={ratingCount}
+              size="small"
+              suppressHydrationWarning
+            />
+          </div>,
+          mainEl
+        )}
+      {cardEl &&
+        promotionLabel &&
+        createPortal(<span className="product-card-promotion">{promotionLabel}</span>, cardEl)}
+      {cardEl &&
+        props.product.is_out_of_stock &&
+        createPortal(
+          <span className="product-card-out-ribbon">
+            <span>{t('pages.products.out_of_stock', 'Out of stock')}</span>
+          </span>,
+          cardEl
+        )}
       {footerEl &&
         createPortal(
           // List responses send the id as a numeric string; the wishlist holds numbers.

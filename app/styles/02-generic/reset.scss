@@ -22,6 +22,9 @@ body {
   border: 0;
   margin: 0;
   padding: 0;
+  /* The merchant's `bg_color` (`--base-100`) paints the page, as Twig's body
+     did. Cards and full-bleed blocks use the same token, so they blend. */
+  background-color: var(--base-100);
 }
 
 h1, .h1,

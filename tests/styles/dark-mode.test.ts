@@ -65,36 +65,59 @@ describe('topnav_is_dark (body.topnav-is-dark)', () => {
     expect(topnav.color).toContain('rgb(209 213 219'); // gray-300
   });
 
-  it('darkens the lite header bar, the only bar that layout has', async () => {
+});
+
+describe('header_bg_color (both layouts)', () => {
+  it('paints the safe area, bar and lite intro row from the merchant colour', async () => {
     const root = await compile('header.scss');
 
-    const bar = declarations(root, 'body.topnav-is-dark .site-header--lite .site-header__bar');
-    expect(bar['background-color']).toContain('rgb(29 31 31'); // dark #1D1F1F
-
-    const action = declarations(
-      root,
-      'body.topnav-is-dark .site-header--lite .site-header__bar .header-action'
+    expect(declarations(root, '.site-header__safe-area')['background-color']).toContain(
+      'var(--header-bg-color)'
     );
-    expect(action.color).toContain('rgb(209 213 219'); // gray-300
+    expect(declarations(root, '.site-header__bar')['background-color']).toContain(
+      'var(--header-bg-color)'
+    );
+    expect(declarations(root, '.site-header__intro')['background-color']).toContain(
+      'var(--header-bg-color)'
+    );
   });
 
-  it('paints the lite bar cart hover once, on the circle around the icon', async () => {
+  it('flips the foreground to white for dark backgrounds', async () => {
     const root = await compile('header.scss');
-    const bar = 'body.topnav-is-dark .site-header--lite .site-header__bar';
 
-    expect(declarations(root, `${bar} .header-action:hover`)).toHaveProperty('background-color');
-    expect(declarations(root, `${bar} .s-cart-summary-wrapper`).color).toContain(
-      'rgb(209 213 219' // gray-300
+    expect(declarations(root, '.site-header--on-dark .site-header__bar').color).toContain(
+      'rgb(255 255 255'
     );
-    expect(declarations(root, `${bar} .s-cart-summary-wrapper:hover`)).toEqual({});
+    expect(
+      declarations(root, '.site-header--on-dark .site-header__bar .header-action').color
+    ).toContain('rgb(255 255 255');
+    expect(
+      declarations(root, '.site-header--on-dark .site-header__mainmenu-row')['border-color']
+    ).toBe('rgb(255 255 255 / 0.1)');
+    expect(
+      declarations(root, '.site-header--on-dark .site-header__intro-title').color
+    ).toContain('rgb(255 255 255');
+
+    // Web components: the cart icon reads its internal `--color-text`, and the
+    // guest account icon hardcodes a gray fill.
+    expect(
+      declarations(
+        root,
+        '.site-header--on-dark .site-header__bar salla-cart-summary.header-action'
+      )['--color-text']
+    ).toBe('#fff');
+    expect(
+      declarations(
+        root,
+        '.site-header--on-dark .site-header__actions .s-user-menu-login-btn svg'
+      ).fill
+    ).toBe('#fff');
   });
 
-  it('shows the lite bar login icon in gray like the cart and search, with no hover background of its own', async () => {
+  it('leaves the theme foreground alone for light backgrounds', async () => {
     const root = await compile('header.scss');
-    const login = 'body.topnav-is-dark .site-header--lite .site-header__bar .s-user-menu-login-btn';
 
-    expect(declarations(root, `${login} svg`).fill).toBe('#d1d5db'); // gray-300
-    expect(declarations(root, login).color).toContain('rgb(209 213 219'); // gray-300
-    expect(declarations(root, `${login}:hover`)['background-color']).toBe('transparent');
+    // No white-forcing background rule is left behind for the light variant.
+    expect(declarations(root, '.site-header--on-light .site-header__bar')).toEqual({});
   });
 });

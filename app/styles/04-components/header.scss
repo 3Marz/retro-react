@@ -25,7 +25,8 @@
    (`top: var(--app-safe-area-top)`). 0px tall in a browser. Above the pinned bar
    (z-40), below the drawers and sheets (z-200 and up). */
 .site-header__safe-area {
-  @apply sticky top-0 z-[45] bg-white;
+  @apply sticky top-0 z-[45];
+  background-color: var(--header-bg-color);
   height: var(--app-safe-area-top, 0px);
 }
 
@@ -49,13 +50,14 @@
 
 .site-header__bar {
   @apply z-40 border-b border-transparent;
+  background-color: var(--header-bg-color);
   transition:
     background-color 0.25s ease,
     border-color 0.25s ease,
     box-shadow 0.25s ease;
 
   &.is-scrolled {
-    @apply fixed inset-x-0 bg-white border-gray-100 shadow-sm;
+    @apply fixed inset-x-0 border-gray-100 shadow-sm;
     /* below the status bar inside the Salla app; 0 in a browser */
     top: var(--app-safe-area-top, 0px);
   }
@@ -74,6 +76,12 @@
 
 .site-header__nav-toggle {
   @apply flex items-center gap-1.5 lg:gap-4 justify-self-start;
+}
+
+/* Master's default layout renders the main menu in its own row under the
+   logo; below `lg` the drawer carries it instead. */
+.site-header__mainmenu-row {
+  display: none;
 }
 
 .site-header__actions {
@@ -833,33 +841,6 @@ body.topnav-is-dark .site-header__topnav {
   }
 }
 
-/* The lite layout has no top bar, so the setting darkens its only bar. */
-body.topnav-is-dark .site-header--lite .site-header__bar {
-  @apply bg-dark;
-
-  &.is-scrolled {
-    @apply bg-dark border-gray-300/10;
-  }
-
-  .header-action {
-    @apply text-gray-300 hover:bg-gray-100/[0.15] hover:text-gray-300 hover:opacity-80;
-  }
-
-  /* Inside a `.header-action`, whose circle is the only hover background. */
-  .s-cart-summary-wrapper {
-    @apply text-gray-300;
-  }
-
-  /* Also inside a `.header-action`. Twilight fills its icon with gray-700. */
-  .s-user-menu-login-btn {
-    @apply text-gray-300 hover:bg-transparent hover:text-gray-300 hover:opacity-100;
-
-    svg {
-      @apply fill-gray-300;
-    }
-  }
-}
-
 /* --- main row (logo · menu · actions) --------------------------------- */
 @media (min-width: 1024px) {
   /* burger → out, logo pins to the start, the mega-menu fills the middle. */
@@ -869,12 +850,30 @@ body.topnav-is-dark .site-header--lite .site-header__bar {
 
   .site-header--default .site-header__bar-inner {
     @apply relative;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    /* Equal side columns keep the logo centred on the page once the menu has
+       moved to its own row. */
+    grid-template-columns: 1fr auto 1fr;
     gap: 2rem;
   }
 
+  /* The logo sits in the middle column, like Twig's 30% / 40% / 30% row. */
   .site-header--default .site-header__brand {
-    @apply justify-self-start;
+    grid-column: 2;
+    @apply justify-self-center;
+  }
+
+  .site-header--default .site-header__actions {
+    grid-column: 3;
+  }
+
+  /* The menu row is part of the bar, so the pinned header keeps both rows.
+     Reserve both rows in the outer box or the page jumps when the bar pins. */
+  .site-header--default .site-header__mainmenu-row {
+    @apply block border-t border-gray-100 py-2;
+  }
+
+  .site-header--default .site-header__bar-outer {
+    min-height: 140px;
   }
 
   /* The store-name / description / social row isn't part of this layout. */
@@ -1124,4 +1123,59 @@ body.topnav-is-dark .site-header--lite .site-header__bar {
 
 .site-header__mainmenu {
   @apply hidden;
+}
+
+/* --- header colour ---
+   `ThemeTokens` writes `--header-bg-color` from `header_bg_color`; the main
+   bar, status-bar strip, menu row and the lite intro row all use it in both
+   layouts. `Header.tsx` derives the foreground from that colour's luminance
+   (`site-header--on-dark` / `--on-light`), replacing the old `header_is_dark`
+   switch. Panels keep the theme's white surface. */
+.site-header__intro {
+  background-color: var(--header-bg-color);
+}
+
+.site-header--on-dark {
+  .site-header__bar {
+    @apply text-white;
+    border-color: rgb(255 255 255 / 0.1);
+  }
+
+  .site-header__bar .header-action,
+  .site-header__actions .s-user-menu-login-btn {
+    @apply text-white hover:bg-white/10 hover:text-white;
+  }
+
+  .site-header__bar .s-user-menu-trigger-avatar {
+    @apply border-white;
+  }
+
+  /* `<salla-cart-summary>` paints its slotted icon with its internal
+     `--color-text` (`color: var(--color-text)` on the wrapper inside the
+     shadow root), so the host's `.header-action` colour alone never reached
+     it. Override the token on the host. */
+  .site-header__bar salla-cart-summary.header-action {
+    --color-text: #fff;
+  }
+
+  /* The guest account icon is a hardcoded `fill: #374151` inside the menu. */
+  .site-header__actions .s-user-menu-login-btn svg {
+    fill: #fff;
+  }
+
+  .site-header__intro-title {
+    @apply text-white;
+  }
+
+  .site-header__intro-text {
+    @apply text-white/70;
+  }
+
+  .site-header__mainmenu-row {
+    @apply border-white/10;
+  }
+
+  .site-header__mainmenu .s-menu-root-level > a {
+    @apply text-white hover:text-primary;
+  }
 }

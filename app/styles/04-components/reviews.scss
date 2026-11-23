@@ -385,3 +385,9 @@
     animation: none !important;
   }
 }
+
+/* Testimonials page (engine route, `body.testimonials`): Twig wraps the list in
+   a soft `bg-base-50` card with a shadow, not a plain white box. */
+body.testimonials .container .flex.justify-center > .w-full {
+  @apply bg-base-50 shadow-md;
+}

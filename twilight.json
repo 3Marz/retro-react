@@ -157,6 +157,27 @@
     {
       "type": "boolean",
       "icon": "sicon-toggle-off",
+      "label": "إظهار الشريط العلوي",
+      "description": "الشريط العلوي الذي يعرض روابط الصفحات الهامة واللغة والعملة والفروع، أعلى رأس الصفحة (في التخطيط الافتراضي فقط).",
+      "id": "header_show_topnav",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "conditions": [
+        {
+          "id": "header_layout",
+          "operation": "=",
+          "value": "default"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
       "label": "عرض القائمة الرئيسية في سطر واحد مع قائمة «المزيد»",
       "description": "الروابط التي لا تتسع في السطر تنتقل إلى قائمة منسدلة باسم «المزيد» في آخر القائمة. عند الإيقاف تمتد القائمة على أكثر من سطر.",
       "id": "enable_more_menu",
@@ -238,25 +259,11 @@
       ]
     },
     {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "الوضع الداكن للرأس",
-      "description": "فعل هذا الخيار اذا كان 'لون رأس الصفحة' لون داكن لجعل لون الخط متناسق مع الخلفية",
-      "id": "header_is_dark",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": false,
-      "groups": [
-        "header"
-      ]
-    },
-    {
       "id": "sub_logo_header",
       "type": "string",
       "format": "image",
       "label": "الشعار البديل لرأس الصفحة",
-      "description": "شعار متجر بديل ﻷسفل الصفحة يستخدم إذا كان الشعار الاساسي غير متناسق مع الخلفية",
+      "description": "شعار متجر بديل لأعلى الصفحة يستخدم إذا كان الشعار الاساسي غير متناسق مع الخلفية",
       "labelHTML": null,
       "placeholder": "e.g. https://hostname.com/image.png",
       "icon": "sicon-image",

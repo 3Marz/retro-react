@@ -45,5 +45,7 @@ describe('root head', () => {
       [HOME_ROUTE_ID]: '.home{color:red}',
       [PRODUCT_ROUTE_ID]: '.pdp{color:blue}',
     });
-  });
+    // The real `__root` + engine graph under full-suite CPU contention; alone it
+    // takes ~2s, but it sits right at the default 5s when every file runs at once.
+  }, 15_000);
 });

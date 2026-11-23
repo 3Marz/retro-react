@@ -3,14 +3,14 @@
   "settings": {
     "product_card_layout": "vertical",
     "product_card_img_ratio": "auto",
-    "header_layout": "lite",
+    "header_layout": "default",
     "enable_more_menu": true,
     "header_show_store_info": false,
     "header_store_info_home_only": true,
-    "header_bg_color": "#000000",
-    "header_is_dark": true,
+    "header_bg_color": "#101b49",
+    "header_is_dark": false,
     "sub_logo_header": "",
-    "header_is_sticky": false,
+    "header_is_sticky": true,
     "topnav_is_dark": true,
     "important_links": true,
     "squar_photo_bg_image_size": "cover",
@@ -35,7 +35,8 @@
     "product_options_collapsible": true,
     "show_tags": true,
     "slider_background_size": "contain",
-    "imageZoom": false
+    "imageZoom": false,
+    "header_show_topnav": false
   },
   "layout": [
     {

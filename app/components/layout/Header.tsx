@@ -8,6 +8,7 @@ import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
 import { Image } from '@salla.sa/twilight-theme-engine/common';
+import { color } from '@salla.sa/twilight-theme-engine/utils';
 import { MapPinIcon, SearchIcon, ShoppingBagIcon } from '../icons';
 import { useAppSafeAreaTop } from '../../hooks/useAppSafeAreaTop';
 import { useNavHasContent } from '../../hooks/useNavHasContent';
@@ -26,6 +27,22 @@ const openScopes = () => window.salla?.event?.dispatch('scopes::open');
 // What the component will render: <salla-social> skips WhatsApp.
 const hasSocialLinks = (social?: object) =>
   Object.entries(social ?? {}).some(([key, value]) => Boolean(value) && key !== 'whatsapp');
+
+const HEADER_HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
+
+/**
+ * The header's foreground follows its background: dark backgrounds get white
+ * text/icons, light ones keep the theme's dark text. `header_bg_color` defaults
+ * to black, so an unset or invalid value stays white-on-dark.
+ */
+function headerIsOnDark(value: string): boolean {
+  if (!HEADER_HEX.test(value)) return true;
+  const hex =
+    value.length === 4
+      ? `#${value[1]}${value[1]}${value[2]}${value[2]}${value[3]}${value[3]}`
+      : value;
+  return color(hex).isDark;
+}
 
 /** Search trigger — opens the Salla search modal via the `search::open` event. */
 function SearchButton({ label }: { label: string }) {
@@ -120,8 +137,13 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
   const { t } = useTranslation();
   const isDefaultLayout = theme?.settings?.header_layout === 'default';
   const stickyEnabled = theme?.settings?.header_is_sticky !== false;
-  // Twig's `sub_logo_header`: an alternate logo, falling back to the store logo.
   const settings = theme?.settings as Record<string, unknown> | undefined;
+  const headerBg = settingString(settings?.header_bg_color) || '#000000';
+  // Foreground is derived from the merchant's background, replacing the old
+  // `header_is_dark` switch. Set on the header itself so SSR paints it.
+  const headerOnDark = headerIsOnDark(headerBg);
+  const showTopnav = settings?.header_show_topnav !== false;
+  // Twig's `sub_logo_header`: an alternate logo, falling back to the store logo.
   const headerLogo = settingString(settings?.sub_logo_header) || store?.logo;
   const navHasContent = useNavHasContent();
   const [navOpenState, setNavOpenState] = useState(false);
@@ -156,51 +178,50 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
     introSettings?.header_show_store_info === true &&
     (introSettings?.header_store_info_home_only === false || isHomePage);
   const BrandName = isHomePage && !showIntro ? 'h1' : 'span';
-  // Marker in the flow, right where the main bar sits. The bar pins once this
-  // scrolls out the top of the viewport (see below).
-  const stickySentinelRef = useRef<HTMLDivElement>(null);
+  // The bar's reserved box stays in the flow while the bar itself is fixed, so
+  // its position is the reliable pin/unpin signal for both layouts.
+  const barOuterRef = useRef<HTMLDivElement>(null);
   // Inside the Salla app the pinned bar sits below the status bar, so it must
-  // pin when the sentinel reaches that line, not the screen's top edge.
+  // pin when the reserved box reaches that line, not the screen's top edge.
   const safeTop = useAppSafeAreaTop();
 
-  // Pin the main bar on scroll.
-  //  - lite: near-immediately, once the page moves off the top;
-  //  - default: only once the whole stack above the bar (ad + top bar) has
-  //    scrolled away and the bar itself reaches the viewport edge. An
-  //    IntersectionObserver on a zero-height sentinel does this without the
-  //    boundary flicker a scrollY threshold would have (the sentinel keeps its
-  //    place when the bar goes `position: fixed`, since `__bar-outer` reserves
-  //    the height).
+  // Pin the main bar on scroll. The reserved box's top reaches the viewport top
+  // once everything above the bar (ad + top bar, in either layout) has scrolled
+  // away; because the box stays in flow, its top also unpins the bar at the
+  // top. A scroll listener is used (not a zero-height sentinel) because the
+  // sentinel's zero area did not reliably report intersections.
   useEffect(() => {
     if (!stickyEnabled) {
       setScrolled(false);
       return;
     }
 
-    if (!isDefaultLayout) {
-      const onScroll = () => setScrolled(window.scrollY > 4);
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
-      return () => window.removeEventListener('scroll', onScroll);
-    }
+    const outer = barOuterRef.current;
+    if (!outer) return;
+    const threshold = safeTop + 1;
+    // `scrollY > 0` keeps the bar un-pinned at the very top when nothing sits
+    // above it (the lite layout with no ad / delivery tag starts at 0).
+    const onScroll = () =>
+      setScrolled(window.scrollY > 0 && outer.getBoundingClientRect().top <= threshold);
 
-    const sentinel = stickySentinelRef.current;
-    if (!sentinel) return;
-    const observer = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting), {
-      threshold: 0,
-      rootMargin: `-${safeTop}px 0px 0px 0px`,
-    });
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [isDefaultLayout, stickyEnabled, safeTop]);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [stickyEnabled, safeTop]);
 
   const searchLabel = t('blocks.header.search', 'Search');
 
   return (
     <header
-      className={`site-header site-header--${isDefaultLayout ? 'default' : 'lite'}${
-        isProductPage ? ' site-header--product' : ''
-      }${isHomePage ? ' site-header--home' : ''}`}
+      className={`site-header site-header--${isDefaultLayout ? 'default' : 'lite'} ${
+        headerOnDark ? 'site-header--on-dark' : 'site-header--on-light'
+      }${isProductPage ? ' site-header--product' : ''}${
+        isHomePage ? ' site-header--home' : ''
+      }`}
       suppressHydrationWarning
     >
       {/* The status bar's height inside the Salla app; nothing in a browser (header.scss). */}
@@ -217,7 +238,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
       <div className="site-header__bullet lg:hidden">
         <salla-bullet-delivery-tag data-testid="store-header-bullet-delivery-mobile" />
       </div>
-      {isDefaultLayout ? (
+      {isDefaultLayout && showTopnav ? (
         <HeaderTopnav />
       ) : (
         <div className="site-header__bullet site-header__bullet--desktop hidden lg:block">
@@ -227,11 +248,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
         </div>
       )}
 
-      {isDefaultLayout && (
-        <div ref={stickySentinelRef} className="site-header__sticky-sentinel" aria-hidden="true" />
-      )}
-
-      <div className="site-header__bar-outer">
+      <div ref={barOuterRef} className="site-header__bar-outer">
         <div className={`site-header__bar${scrolled ? ' is-scrolled' : ''}`}>
           <div className="container site-header__bar-inner">
             {/* The cell stays when the button goes, so the logo keeps its place. */}
@@ -262,15 +279,6 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
               <BrandName className="sr-only">{store?.name || 'Store'}</BrandName>
             </a>
 
-            {isDefaultLayout && (
-              <nav
-                className="site-header__mainmenu"
-                aria-label={t('blocks.header.main_menu', 'Menu')}
-              >
-                <HeaderMainMenu />
-              </nav>
-            )}
-
             <div className="site-header__actions">
               <SallaUserMenu avatarOnly showHeader relativeDropdown className="header-action" />
               {store?.scope && (
@@ -282,6 +290,22 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
               <SearchButton label={searchLabel} />
             </div>
           </div>
+
+          {/* Master's default header puts the main menu on its own row under
+              the logo, not beside it (`custom-main-menu` after the row). It
+              lives inside the bar so the pinned header keeps both rows. */}
+          {isDefaultLayout && (
+            <div className="site-header__mainmenu-row">
+              <div className="container">
+                <nav
+                  className="site-header__mainmenu"
+                  aria-label={t('blocks.header.main_menu', 'Menu')}
+                >
+                  <HeaderMainMenu />
+                </nav>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 

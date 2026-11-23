@@ -167,12 +167,12 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
     : '';
 
   // Twig settings the engine does not turn into body classes itself. The
-  // engine owns `footer-is-dark` / `topnav-is-dark` / `is-sticky-product-bar`.
+  // engine owns `footer-is-dark` / `topnav-is-dark` / `is-sticky-product-bar`;
+  // the header's own foreground follows its background in `Header.tsx`.
   const settings = (theme?.settings ?? {}) as Record<string, unknown>;
   useDocumentClass({
     body: {
       class: [
-        settings.header_is_dark ? 'header-is-dark' : 'header-is-light',
         settings.hide_add_to_cart_button ? 'hide-add-to-cart' : '',
         settings.center_product_card_info ? 'center-product-card-info' : '',
       ]

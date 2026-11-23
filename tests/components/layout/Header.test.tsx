@@ -288,38 +288,70 @@ describe('Header', () => {
     expect(dispatch).toHaveBeenCalledWith('search::open');
   });
 
+  /** One `DOMRect` with just the `top` the pin logic reads. */
+  const domRect = (top: number) =>
+    ({
+      top,
+      bottom: top,
+      height: 0,
+      left: 0,
+      right: 0,
+      width: 0,
+      x: 0,
+      y: top,
+      toJSON: () => ({}),
+    }) as DOMRect;
+
   it('pins the bar on scroll by default (header_is_sticky unset)', () => {
+    let top = 40;
+    const rect = vi
+      .spyOn(Element.prototype, 'getBoundingClientRect')
+      .mockImplementation(() => domRect(top));
     const { container } = render(<Header />);
+    expect(container.querySelector('.site-header__bar.is-scrolled')).toBeNull();
+
     Object.defineProperty(window, 'scrollY', { value: 10, configurable: true });
+    top = 0;
     fireEvent.scroll(window);
     expect(container.querySelector('.site-header__bar.is-scrolled')).toBeTruthy();
+    rect.mockRestore();
   });
 
   it("pins the default layout at the Salla app's status bar line, and follows the inset", async () => {
-    const margins: string[] = [];
     vi.stubGlobal(
       'IntersectionObserver',
       class {
-        constructor(_cb: unknown, options: { rootMargin?: string }) {
-          margins.push(options.rootMargin ?? '');
-        }
         observe() {}
         unobserve() {}
         disconnect() {}
       }
     );
-    // Only the header's pin observer sets a top margin; other observers on the page don't.
-    const pinMargins = () => margins.filter((m) => m.startsWith('-'));
+    let top = 80;
+    const rect = vi
+      .spyOn(Element.prototype, 'getBoundingClientRect')
+      .mockImplementation(() => domRect(top));
     state.theme = { settings: { header_layout: 'default' } };
     document.documentElement.style.setProperty('--app-safe-area-top', '62px');
-    render(<Header />);
-    expect(pinMargins().at(-1)).toBe('-62px 0px 0px 0px');
+    Object.defineProperty(window, 'scrollY', { value: 100, configurable: true });
 
-    // The app reports a new inset: the engine rewrites the variable.
+    const { container } = render(<Header />);
+    expect(container.querySelector('.site-header__bar.is-scrolled')).toBeNull();
+
+    // <= 62 + 1 → pinned
+    top = 60;
+    fireEvent.scroll(window);
+    expect(container.querySelector('.site-header__bar.is-scrolled')).toBeTruthy();
+
+    // The app reports a new inset: the threshold moves and the bar unpins.
     await act(async () => {
       document.documentElement.style.setProperty('--app-safe-area-top', '47px');
     });
-    expect(pinMargins().at(-1)).toBe('-47px 0px 0px 0px');
+    expect(container.querySelector('.site-header__bar.is-scrolled')).toBeNull();
+
+    top = 40;
+    fireEvent.scroll(window);
+    expect(container.querySelector('.site-header__bar.is-scrolled')).toBeTruthy();
+    rect.mockRestore();
   });
 
   it("opens with the status-bar strip, before anything else in the header, hidden from screen readers", () => {
