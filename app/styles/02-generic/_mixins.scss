@@ -4,3 +4,28 @@
   justify-content: $justify;
   flex-direction: $direction;
 }
+
+/**
+ * Outlined icon button — the one shape shared by wishlist hearts, social
+ * links, gallery share and the footer's social row (master's `.btn--icon` /
+ * `.social-link`): a bordered circle that fills with the brand colour on
+ * hover. Size is the only per-context difference (40px default, 32px in the
+ * compact card/footer rows).
+ */
+@mixin icon-button($size: 2.5rem) {
+  @apply inline-flex shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 transition-colors;
+  width: $size;
+  height: $size;
+
+  &:hover:not(:disabled) {
+    @apply border-primary bg-primary text-primary-reverse;
+  }
+
+  &:disabled {
+    @apply cursor-default opacity-40;
+  }
+
+  svg {
+    @apply h-5 w-5;
+  }
+}

@@ -1,0 +1,129 @@
+@import '../02-generic/mixins';
+
+/* Quick view (product card eye button).
+   Reimplemented from the Twig `<quick-view>` custom element on top of the
+   engine's controlled `Modal`. The panel uses the theme's card tokens:
+   `--base-100`, `--product-card-border-color`, `--br`. */
+
+/* The engine Modal portal is z-50, below the theme's mobile bottom bar (220)
+   and header drawers (200–210). Lift only the quick-view portal so its backdrop
+   covers them and nothing paints above the modal. */
+body > div:has(> .quick-view-modal) {
+  z-index: 230 !important;
+}
+
+.quick-view-modal {
+  @apply mx-4 overflow-hidden #{!important};
+  max-width: 64rem;
+  max-height: calc(100dvh - 1.5rem);
+  border: 1px solid var(--product-card-border-color) !important;
+  border-radius: var(--br) !important;
+  background: var(--base-100) !important;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.12) !important;
+}
+
+.quick-view {
+  @apply relative grid gap-5 px-5 pb-5 xs:grid-cols-2 md:px-6 md:pb-6;
+  /* Reserve the floating close button, and keep the panel itself scrollable on
+     short screens instead of letting the modal overflow the viewport. */
+  padding-top: 1.25rem;
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.quick-view__close {
+  @include icon-button(2.25rem);
+  @apply absolute end-3 top-3 z-[6] shadow-sm;
+}
+
+.quick-view__gallery {
+  @apply min-w-0;
+
+  .details-slider {
+    @apply mb-0;
+
+    .swiper-slide {
+      @apply rounded-2xl;
+    }
+  }
+}
+
+.quick-view__slide {
+  @apply flex h-full w-full items-center justify-center overflow-hidden;
+}
+
+.quick-view__image-placeholder {
+  @apply aspect-square w-full rounded-2xl border border-base-200 bg-base-50;
+}
+
+.quick-view__calories {
+  @apply absolute top-4 end-4 z-[2] flex h-20 w-20 flex-col items-center justify-center rounded-full border border-base-200 bg-white shadow-sm md:h-24 md:w-24;
+
+  > span:first-child {
+    @apply text-xl leading-none font-bold text-red-500;
+  }
+
+  > span:last-child {
+    @apply text-xs text-gray-500;
+  }
+}
+
+.quick-view__details {
+  @apply flex min-w-0 flex-col gap-4;
+}
+
+.quick-view__description {
+  @apply text-sm leading-6;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.quick-view__actions {
+  @apply flex items-center gap-2;
+
+  .s-social-share-wrapper {
+    @apply flex items-center justify-center;
+  }
+
+  .s-social-share-btn {
+    @include icon-button(2.5rem);
+  }
+
+  /* The wishlist uses the shared `.btn--wishlist` circle. */
+  .btn--wishlist {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+.quick-view__form {
+  @apply flex flex-col gap-4;
+}
+
+.quick-view__options {
+  @apply bg-transparent #{!important};
+  padding: 0 !important;
+}
+
+.quick-view__loading {
+  @apply grid gap-5 xs:grid-cols-2;
+}
+
+.quick-view__skeleton {
+  @apply animate-pulse rounded-2xl border border-base-200 bg-base-50;
+}
+
+.quick-view__error {
+  @apply flex min-h-48 flex-col items-center justify-center gap-4 text-center;
+}
+
+.quick-view__retry {
+  @apply inline-flex items-center justify-center rounded-neo border border-primary bg-transparent px-5 py-2 text-sm font-bold text-primary transition-colors;
+
+  &:hover {
+    @apply bg-primary text-primary-reverse;
+  }
+}

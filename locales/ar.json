@@ -93,5 +93,11 @@
   "blocks.order_options.subtitle": "اختر من الخيارات المتاحة.",
   "blocks.order_options.continue": "متابعة",
   "blocks.order_options.total": "الإجمالي",
-  "blocks.order_options.required_message": "يرجى تعبئة الحقول المطلوبة"
+  "blocks.order_options.required_message": "يرجى تعبئة الحقول المطلوبة",
+  "common.close": "إغلاق",
+  "pages.products.quick_view": "نظرة سريعة",
+  "pages.products.quick_view_loading": "جارٍ تحميل المنتج...",
+  "pages.products.quick_view_error": "تعذّر تحميل المنتج، يرجى المحاولة مرة أخرى.",
+  "pages.products.add_to_wishlist": "أضف إلى المفضلة",
+  "pages.products.calories": "سعرة حرارية"
 }

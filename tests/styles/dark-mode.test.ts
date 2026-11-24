@@ -98,14 +98,12 @@ describe('header_bg_color (both layouts)', () => {
       declarations(root, '.site-header--on-dark .site-header__intro-title').color
     ).toContain('rgb(255 255 255');
 
-    // Web components: the cart icon reads its internal `--color-text`, and the
-    // guest account icon hardcodes a gray fill.
+    // Web components: the cart icon reads its internal `--color-text`, which
+    // follows the host's currentColor in both variants; the guest account icon
+    // hardcodes a gray fill, so it needs the explicit dark-mode fill.
     expect(
-      declarations(
-        root,
-        '.site-header--on-dark .site-header__bar salla-cart-summary.header-action'
-      )['--color-text']
-    ).toBe('#fff');
+      declarations(root, '.site-header__bar salla-cart-summary.header-action')['--color-text']
+    ).toBe('currentColor');
     expect(
       declarations(
         root,

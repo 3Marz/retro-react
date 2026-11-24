@@ -1,3 +1,5 @@
+@import '../02-generic/mixins';
+
 /* =========================================================================
    Site header — rebuilt: centered, two rows.
    Row 1: actions (account · cart · search) — logo — menu button
@@ -150,7 +152,7 @@
 }
 
 .header-action {
-  @apply inline-grid place-items-center w-10 h-10 rounded-full text-gray-700 transition-colors hover:bg-gray-100 hover:text-primary;
+  @apply inline-grid place-items-center w-10 h-10 rounded-full text-gray-700 transition-colors hover:bg-primary hover:text-primary-reverse;
 
   /* Size the action-button icons only — not the icons inside the user-menu
      dropdown items, which keep their own (smaller) size. */
@@ -207,6 +209,13 @@
 .header-action:hover .site-header__burger span,
 .header-action:focus-visible .site-header__burger span {
   width: 100%;
+}
+
+/* `<salla-cart-summary>` paints its slotted icon with its internal
+   `--color-text`; point it at the host's current colour so the cart follows the
+   header foreground in both the light and dark variants. */
+.site-header__bar salla-cart-summary.header-action {
+  --color-text: currentColor;
 }
 
 /* The user-menu web component wraps its avatar in a padded trigger button;
@@ -352,23 +361,27 @@
   @apply flex items-center gap-3;
 }
 
+/* Same outlined circle as the footer social links, wishlist and gallery share;
+   32px like master's `.social-link`. */
 .site-header__social .s-social-link a {
-  @apply inline-grid place-items-center w-12 h-12 rounded-full text-primary transition-colors border-none;
-  /* primary at 5% — the `primary` token is a hex var, so the `/5` opacity
-     modifier can't be used; mix it down instead. */
-  background-color: color-mix(in srgb, var(--color-primary) 5%, transparent);
+  @include icon-button(2rem);
 
-  svg {
-    @apply w-5 h-5 fill-current;
+  .s-social-icon {
+    @apply bg-transparent text-inherit;
   }
 
-  &:hover .s-social-icon {
-    @apply bg-transparent text-primary;
+  svg {
+    @apply h-5 w-5 fill-current;
   }
 }
 
-.site-header__social a:hover .s-social-icon {
-  @apply bg-primary text-white;
+/* On a coloured header the border follows the foreground instead of gray. */
+.site-header--on-dark .site-header__social .s-social-link a {
+  @apply border-white/30 bg-transparent text-white;
+
+  &:hover:not(:disabled) {
+    @apply border-white bg-white text-primary;
+  }
 }
 
 /* Nav drawer — slide-in side panel (markup: app/components/layout/HeaderNav.tsx) */
@@ -869,7 +882,7 @@ body.topnav-is-dark .site-header__topnav {
   /* The menu row is part of the bar, so the pinned header keeps both rows.
      Reserve both rows in the outer box or the page jumps when the bar pins. */
   .site-header--default .site-header__mainmenu-row {
-    @apply block border-t border-gray-100 py-2;
+    @apply block py-2;
   }
 
   .site-header--default .site-header__bar-outer {
@@ -1143,19 +1156,11 @@ body.topnav-is-dark .site-header__topnav {
 
   .site-header__bar .header-action,
   .site-header__actions .s-user-menu-login-btn {
-    @apply text-white hover:bg-white/10 hover:text-white;
+    @apply text-white hover:bg-primary hover:text-primary-reverse;
   }
 
   .site-header__bar .s-user-menu-trigger-avatar {
     @apply border-white;
-  }
-
-  /* `<salla-cart-summary>` paints its slotted icon with its internal
-     `--color-text` (`color: var(--color-text)` on the wrapper inside the
-     shadow root), so the host's `.header-action` colour alone never reached
-     it. Override the token on the host. */
-  .site-header__bar salla-cart-summary.header-action {
-    --color-text: #fff;
   }
 
   /* The guest account icon is a hardcoded `fill: #374151` inside the menu. */

@@ -93,5 +93,11 @@
   "blocks.order_options.subtitle": "Choose from the available options.",
   "blocks.order_options.continue": "Continue",
   "blocks.order_options.total": "Total",
-  "blocks.order_options.required_message": "Please fill in the required fields"
+  "blocks.order_options.required_message": "Please fill in the required fields",
+  "common.close": "Close",
+  "pages.products.quick_view": "Quick view",
+  "pages.products.quick_view_loading": "Loading product...",
+  "pages.products.quick_view_error": "Could not load the product. Please try again.",
+  "pages.products.add_to_wishlist": "Add to wishlist",
+  "pages.products.calories": "Calories"
 }

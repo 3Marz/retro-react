@@ -11,9 +11,10 @@ $main-text-color: var(--main-text-color);
 
 // Default CSS custom properties (can be overridden by consuming theme)
 :root {
-  // Twilight web components ship their own CSS and read only this token for the
-  // default corner radius; keep it equal to Tailwind's `rounded` for this theme.
-  --s-radius: 16px;
+  // Twilight web components read this for their default corner radius. Share
+  // master's `rounded-neo` token so engine buttons/inputs and the theme's own
+  // `.btn` use the same radius.
+  --s-radius: var(--br, 1.25rem);
   --infinte-color: #c9c9c9;
   --main-text-color: #231f1e;
   --main-text-color-dark: #2b2d34;

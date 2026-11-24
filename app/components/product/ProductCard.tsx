@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ComponentProps } from 'react';
 import { createPortal } from 'react-dom';
 import { ProductCard as EngineProductCard } from '@salla.sa/twilight-theme-engine/product';
-import { useWishlist } from '@salla.sa/twilight-theme-engine/hooks/useWishlist';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
+import { SallaButton } from '@salla.sa/twilight-components-react/button';
 import { SallaRatingStars } from '@salla.sa/twilight-components-react/rating-stars';
+import { openQuickView } from '../../lib/quickView';
 import { registerNativeBookingHook } from '../../lib/nativeBooking';
 import { withImageFallback } from '../../lib/productImage';
-import { WishlistHeartButton } from './WishlistHeartButton';
 
 type ProductCardProps = ComponentProps<typeof EngineProductCard>;
 
@@ -14,25 +14,18 @@ type ProductCardProps = ComponentProps<typeof EngineProductCard>;
  * Thin wrapper over the engine `ProductCard`.
  *
  * After mount (and whenever the lazily-hydrated bits appear):
- *  - sets `display: none` inline on a vertical card's own image-corner
- *    wishlist button (a plain style mutation on an existing node — safe,
- *    unlike moving it; see below), and portals a theme-owned wishlist button
- *    into `.s-product-card-content-footer` instead. Hiding it inline rather
- *    than only through `04-components/product.scss` keeps this component
- *    correct on its own — that stylesheet's rule hides it too, from the
- *    first paint.
- *  - The engine's button is a React-owned node; physically moving it there
- *    with `appendChild` (the previous approach) left React still tracking it
- *    as a child of the image container, so on unmount (e.g. navigating away)
- *    React tried to `removeChild` it from a parent it was no longer inside,
- *    throwing `NotFoundError`. A portal keeps this button fully React-managed
- *    at its real DOM location instead.
+ *  - hides every engine wishlist control (image corner + horizontal/full-image
+ *    footer) — master's card has add-to-cart + quick view, no wishlist — and
+ *    portals a theme quick-view eye button into
+ *    `.s-product-card-content-footer` instead.
  *  - sets `loader-position="center"` on the add-to-cart button (grid + list),
  *    and keeps it `fill="outline"` like the Twig card.
  *  - portals the Twig promotion badge and out-of-stock ribbon onto the card
  *    shell (not the image tile), so neither is clipped by the image's rounded
  *    corners. The engine only renders an out-of-stock badge for `withQuantity`
  *    cards, which this theme does not use.
+ *  - portals a full star row below the title, replacing the engine's compact
+ *    star + number next to the price.
  * A product with no photo shows the theme's placeholder, as the Twig card does
  * (the engine `Image` renders nothing without a `src`).
  * Inside the Salla app, a booking product's "Book now" fires `mobile::booking.open`
@@ -73,28 +66,25 @@ export function ProductCard(props: ProductCardProps) {
         el.setAttribute('loader-position', 'center');
       });
 
-      // `special` is its own layout in the engine (no `-vertical` class), but
-      // the theme treats it as the same padded image-on-top card.
-      const vertical = root.querySelector<HTMLElement>(
-        '.s-product-card-vertical, .s-product-card-special'
-      );
-      if (!vertical) return;
+      const card = root.querySelector<HTMLElement>('.s-product-card');
+      if (!card) return;
 
-      const originalWishlistBtn = vertical.querySelector<HTMLElement>(
-        '.s-product-card-image .s-product-card-wishlist-btn'
-      );
-      if (originalWishlistBtn) originalWishlistBtn.style.display = 'none';
+      // Master's card has add-to-cart + quick view; remove every engine wishlist
+      // control (vertical image corner and the horizontal/full-image footer).
+      card.querySelectorAll<HTMLElement>('.s-product-card-wishlist-btn').forEach((el) => {
+        el.style.display = 'none';
+      });
 
       // The full star row below the title replaces the engine's compact
       // "star icon + number" row next to the price.
       if (ratingStars > 0) {
-        const engineRating = vertical.querySelector<HTMLElement>('.s-product-card-rating');
+        const engineRating = card.querySelector<HTMLElement>('.s-product-card-rating');
         if (engineRating) engineRating.style.display = 'none';
       }
 
-      setFooterEl(vertical.querySelector<HTMLElement>('.s-product-card-content-footer'));
-      setCardEl(vertical);
-      setMainEl(vertical.querySelector<HTMLElement>('.s-product-card-content-main'));
+      setFooterEl(card.querySelector<HTMLElement>('.s-product-card-content-footer'));
+      setCardEl(card);
+      setMainEl(card.querySelector<HTMLElement>('.s-product-card-content-main'));
     };
 
     sync();
@@ -137,29 +127,35 @@ export function ProductCard(props: ProductCardProps) {
         )}
       {footerEl &&
         createPortal(
-          // List responses send the id as a numeric string; the wishlist holds numbers.
-          <FooterWishlistButton productId={Number(props.product.id)} />,
+          <QuickViewButton
+            productId={props.product.id}
+            label={t('pages.products.quick_view', 'Quick view')}
+          />,
           footerEl
         )}
     </div>
   );
 }
 
-/** Same button the engine renders for `horizontal`/`fullImage` layouts
- * (`ProductCardContent`, theme-engine) — reused here for `vertical`, which
- * the engine only ever places in the image corner. */
-function FooterWishlistButton({ productId }: { productId: number }) {
-  const { t } = useTranslation();
-  const wishlist = useWishlist();
-  const inWishlist = wishlist.has(productId);
-
+/** Master's card pairs add-to-cart with an eye quick-view button; the modal is
+ * mounted by `QuickViewHost` in the layout, so this only announces the id. */
+function QuickViewButton({
+  productId,
+  label,
+}: {
+  productId: number | string;
+  label: string;
+}) {
   return (
-    <WishlistHeartButton
-      productId={productId}
-      ariaLabel={t('pages.wishlist.toggle', 'Add or remove to wishlist')}
-      pressed={inWishlist}
-      className={`s-product-card-wishlist-btn animated ${inWishlist ? 's-product-card-wishlist-added pulse-anime' : 'not-added un-favorited'}`}
-      onClick={() => wishlist.toggle(productId)}
-    />
+    <SallaButton
+      shape="icon"
+      fill="outline"
+      color="primary"
+      className="product-card-quick-view"
+      ariaLabel={label}
+      onClick={() => openQuickView(productId)}
+    >
+      <i className="sicon-eye" aria-hidden="true" />
+    </SallaButton>
   );
 }

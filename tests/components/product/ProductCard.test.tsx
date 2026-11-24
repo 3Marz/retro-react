@@ -1,54 +1,54 @@
+import type { ReactNode } from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, waitFor, cleanup } from '@testing-library/react';
 import { ProductCard } from '../../../app/components/product/ProductCard';
 import { PRODUCT_IMAGE_PLACEHOLDER } from '../../../app/lib/productImage';
+import { QUICK_VIEW_EVENT, type QuickViewDetail } from '../../../app/lib/quickView';
 
-const wishlistState = { ids: [] as number[] };
-
-// Mirrors the real engine's conditional: the image-corner wishlist button only
-// renders for `!isHorizontal && !isFullImage` (theme-engine ProductCard.tsx) —
-// a `layout` change on an already-mounted card unmounts just that button while
-// its siblings (and the whole card) stay mounted.
+// Mirrors the engine's markup: a card root, the image-corner wishlist, and the
+// footer (add-to-cart + its own wishlist on horizontal/full-image cards).
 vi.mock('@salla.sa/twilight-theme-engine/product', () => ({
   ProductCard: ({
     product,
-    layout = 'vertical',
   }: {
-    product: { id: number; name: string; image?: { url?: string } };
-    layout?: string;
+    product: { id: number | string; name: string; image?: { url?: string } };
   }) => (
     <div
-      className="s-product-card-vertical"
+      className="s-product-card s-product-card-vertical"
       data-testid="engine-card"
       data-image={product.image?.url}
     >
       <div className="s-product-card-image">
-        {layout !== 'horizontal' && (
-          <button
-            type="button"
-            className="s-product-card-wishlist-btn"
-            aria-label="engine wishlist"
-          >
-            {product.name}
-          </button>
-        )}
+        <button type="button" className="s-product-card-wishlist-btn" aria-label="engine image wishlist" />
+      </div>
+      <div className="s-product-card-content-main">
+        <h3>{product.name}</h3>
       </div>
       <div className="s-product-card-content-footer" data-testid="footer">
         <salla-add-product-button fill="outline" />
+        <button type="button" className="s-product-card-wishlist-btn" aria-label="engine footer wishlist" />
       </div>
     </div>
   ),
 }));
 
-vi.mock('@salla.sa/twilight-theme-engine/hooks/useWishlist', () => ({
-  useWishlist: () => ({
-    has: (id: number) => wishlistState.ids.includes(id),
-    toggle: vi.fn((id: number) => {
-      wishlistState.ids = wishlistState.ids.includes(id)
-        ? wishlistState.ids.filter((x) => x !== id)
-        : [...wishlistState.ids, id];
-    }),
-  }),
+// The real wrapper is a custom element; the test only needs its click surface.
+vi.mock('@salla.sa/twilight-components-react/button', () => ({
+  SallaButton: ({
+    children,
+    ariaLabel,
+    onClick,
+    className,
+  }: {
+    children?: ReactNode;
+    ariaLabel?: string;
+    onClick?: () => void;
+    className?: string;
+  }) => (
+    <button type="button" className={className} aria-label={ariaLabel} onClick={onClick}>
+      {children}
+    </button>
+  ),
 }));
 
 vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
@@ -58,7 +58,6 @@ vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
 const product = { id: 42, name: 'Test product' } as never;
 
 beforeEach(() => {
-  wishlistState.ids = [];
   cleanup();
 });
 
@@ -78,85 +77,74 @@ describe('ProductCard', () => {
     expect(card.parentElement?.hasAttribute('data-image-placeholder')).toBe(false);
   });
 
-  it('portals a wishlist toggle into the engine card footer instead of moving the image one', async () => {
-    const { getByTestId, getByLabelText } = render(<ProductCard product={product} />);
+  it("hides the engine's wishlist controls (master's card has none)", async () => {
+    const { getByLabelText } = render(<ProductCard product={product} />);
 
-    await waitFor(() => {
-      expect(
-        getByTestId('footer').querySelector('[aria-label="Add or remove to wishlist"]')
-      ).toBeTruthy();
-    });
-
-    // The engine's own image-corner button is untouched — still inside the image container,
-    // not moved (i.e. this is a style hide, not the old appendChild reparenting).
-    expect(getByLabelText('engine wishlist').closest('.s-product-card-image')).toBeTruthy();
-    // Our portaled button lives in the footer, as a distinct element.
-    expect(getByTestId('footer').querySelector('button')).toBeTruthy();
+    await waitFor(() => expect(getByLabelText('engine image wishlist').style.display).toBe('none'));
+    expect(getByLabelText('engine footer wishlist').style.display).toBe('none');
   });
 
-  it('hides the engine image-corner button so only one wishlist control is visible', async () => {
-    const { getByTestId, getByLabelText } = render(<ProductCard product={product} />);
-
-    await waitFor(() => expect(getByLabelText('engine wishlist').style.display).toBe('none'));
-    // The footer's portaled button stays visible (no inline hide applied to it).
-    expect(getByTestId('footer').querySelector('button')?.style.display).not.toBe('none');
-  });
-
-  it('toggles the wishlist through the portaled button without touching the engine node', async () => {
-    const { getByTestId } = render(<ProductCard product={product} />);
-
-    await waitFor(() => expect(getByTestId('footer').querySelector('button')).toBeTruthy());
-    const footerBtn = getByTestId('footer').querySelector('button')!;
-    footerBtn.click();
-
-    expect(wishlistState.ids).toContain(42);
-  });
-
-  it('shows a saved product as added when the list sends its id as a string', async () => {
-    wishlistState.ids = [42];
-    const { getByTestId } = render(<ProductCard product={{ id: '42', name: 'Listed' } as never} />);
-
-    await waitFor(() =>
-      expect(getByTestId('footer').querySelector('button')?.className).toContain(
-        's-product-card-wishlist-added'
-      )
-    );
-    expect(getByTestId('footer').querySelector('button')?.getAttribute('aria-pressed')).toBe('true');
-  });
-
-  it('reports an unsaved product as not pressed', async () => {
+  it('portals a quick-view eye into the card footer', async () => {
     const { getByTestId } = render(<ProductCard product={product} />);
 
     await waitFor(() =>
-      expect(getByTestId('footer').querySelector('button')?.getAttribute('aria-pressed')).toBe(
-        'false'
-      )
+      expect(getByTestId('footer').querySelector('[aria-label="Quick view"]')).toBeTruthy()
     );
   });
 
-  it('marks the heart with the product id, as Twig does, so wishlist apps can find it', async () => {
-    const { getByTestId } = render(<ProductCard product={product} />);
+  it('opens quick view with the product id through the shared event', async () => {
+    const seen: Array<number | string> = [];
+    const onOpen = (event: Event) => {
+      seen.push((event as CustomEvent<QuickViewDetail>).detail.productId);
+    };
+    window.addEventListener(QUICK_VIEW_EVENT, onOpen);
 
+    const { getByTestId } = render(<ProductCard product={product} />);
     await waitFor(() =>
-      expect(getByTestId('footer').querySelector('button')?.getAttribute('data-id')).toBe('42')
+      expect(getByTestId('footer').querySelector('[aria-label="Quick view"]')).toBeTruthy()
     );
+    getByTestId('footer').querySelector<HTMLButtonElement>('[aria-label="Quick view"]')!.click();
+
+    expect(seen).toEqual([42]);
+    window.removeEventListener(QUICK_VIEW_EVENT, onOpen);
+  });
+
+  it('passes a list id through unchanged — the modal accepts string ids', async () => {
+    const seen: Array<number | string> = [];
+    const onOpen = (event: Event) => {
+      seen.push((event as CustomEvent<QuickViewDetail>).detail.productId);
+    };
+    window.addEventListener(QUICK_VIEW_EVENT, onOpen);
+
+    const listed = { id: '42', name: 'Listed' } as never;
+    const { getByTestId } = render(<ProductCard product={listed} />);
+    await waitFor(() =>
+      expect(getByTestId('footer').querySelector('[aria-label="Quick view"]')).toBeTruthy()
+    );
+    getByTestId('footer').querySelector<HTMLButtonElement>('[aria-label="Quick view"]')!.click();
+
+    expect(seen).toEqual(['42']);
+    window.removeEventListener(QUICK_VIEW_EVENT, onOpen);
   });
 
   it('unmounts cleanly — no DOM-reparenting removeChild errors', async () => {
     const { getByTestId, unmount } = render(<ProductCard product={product} />);
-    await waitFor(() => expect(getByTestId('footer').querySelector('button')).toBeTruthy());
+    await waitFor(() =>
+      expect(getByTestId('footer').querySelector('[aria-label="Quick view"]')).toBeTruthy()
+    );
 
     expect(() => unmount()).not.toThrow();
   });
 
-  it('survives the engine unmounting its own conditional wishlist button on a layout change', async () => {
-    // The old implementation physically moved the engine's image-corner button into the
-    // footer with `appendChild`. React still believed it lived under `.s-product-card-image`,
-    // so when a `layout` change made the engine stop rendering it there, React's reconciler
-    // tried to `removeChild` it from that (no-longer-actual) parent and threw `NotFoundError`.
+  it('keeps the quick-view button when the engine layout changes', async () => {
     const { getByTestId, rerender } = render(<ProductCard product={product} layout="vertical" />);
-    await waitFor(() => expect(getByTestId('footer').querySelector('button')).toBeTruthy());
+    await waitFor(() =>
+      expect(getByTestId('footer').querySelector('[aria-label="Quick view"]')).toBeTruthy()
+    );
 
     expect(() => rerender(<ProductCard product={product} layout="horizontal" />)).not.toThrow();
+    await waitFor(() =>
+      expect(getByTestId('footer').querySelector('[aria-label="Quick view"]')).toBeTruthy()
+    );
   });
 });

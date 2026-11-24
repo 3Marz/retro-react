@@ -6,6 +6,7 @@ import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useUser } from '@salla.sa/twilight-theme-engine/hooks/useUser';
 import { useDocumentClass } from '@salla.sa/twilight-theme-engine/hooks/useDocumentClass';
+import { QuickViewHost } from '../product/QuickViewHost';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { ThemeTokens } from './ThemeTokens';
@@ -223,6 +224,7 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
       <ImportantLinksSheet open={importantLinksOpen} onClose={() => setImportantLinksOpen(false)} />
 
       <GlobalModals />
+      <QuickViewHost />
     </>
   );
 }

@@ -1,3 +1,5 @@
+@import '../02-generic/mixins';
+
 /*
   When the page ends on a full-bleed block (`s-block--full-bg` — its own colour
   band runs edge-to-edge and butts against the footer), drop the gap above the
@@ -20,8 +22,14 @@
    just the handful of pieces rendered by web components Footer has no markup
    of its own for, which it explicitly leaves to the consuming theme. */
 .store-footer {
+  /* Same outlined circle as the header social links, wishlist and share. */
   .social-link {
-    @apply flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 text-sm transition duration-300 hover:opacity-75;
+    @include icon-button(2rem);
+    @apply text-sm;
+
+    svg {
+      @apply h-5 w-5 fill-current;
+    }
   }
 
   /* Footer menu — `<salla-menu source="footer">` renders a bare
@@ -68,6 +76,14 @@
   }
 }
 
+body.footer-is-dark .store-footer .social-link {
+  @apply border-white/30 bg-transparent text-white;
+
+  &:hover:not(:disabled) {
+    @apply border-white bg-white text-primary;
+  }
+}
+
 /* Mobile: no page footer — its widgets live in the bottom bar's account sheet
    (`MobileAccountSheet`, `.store-footer--sheet`). Same breakpoint as the bar.
    Hidden with CSS rather than unmounted so the SSR'd footer (links, tax / SBC
@@ -94,5 +110,24 @@ body.footer-is-dark .store-footer {
 
   &__menu--inline .s-menu-footer-item {
     @apply border-white/10 text-white;
+  }
+}
+
+/* Footer language/currency trigger — master's `.btn--rounded-gray` shape. */
+.store-footer__localization {
+  @apply inline-flex items-center gap-1.5 rounded-md border border-base-300 bg-gray-200/30 px-3.5 py-2 text-sm font-medium text-gray-700 transition-colors;
+  opacity: 1;
+
+  &:hover {
+    @apply bg-gray-200/50;
+    opacity: 1;
+  }
+}
+
+body.footer-is-dark .store-footer__localization {
+  @apply border-white/30 bg-transparent text-white;
+
+  &:hover {
+    @apply bg-white/10;
   }
 }
