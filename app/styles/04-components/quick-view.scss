@@ -121,7 +121,7 @@ body > div:has(> .quick-view-modal) {
 }
 
 .quick-view__retry {
-  @apply inline-flex items-center justify-center rounded-neo border border-primary bg-transparent px-5 py-2 text-sm font-bold text-primary transition-colors;
+  @apply inline-flex items-center justify-center rounded-full border border-primary bg-transparent px-5 py-2 text-sm font-bold text-primary transition-colors;
 
   &:hover {
     @apply bg-primary text-primary-reverse;

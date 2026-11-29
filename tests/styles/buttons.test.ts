@@ -38,9 +38,55 @@ function declarations(root: Root, selector: string): Record<string, string> {
 }
 
 describe('shared button system', () => {
-  it('uses master rounded-neo for regular buttons', async () => {
+  it('unifies regular buttons as the product-card pill', async () => {
     const root = await compileElement('buttons.scss');
-    expect(declarations(root, '.btn')['border-radius']).toBe('var(--br, 1.25rem)');
+    const base = declarations(root, '.btn');
+
+    expect(base['border-radius']).toBe('9999px');
+    expect(base['border-width']).toBe('1px');
+    expect(base['border-style']).toBe('solid');
+    expect(base['border-color']).toContain('rgb(229 231 235');
+    expect(declarations(root, '.btn--quantity')['border-width']).toBe('0px');
+    expect(declarations(root, '.btn--circle-gray')['border-width']).toBe('0px');
+    expect(declarations(root, '.btn--collapse')['border-radius']).toBe('9999px');
+    expect(declarations(root, '.btn--collapse')['border-color']).toBe('var(--base-300)');
+  });
+
+  it('shapes every Salla button as a bordered pill (master neo-button)', async () => {
+    const root = await compileElement('neo-button.scss');
+    const base = declarations(root, '.s-button-btn.s-button-element');
+
+    expect(base['border-radius']).toBe('9999px');
+    expect(base['font-weight']).toBe('400');
+    expect(base['border-width']).toBe('1px');
+    expect(base['border-style']).toBe('solid');
+
+    // Solid fills get a border in the fill's colour, light a visible neutral.
+    expect(declarations(root, '.s-button-btn.s-button-primary')['border-color']).toBe(
+      'var(--color-primary)'
+    );
+    expect(declarations(root, '.s-button-btn.s-button-light')['border-color']).toBe(
+      'var(--base-300)'
+    );
+    // Outline fills follow their colour.
+    expect(declarations(root, '.s-button-btn.s-button-primary-outline')['border-color']).toBe(
+      'var(--color-primary)'
+    );
+    // Text-shaped / borderless fills stay borderless.
+    expect(declarations(root, '.s-button-btn.s-button-fill-none')['border-width']).toBe('0px');
+  });
+
+  it('gives the product-card quick view the add-to-cart colours', async () => {
+    const root = await compile('product.scss');
+    const base = declarations(
+      root,
+      '.s-product-card .s-product-card-content-footer .product-card-quick-view.s-button-icon'
+    );
+
+    expect(base['border-radius']).toBe('9999px');
+    expect(base['border-color']).toBe('var(--color-primary)');
+    expect(base['background-color']).toBe('transparent');
+    expect(base.color).toBe('var(--color-primary)');
   });
 
   it('gives every wishlist heart the same outlined circle', async () => {

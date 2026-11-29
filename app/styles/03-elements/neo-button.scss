@@ -1,0 +1,93 @@
+/*
+* Salla buttons — ported from master's `03-elements/neo-button.scss`.
+*
+* Master shaped every `<salla-button>` as a pill (`rounded-full`, `font-normal`)
+* and gave each colour variant its own border, matching the outlined pill of the
+* product-card add-to-cart. The engine's Tailwind preset ships `.s-button-btn`
+* at the theme's 16px `rounded` and the SDK stylesheet adds no border to the
+* solid fills, so this restores the Twig look.
+*
+* The selectors pair the shape class with `.s-button-element` (both always on
+* the button) so they outrank the SDK's single-class `.s-button-*` rules no
+* matter which stylesheet loads last — without `!important`. The component
+* styles (`04-components/*`) are imported afterwards, so their own per-context
+* overrides (product card, reviews' ghost like button, …) still win.
+*
+* Not ported from master: its hover-colour flattening and add-to-cart padding
+* tweaks, which the current component styles already own.
+*/
+
+.s-button-btn.s-button-element {
+  @apply font-normal rounded-full border border-solid;
+}
+
+/* Solid fills: the border repeats the fill, so the pill keeps a crisp edge
+   without changing the colour. */
+.s-button-btn.s-button-primary {
+  @apply border-primary;
+}
+
+.s-button-btn.s-button-success {
+  @apply border-success;
+}
+
+.s-button-btn.s-button-warning {
+  @apply border-warning;
+}
+
+.s-button-btn.s-button-danger {
+  @apply border-danger;
+}
+
+/* Light needs a visible edge: its own fill is too close to white. */
+.s-button-btn.s-button-light {
+  @apply border-base-300;
+}
+
+.s-button-btn.s-button-gray {
+  @apply border-my-gray;
+}
+
+.s-button-btn.s-button-dark {
+  @apply border-my-dark;
+}
+
+/* Outline fills (`fill="outline"`): one neutral rule plus the colour the
+   button picked. The colour rule comes last, so it wins. */
+.s-button-btn.s-button-outline {
+  @apply border-gray-200;
+}
+
+.s-button-btn.s-button-primary-outline {
+  @apply border-primary;
+}
+
+.s-button-btn.s-button-success-outline {
+  @apply border-success;
+}
+
+.s-button-btn.s-button-warning-outline {
+  @apply border-warning;
+}
+
+.s-button-btn.s-button-danger-outline {
+  @apply border-danger;
+}
+
+.s-button-btn.s-button-light-outline {
+  @apply border-light;
+}
+
+.s-button-btn.s-button-gray-outline {
+  @apply border-my-gray;
+}
+
+.s-button-btn.s-button-dark-outline {
+  @apply border-my-dark;
+}
+
+/* Text-shaped buttons are not pills: a border there would read as a chip.
+   (`shape="link"` uses `.s-button-link`; `fill="none"` keeps the btn shape.) */
+.s-button-btn.s-button-fill-none {
+  @apply border-0;
+}

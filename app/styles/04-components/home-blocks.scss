@@ -97,16 +97,22 @@
   width: calc(100% - 20px);
 }
 
+/* A square card per link: the skeleton matches the card's width at each
+   per-row count (3 / 4 / 6.25), so the block doesn't jump when it loads. */
 .s-block--main-links .s-skeleton-slider-image {
-  height: 112px !important;
+  height: calc(min(1260px, 100vw - 2rem) / 3) !important;
 
-  @media (min-width: 768px) {
-    height: 128px !important;
+  @media (min-width: 640px) {
+    height: calc(min(1260px, 100vw - 2rem) / 4) !important;
+  }
+
+  @media (min-width: 1024px) {
+    height: calc(min(1260px, 100vw - 2rem) * 0.16) !important;
   }
 }
 
 /* square-links keeps the 144px card look (.slide--cat-entry h-36), not
-   main-links' avatar restyle. */
+   main-links' square photo card. */
 .s-block--square-links .s-skeleton-slider-image {
   height: 144px !important;
 }
@@ -1461,40 +1467,65 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
 .s-block--main-links {
   @extend .s-block--categories;
 
-    /* Three links a row on phones, not the shared slider's two (slider.scss). */
+  /* Master's link grid (`main-links.twig`): three a row on phones, four from
+     `sm`, six on desktop — not the shared slider's two (slider.scss). */
   .slide--one-eighth {
-    @apply w-1/3 md:w-1/4 lg:w-[12.5%];
+    @apply w-1/3 sm:w-1/4 lg:w-[16%];
   }
 
-  /* Circular avatar-style items: a rounded, tinted "bubble" holding the image
-     or icon, with the title sitting below it rather than inside a card. */
+  /* Square photo card: the image fills the card, a primary wash sits over it,
+     and the name is centred on top. Master's `.slide--cat-entry` with the
+     `bg-primary-d opacity-45` overlay and `*:drop-shadow` content. */
   .slide--cat-entry {
-    @apply flex flex-col items-center gap-3 h-auto p-0 bg-transparent border-0 shadow-none hover:shadow-none hover:text-inherit;
+    --text-color: var(--base-100);
+    @apply relative aspect-square h-auto w-full flex flex-col items-center justify-center overflow-hidden rounded-neo border border-base-200 bg-white p-0 text-center shadow-sm hover:shadow-sm;
 
-    &__media {
-      @apply flex shrink-0 items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gray-100 overflow-hidden transition-colors duration-300;
+    /* Primary wash between the photo and the name. */
+    &::before {
+      content: '';
+      @apply absolute inset-0 z-[1] bg-primary-d opacity-45;
     }
 
-    /* An item's image (a link's own, or a category's) fills the circle. */
+    &__media {
+      @apply relative z-[2] flex items-center justify-center;
+
+      /* With a photo, the media layer becomes the card's full-bleed image. */
+      &:has(img) {
+        @apply absolute inset-0 z-0;
+      }
+    }
+
     img {
-      @apply w-full h-full rounded-full object-cover;
+      @apply h-full w-full object-cover transition-transform duration-500;
     }
 
     i {
-      @apply m-0 text-primary text-icon-lg;
+      @apply mb-1 block text-base-50 text-icon-lg drop-shadow lg:mb-3;
     }
 
     h2 {
-      @apply text-sm font-bold text-gray-800 line-clamp-2;
+      @apply relative z-[2] m-0 px-2 text-xs font-normal text-base-50 drop-shadow sm:text-sm md:text-base lg:text-lg;
+
+      /* Master's animated underline: a 1px gradient line that grows from 0 to
+         the full text width on hover. */
+      span {
+        text-decoration: none;
+        background-image: linear-gradient(var(--text-color), var(--text-color));
+        background-position: 0 100%;
+        background-repeat: no-repeat;
+        background-size: 0% 1px;
+        transition: background-size 300ms;
+      }
     }
 
     &:hover {
-      .slide--cat-entry__media {
-        @apply bg-gray-200;
+      /* Master zooms the background from 100% to 110% on hover. */
+      img {
+        @apply scale-110;
       }
 
-      h2 {
-        @apply text-primary;
+      h2 span {
+        background-size: 100% 1px;
       }
     }
   }

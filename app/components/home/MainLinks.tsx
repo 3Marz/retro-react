@@ -93,8 +93,9 @@ export const MainLinks = memo(function MainLinks({ data }: MainLinksProps) {
                     <span className="slide--cat-entry__media">
                       {itemImage ? (
                         <img
-                          // The CDN's 128px copy (sharp at 64px on 2x screens), not the original upload.
-                          src={getCdnImageUrl(itemImage, { width: 128 }) ?? itemImage}
+                          // The photo fills a square card (up to ~200px), so take
+                          // the CDN's 400px copy for 2x screens, not the original upload.
+                          src={getCdnImageUrl(itemImage, { width: 400 }) ?? itemImage}
                           width="64"
                           height="64"
                           // The title right after it names the link; an alt would say it twice.
@@ -106,7 +107,9 @@ export const MainLinks = memo(function MainLinks({ data }: MainLinksProps) {
                         <i className={itemIcon} />
                       ) : null}
                     </span>
-                    <h2>{itemTitle}</h2>
+                    <h2>
+                      <span>{itemTitle}</span>
+                    </h2>
                   </Link>
                 </div>
               );

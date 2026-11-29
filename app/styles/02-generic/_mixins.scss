@@ -6,6 +6,15 @@
 }
 
 /**
+ * Promotion chip — the primary pill shared by the product card badge, the
+ * product page gallery and the quick view (master's `.promotion-title`).
+ * Each context keeps its own position; only the skin lives here.
+ */
+@mixin promotion-chip {
+  @apply inline-block truncate rounded-full bg-primary text-base-100 text-xs font-bold leading-none px-2.5 py-1.5 shadow-sm;
+}
+
+/**
  * Outlined icon button — the one shape shared by wishlist hearts, social
  * links, gallery share and the footer's social row (master's `.btn--icon` /
  * `.social-link`): a bordered circle that fills with the brand colour on

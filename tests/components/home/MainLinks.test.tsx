@@ -80,6 +80,8 @@ describe('MainLinks', () => {
     const { container } = render(<MainLinks data={{ links: mockLinks }} />);
     const title = container.querySelector('.slide--cat-entry h2');
     expect(title?.textContent).toBe('Category 1');
+    // The name sits in its own inline span so the hover underline tracks its width.
+    expect(title?.querySelector('span')?.textContent).toBe('Category 1');
   });
 
   it('renders categories when show_cats is true', () => {

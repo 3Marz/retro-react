@@ -142,7 +142,8 @@ registerHomeComponentConfig({
       `s-block s-block--enhanced-slider${data.in_container ? ' s-block--enhanced-slider-boxed' : ''}`,
   },
   'main-links': {
-    height: '112px',
+    // A square card per link (16% of the container on desktop), as in master.
+    height: '200px',
     placeholder: <SliderSkeleton />,
     // Keeps the engine entry's merge classes; theme config replaces, not merges.
     className: (data) => {
