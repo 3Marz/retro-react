@@ -147,6 +147,21 @@ describe('PhotosSlider', () => {
     expect(scrollTo).toHaveBeenLastCalledWith({ left: 400, behavior: 'smooth' });
   });
 
+  it('still animates the arrows when reduced motion is requested', () => {
+    // Every other row on the site slides on its arrows; reduced motion only
+    // stops autoplay and videos, so the photos slider must not jump.
+    vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query) => ({ matches: query.includes('reduced-motion'), media: query }) as MediaQueryList
+    );
+    const { container, getByLabelText } = render(<PhotosSlider data={{ items }} />);
+    const track = layOut(container);
+    scrollRowTo(track, 300);
+    scrollTo.mockClear();
+
+    fireEvent.click(getByLabelText('Next'));
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 400, behavior: 'smooth' });
+  });
+
   it('adds up arrow clicks made while the row is still moving', () => {
     const { container, getByLabelText } = render(<PhotosSlider data={{ items }} />);
     const track = layOut(container);

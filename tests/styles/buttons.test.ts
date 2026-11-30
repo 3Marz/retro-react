@@ -107,20 +107,28 @@ describe('shared button system', () => {
     );
   });
 
-  it('uses the same outlined circle for header and footer social links', async () => {
+  it('keeps the header social circles while the footer uses master’s borderless icons', async () => {
     const header = await compile('header.scss');
     const footer = await compile('footer.scss');
 
-    for (const [root, selector] of [
-      [header, '.site-header__social .s-social-link a'],
-      [footer, '.store-footer .social-link'],
-    ] as const) {
-      const decls = declarations(root, selector);
+    for (const selector of ['.site-header__social .s-social-link a']) {
+      const decls = declarations(header, selector);
       expect(decls.width).toBe('2rem');
       expect(decls.height).toBe('2rem');
       expect(decls['border-radius']).toBe('9999px');
       expect(decls['background-color']).toContain('rgb(255 255 255');
     }
+
+    const social = declarations(footer, '.store-footer .s-social-link a');
+    expect(social['border-style']).toBe('none');
+
+    const icon = declarations(footer, '.store-footer .s-social-link a svg');
+    expect(icon.width).toBe('1.25rem');
+    expect(icon.height).toBe('1.25rem');
+
+    expect(
+      declarations(footer, '.store-footer .s-social-link a:hover svg')['--tw-scale-x']
+    ).toBe('1.1');
   });
 
   it('fills header actions and gallery buttons with the brand colour on hover', async () => {

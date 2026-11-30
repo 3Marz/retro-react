@@ -25,7 +25,7 @@
     "footer_is_dark": true,
     "sub_logo_footer": "",
     "lang_button_bottom": true,
-    "show_store_name_footer": true,
+    "show_store_name_footer": false,
     "disable_salla_menu": false,
     "product_show_breadcrumbs": true,
     "product_index_show_breadcrumbs": true,
@@ -36,7 +36,7 @@
     "show_tags": true,
     "slider_background_size": "contain",
     "imageZoom": false,
-    "header_show_topnav": false
+    "header_show_topnav": true
   },
   "layout": [
     {

@@ -49,7 +49,9 @@ vi.mock('@salla.sa/twilight-components-react/menu', () => ({
 vi.mock('@salla.sa/twilight-components-react/trust-badges', () => ({
   SallaTrustBadges: () => null,
 }));
-vi.mock('@salla.sa/twilight-components-react/payments', () => ({ SallaPayments: () => null }));
+vi.mock('@salla.sa/twilight-components-react/payments', () => ({
+  SallaPayments: () => <div data-testid="payments" />,
+}));
 
 function renderFooter(inSheet = false) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -122,5 +124,30 @@ describe('Footer', () => {
     state.theme = { settings: { footer_layout: 'centered' } };
     renderFooter();
     expect(screen.getByTestId('contacts-row')).toBeTruthy();
+  });
+
+  it('lays the columns out like master: six-column grid, brand and apps over two', () => {
+    state.store = {
+      ...state.store,
+      apps: { appstore: '#', googleplay: '#' },
+    };
+    const { container } = renderFooter();
+
+    const grid = container.querySelector('.store-footer__inner > .container');
+    expect(grid?.className).toContain('lg:grid-cols-6');
+    expect(container.querySelector('.store-footer__brand')?.className).toContain('lg:col-span-2');
+    expect(container.querySelector('.store-footer__apps')?.className).toContain('lg:col-span-2');
+  });
+
+  it('orders the bottom strip as master: localization, payments, copyright', () => {
+    state.store = { ...state.store, settings: { is_multilingual: true } };
+    const { container } = renderFooter();
+
+    const bottom = container.querySelector('.store-footer__bottom')!;
+    expect(
+      [...bottom.children].map(
+        (child) => child.getAttribute('data-testid') ?? child.className.split(' ')[0]
+      )
+    ).toEqual(['store-footer__localization', 'payments', 'copyright-text']);
   });
 });

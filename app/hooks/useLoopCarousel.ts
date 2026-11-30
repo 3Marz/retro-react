@@ -40,7 +40,6 @@ export function useLoopCarousel(count: number) {
   const { dragging, ...drag } = useDragScroll(track);
   const motionAllowed = useMotionAllowed();
   const loops = count > 1;
-
   const [looped, setLooped] = useState(false);
   const [active, setActive] = useState(0);
   const activeRef = useRef(0);
@@ -100,7 +99,12 @@ export function useLoopCarousel(count: number) {
     const el = track.current;
     if (!el) return;
     target.current = index;
-    el.scrollTo({ left: centreOf(el, index), behavior: motionAllowed ? 'smooth' : 'auto' });
+    // Always animated: this is direct navigation (arrows, dots, a neighbour
+    // banner), and every other row on the site slides — the shared
+    // `ScrollCarousel` and the Swiper rows. Gating this on reduced motion made
+    // the photos slider the one that jumped. Reduced motion still stops
+    // autoplay and videos.
+    el.scrollTo({ left: centreOf(el, index), behavior: 'smooth' });
   };
 
   /** One slide forward (`1`) or back (`-1`), whichever way the row reads. */

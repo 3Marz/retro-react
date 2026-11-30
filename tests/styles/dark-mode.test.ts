@@ -30,29 +30,26 @@ function declarations(root: Root, selector: string): Record<string, string> {
 }
 
 describe('footer_is_dark (body.footer-is-dark)', () => {
-  // The footer's own background/text colors for this setting moved into the
-  // Footer component itself (@salla.sa/twilight-theme-engine/layout) along
-  // with the rest of its structure -- see that package's own
-  // Footer.test.tsx for the equivalent "Raed palette, not a generic Tailwind
-  // shade" regression guard. What's left compiled here is just the one piece
-  // still theme-owned: the footer-menu item colors, which depend on the
-  // `--stacked` / `--inline` modifier classes this theme's own Footer usage
-  // adds, not something the shared component could style itself.
-  it('darkens the footer menu items, not a generic Tailwind shade', async () => {
+  // Master's footer skin: a primary-dark band with base-100 text, not a generic
+  // Tailwind shade. The menu items inherit it rather than hard-coding white.
+  it('paints the dark footer with the primary palette', async () => {
     const root = await compile('footer.scss');
 
-    const stacked = declarations(
-      root,
-      'body.footer-is-dark .store-footer__menu--stacked .s-menu-footer-item'
-    );
-    expect(stacked.color).toContain('rgb(255 255 255');
+    const footer = declarations(root, '.store-footer');
+    expect(footer['background-color']).toBe('var(--color-primary-dark)');
+    expect(footer.color).toBe('var(--base-100)');
 
-    const inline = declarations(
-      root,
-      'body.footer-is-dark .store-footer__menu--inline .s-menu-footer-item'
-    );
-    expect(inline.color).toContain('rgb(255 255 255');
-    expect(inline['border-color']).toBe('rgb(255 255 255 / 0.1)');
+    const inner = declarations(root, '.store-footer__inner');
+    expect(inner['background-color']).toBe('var(--color-primary-dark)');
+    expect(inner['border-color'] ?? inner['border-bottom-color']).toBe('var(--color-primary)');
+
+    // Menu items inherit the footer's colour, so no white rule of their own.
+    expect(
+      declarations(root, '.store-footer__menu--stacked .s-menu-footer-item').color
+    ).toBeUndefined();
+    expect(
+      declarations(root, '.store-footer__menu--inline .s-menu-footer-item').color
+    ).toBeUndefined();
   });
 });
 

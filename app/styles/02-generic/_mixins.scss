@@ -15,6 +15,21 @@
 }
 
 /**
+ * Fading link underline — the line is laid out from the start in transparent,
+ * so hovering fades it in. `text-decoration-line` itself is not animatable;
+ * `text-decoration-color` is. Sits a little further from the text than the
+ * default. Apply to the link's label, never to a row that also renders a
+ * submenu caret (that would underline the arrow too).
+ */
+@mixin hover-underline($offset: 6px, $duration: 160ms) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: $offset;
+  text-decoration-color: transparent;
+  transition: text-decoration-color $duration ease;
+}
+
+/**
  * Outlined icon button — the one shape shared by wishlist hearts, social
  * links, gallery share and the footer's social row (master's `.btn--icon` /
  * `.social-link`): a bordered circle that fills with the brand colour on

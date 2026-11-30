@@ -27,7 +27,7 @@ const TAX_ICON_URL =
  * the tax icon that opens the certificate image full size in a modal. Nothing shows
  * when the store has no tax number.
  */
-function FooterTax({ dark }: { dark: boolean }) {
+function FooterTax() {
   const { store } = useTwilight();
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -74,7 +74,7 @@ function FooterTax({ dark }: { dark: boolean }) {
         </>
       )}
       <div>
-        <p className={`mb-1 text-sm opacity-70 ${dark ? 'text-white' : ''}`}>
+        <p className="mb-1 text-sm opacity-70">
           {t('common.elements.tax_number', 'Tax Number')}
         </p>
         <b className="text-sm">{number}</b>
@@ -92,7 +92,7 @@ const SBC_ICON_URL = 'https://cdn.salla.network/images/sbc.png?v=2.0.5';
  * opens the certificate's page on the SBC site so visitors can verify the merchant. Nothing
  * shows when the store has no certificate.
  */
-function FooterSbc({ dark }: { dark: boolean }) {
+function FooterSbc() {
   const { store } = useTwilight();
   const { t } = useTranslation();
   const id = store.settings?.certificate?.id;
@@ -116,7 +116,7 @@ function FooterSbc({ dark }: { dark: boolean }) {
         className="h-10 w-14 rounded-sm"
       />
       <div>
-        <p className={`text-xs opacity-70 ${dark ? 'text-white' : ''}`}>
+        <p className="text-xs opacity-70">
           {t('blocks.footer.sbc_trusted_by', 'Trusted by')}
         </p>
         <b className="text-sm">{t('blocks.footer.sbc_platform', 'Business Platform')}</b>
@@ -130,10 +130,10 @@ function FooterTrust({ dark, centered }: { dark: boolean; centered: boolean }) {
   return (
     <div
       data-testid="store-footer-trust"
-      className={`store-footer__trust flex flex-wrap items-end gap-x-6 gap-y-3${centered ? ' justify-center' : ''}`}
+      className={`store-footer__trust flex flex-wrap items-end gap-x-4 gap-y-3${centered ? ' justify-center' : ''}`}
     >
-      <FooterTax dark={dark} />
-      <FooterSbc dark={dark} />
+      <FooterTax />
+      <FooterSbc />
       <SallaTrustBadges {...(dark ? { dark: true } : {})} />
     </div>
   );
@@ -152,12 +152,10 @@ function FooterLinksMenu({
   inSheet,
   className,
   heading,
-  dark,
 }: {
   inSheet: boolean;
   className: string;
   heading?: string;
-  dark: boolean;
 }) {
   const { locale } = useTranslation();
   const { theme } = useTwilight();
@@ -177,9 +175,7 @@ function FooterLinksMenu({
 
   return (
     <div className="store-footer__links">
-      <h3 className={`mb-3 text-lg font-bold lg:mb-5 ${dark ? 'text-white' : 'text-gray-900'}`}>
-        {heading}
-      </h3>
+      <h3>{heading}</h3>
       {links}
     </div>
   );
@@ -201,7 +197,7 @@ function FooterLocalization() {
   return (
     <button
       type="button"
-      className="store-footer__localization inline-flex items-center gap-1.5 text-sm transition-opacity hover:opacity-75"
+      className="store-footer__localization inline-flex items-center gap-1.5 text-sm"
       onClick={() => openStoreSwitcher('language')}
     >
       <LanguagesIcon className="h-4 w-4" aria-hidden="true" />
@@ -237,10 +233,17 @@ function FooterApps({ className }: { className: string }) {
   );
 }
 
-/** The logo link, same shape in both layouts -- only its own spacing differs.
+/** The logo link. The columns layout stacks the logo above the store name, as
+ *  master's footer does; the centered layout keeps them on one line.
  *  `sub_logo_footer` replaces the store logo when set, and
- *  `show_store_name_footer` adds the store name beside it (Twig footer). */
-function FooterLogo({ className }: { className: string }) {
+ *  `show_store_name_footer` adds the store name. */
+function FooterLogo({
+  className = '',
+  stacked = false,
+}: {
+  className?: string;
+  stacked?: boolean;
+}) {
   const { store, theme } = useTwilight();
   const settings = theme?.settings as Record<string, unknown> | undefined;
   const logo = settingString(settings?.sub_logo_footer) || store.logo;
@@ -249,19 +252,38 @@ function FooterLogo({ className }: { className: string }) {
   return (
     <Link
       to="/"
-      className={`store-footer__logo inline-flex items-center gap-3 m-0 transition-opacity hover:opacity-75 ${className}`}
+      className={[
+        'store-footer__logo m-0',
+        stacked
+          ? 'flex flex-col items-center justify-center text-center'
+          : 'inline-flex items-center gap-3',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
-      <Image
-        src={logo}
-        alt={store.name || 'Store'}
-        width={150}
-        height={44}
-        objectFit="contain"
-        className="h-11 w-auto max-w-[180px]"
-      />
-      {showName && store.name && (
-        <span className="store-footer__name text-lg font-bold">{store.name}</span>
+      {stacked ? (
+        <span className="store-footer__logo-mark">
+          <Image
+            src={logo}
+            alt={store.name || 'Store'}
+            width={112}
+            height={112}
+            objectFit="contain"
+            className="h-full w-full"
+          />
+        </span>
+      ) : (
+        <Image
+          src={logo}
+          alt={store.name || 'Store'}
+          width={150}
+          height={44}
+          objectFit="contain"
+          className="h-11 w-auto max-w-[180px]"
+        />
       )}
+      {showName && store.name && <span className="store-footer__name">{store.name}</span>}
     </Link>
   );
 }
@@ -273,7 +295,7 @@ function FooterDescription({ className }: { className: string }) {
   if (!store.description) return null;
   return (
     <div
-      className={`store-footer__desc opacity-80 ${className}`}
+      className={`store-footer__desc ${className}`}
       dangerouslySetInnerHTML={{ __html: store.description }}
     />
   );
@@ -304,7 +326,7 @@ function FooterContacts({ className }: { className: string }) {
 /** The store's contacts (WhatsApp, mobile, phone, email, Telegram) as their own
  *  labeled column, one row per channel, as in Twig Raed's footer. Renders nothing
  *  when the store has none, or in the account sheet, which lists them itself. */
-function FooterContactsColumn({ inSheet, dark }: { inSheet: boolean; dark: boolean }) {
+function FooterContactsColumn({ inSheet }: { inSheet: boolean }) {
   const { store } = useTwilight();
   const { t } = useTranslation();
   // See FooterContacts: the web component would fill its light DOM before hydration.
@@ -315,9 +337,7 @@ function FooterContactsColumn({ inSheet, dark }: { inSheet: boolean; dark: boole
 
   return (
     <div className="store-footer__contact-list">
-      <h3 className={`mb-3 text-lg font-bold lg:mb-5 ${dark ? 'text-white' : 'text-gray-900'}`}>
-        {t('blocks.footer.social', 'Contact us')}
-      </h3>
+      <h3>{t('blocks.footer.social', 'Contact us')}</h3>
       {isClient && <SallaContacts contacts={contacts} hideTitle />}
     </div>
   );
@@ -336,7 +356,6 @@ function FooterCenteredBody({ inSheet, isDark }: { inSheet: boolean; isDark: boo
       <FooterLinksMenu
         inSheet={inSheet}
         className="store-footer__menu store-footer__menu--inline"
-        dark={isDark}
       />
 
       <FooterTrust dark={isDark} centered />
@@ -346,31 +365,32 @@ function FooterCenteredBody({ inSheet, isDark }: { inSheet: boolean; isDark: boo
   );
 }
 
-/** Columns layout: brand (logo / description / social / trust), the footer menu
- *  and the store's contacts as labeled columns, and the app buttons, side by side.
- *  At `lg` they share one row: the brand two shares, each other column one. */
+/** Columns layout, as master's `footer.twig`: a six-column grid with the brand
+ *  (centered logo / name / description / social / trust) over two shares, the
+ *  footer menu, the store's contacts, and the app buttons over the last two. */
 function FooterColumnsBody({ inSheet, isDark }: { inSheet: boolean; isDark: boolean }) {
   const { t } = useTranslation();
 
   return (
-    <div className="container grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr lg:gap-16">
-      <div className="store-footer__brand rtl:lg:pl-16 ltr:lg:pr-16 sm:col-span-2">
-        <FooterLogo className="mb-5" />
-        <FooterDescription className="max-w-sm leading-6 my-5" />
-        <SallaSocial className="block mb-6" />
-        <FooterTrust dark={isDark} centered={false} />
+    <div className="container grid grid-cols-1 gap-8 lg:grid-cols-6 lg:gap-6">
+      <div className="store-footer__brand lg:col-span-2 rtl:lg:pl-20 ltr:lg:pr-20 gap-2 text-center flex flex-col justify-center items-center">
+        <FooterLogo stacked />
+        <FooterDescription className="max-w-sm leading-6" />
+        <div className="store-footer__social hidden lg:block mt-4">
+          <SallaSocial className="mb-6" />
+        </div>
+        <FooterTrust dark={isDark} centered />
       </div>
 
       <FooterLinksMenu
         inSheet={inSheet}
         className="store-footer__menu store-footer__menu--stacked"
         heading={t('blocks.footer.important_links', 'Important links')}
-        dark={isDark}
       />
 
-      <FooterContactsColumn inSheet={inSheet} dark={isDark} />
+      <FooterContactsColumn inSheet={inSheet} />
 
-      <FooterApps className="" />
+      <FooterApps className="lg:col-span-2 rtl:lg:pr-20 ltr:lg:pl-20" />
     </div>
   );
 }
@@ -389,10 +409,15 @@ export interface FooterProps {
 /**
  * Storefront footer.
  *
- * Fork of the engine `Footer` -- same markup and data, except the columns layout:
- * the store's contacts get their own "Contact us" column (one row per channel)
- * instead of a lone phone / email row under the description, and the "Important
- * links" column hides when the footer menu is empty. Upgrade notes: `FORKS.md`.
+ * Fork of the engine `Footer` -- same data, but the columns layout follows
+ * master's Twig footer: a six-column grid with the centered brand (logo / name /
+ * description / desktop social / trust) over two shares, the footer menu, the
+ * store's contacts, and the app buttons over the last two. The skin lives in
+ * `04-components/footer.scss` (primary-dark band, base-50 light variant, master's
+ * link/social/payment treatments). The store's contacts get their own "Contact
+ * us" column instead of a lone phone / email row under the description, and the
+ * "Important links" column hides when the footer menu is empty. Upgrade notes:
+ * `FORKS.md`.
  *
  * Two layouts, chosen by the `footer_layout` theme setting:
  *  - **columns** (default): logo / description / social / trust badges, the
@@ -421,17 +446,12 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
     <Root
       className={`store-footer store-footer--${isCentered ? 'centered' : 'columns'}${
         inSheet ? ' store-footer--sheet' : ''
-      } relative mt-8 sm:mt-16 ${isDark ? 'bg-[#0E0F0F] text-white' : 'bg-[#F4F7F2] text-gray-600'}`}
+      }`}
       suppressHydrationWarning
     >
       {!inSheet && <HookSlot name="footer:start" />}
 
-      <div
-        aria-label="footer"
-        className={`store-footer__inner border-b py-8 lg:py-16 ${
-          isDark ? 'bg-[#1D1F1F] border-dashed border-white/10' : 'bg-transparent border-gray-200'
-        }`}
-      >
+      <div aria-label="footer" className="store-footer__inner">
         {isCentered ? (
           <FooterCenteredBody inSheet={inSheet} isDark={isDark} />
         ) : (
@@ -439,27 +459,24 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
         )}
       </div>
 
-      <div className="store-footer__bottom container md:flex items-center justify-between gap-4 py-4 lg:py-7 text-center">
-        <span className={`text-sm copyright-text ${isDark ? 'text-gray-400' : 'text-gray-700'}`}>
+      <div className="store-footer__bottom container flex flex-col md:flex-row items-center justify-between gap-6 md:gap-0 py-4 text-center">
+        {settings?.lang_button_bottom !== false && <FooterLocalization />}
+
+        <SallaPayments />
+
+        <span className="copyright-text text-xs md:text-sm">
           <HookSlot
             name="copyright"
             context={{ storeName: store.name }}
             fallback={
               <>
                 {t('blocks.footer.copyright', 'All rights reserved')}{' '}
-                <Link to="/" className="transition-opacity hover:opacity-75 hover:text-primary">
-                  {store.name}
-                </Link>{' '}
-                © {year}
+                <Link to="/">{store.name}</Link> © {year}
                 <MadeWithSalla className="ms-2" />
               </>
             }
           />
         </span>
-
-        {settings?.lang_button_bottom !== false && <FooterLocalization />}
-
-        <SallaPayments />
       </div>
 
       {!inSheet && <HookSlot name="footer:end" />}

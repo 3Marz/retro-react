@@ -16,28 +16,99 @@
   margin-top: 0;
 }
 
-/* `Footer` (`@salla.sa/twilight-theme-engine/layout`) owns its own structure
-   and colors (including footer_is_dark) via Tailwind classNames in the
-   component itself now -- nothing left to add there. What's left here is
-   just the handful of pieces rendered by web components Footer has no markup
-   of its own for, which it explicitly leaves to the consuming theme. */
-.store-footer {
-  /* Same outlined circle as the header social links, wishlist and share. */
-  .social-link {
-    @include icon-button(2rem);
-    @apply text-sm;
+/* =========================================================================
+   Footer — master's `footer.scss` (`footer-is-dark` is the default skin).
 
-    svg {
-      @apply h-5 w-5 fill-current;
+   The structure is the fork in `layout/Footer.tsx` (six-column grid: brand /
+   menu / contacts / apps), so the rules below target its wrapper classes and
+   the web components' own markup, rather than copying master's Twig classes.
+   ========================================================================= */
+
+.store-footer {
+  @apply relative bg-primary-d text-base-100 mt-8 sm:mt-16;
+
+  /* Master's footer link treatment: keep the colour, underline on hover. */
+  a {
+    @apply hover:underline underline-offset-2;
+  }
+
+  h3 {
+    @apply text-lg font-bold mb-3 lg:mb-5;
+  }
+
+  &__inner {
+    @apply bg-primary-d py-8 lg:py-16 border-b border-primary;
+  }
+
+  /* --- brand column ------------------------------------------------------ */
+  &__logo {
+    @apply text-center;
+  }
+
+  /* Master's logo frame: 88px, 112px from `md`. */
+  &__logo-mark {
+    display: block;
+    width: 5.5rem;
+    height: 5.5rem;
+
+    @media (min-width: 768px) {
+      width: 7rem;
+      height: 7rem;
+    }
+
+    img {
+      @apply w-full h-full object-contain;
     }
   }
 
-  /* Footer menu — `<salla-menu source="footer">` renders a bare
-     `.s-menu-footer-list` of `.s-menu-footer-item` anchors (no list markup).
-     Two presentations, picked by the modifier class `Footer` adds:
-       `--stacked` (columns layout) — a single vertical column, however many
-       links there are;
-       `--inline`  (centered layout) — a single pipe-separated row. */
+  &__name {
+    @apply m-0 text-lg font-bold leading-7;
+  }
+
+  &__desc {
+    @apply w-full;
+  }
+
+  /* --- web-component pieces --------------------------------------------- */
+  salla-apps-icons {
+    @apply block text-center;
+
+    .s-apps-icons-list {
+      @apply justify-center;
+    }
+  }
+
+  .s-payments-list-item {
+    @apply rounded-md;
+  }
+
+  .s-social-list {
+    @apply justify-center;
+  }
+
+  /* Master's footer social row: no circles, the icons themselves grow on hover. */
+  .s-contacts-icon,
+  .s-social-link a {
+    @apply border-none;
+
+    &:hover {
+      @apply opacity-100;
+    }
+  }
+
+  .s-contacts-icon svg {
+    @apply w-4 h-4;
+  }
+
+  .s-social-link a svg {
+    @apply w-5 h-5 transition duration-150;
+  }
+
+  .s-social-link a:hover svg {
+    @apply scale-110;
+  }
+
+  /* --- footer menu ------------------------------------------------------- */
   &__menu {
     @apply block;
 
@@ -47,7 +118,7 @@
       }
 
       .s-menu-footer-item {
-        @apply block text-[15px] leading-snug text-gray-600;
+        @apply block text-[15px] leading-snug;
         margin-bottom: 0.625rem;
 
         &:last-child {
@@ -62,7 +133,8 @@
       }
 
       .s-menu-footer-item {
-        @apply border-e border-gray-300 px-3 text-[15px] leading-none text-gray-600 mb-0;
+        @apply border-e px-3 text-[15px] leading-none mb-0;
+        border-color: color-mix(in srgb, currentColor 25%, transparent);
 
         &:first-child {
           @apply ps-0;
@@ -71,17 +143,43 @@
     }
   }
 
-  .s-payments-list-item {
-    @apply w-16;
+  /* --- language / currency trigger -------------------------------------- */
+  &__localization {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-base-300 bg-gray-200/30 px-3.5 py-2 text-sm font-medium text-gray-700 transition-colors;
+    opacity: 1;
+
+    &:hover {
+      @apply bg-gray-200/50;
+      opacity: 1;
+    }
+  }
+
+  /* --- bottom strip ------------------------------------------------------ */
+  &__bottom .copyright-text {
+    @apply text-xs md:text-sm text-base-200;
   }
 }
 
-body.footer-is-dark .store-footer .social-link {
-  @apply border-white/30 bg-transparent text-white;
+/* Light footer (`footer_is_dark` off → engine's `footer-is-light` body class). */
+body.footer-is-light .store-footer {
+  @apply bg-base-50 text-text-color;
 
-  &:hover:not(:disabled) {
-    @apply border-white bg-white text-primary;
+  .store-footer__inner {
+    @apply bg-base-50 border-b-base-200;
   }
+
+  .s-payments-list-item {
+    @apply border border-base-200;
+  }
+
+  .store-footer__localization {
+    @apply border-base-300;
+  }
+}
+
+/* Dark footer: master's `.btn--rounded-gray` gets the light border. */
+body.footer-is-dark .store-footer__localization {
+  @apply border-base-100;
 }
 
 /* Mobile: no page footer — its widgets live in the bottom bar's account sheet
@@ -100,34 +198,19 @@ body.footer-is-dark .store-footer .social-link {
   }
 }
 
-/* `footer_is_dark` darkens `.s-menu-footer-item`'s own border/text too -- the
-   one piece of dark-mode handling still theme-owned, since the two menu
-   variants above are. */
-body.footer-is-dark .store-footer {
-  &__menu--stacked .s-menu-footer-item {
-    @apply text-white;
-  }
-
-  &__menu--inline .s-menu-footer-item {
-    @apply border-white/10 text-white;
-  }
+/* The account sheet is always light, whatever the footer skin: its own cards
+   carry the surfaces. Put back the light colours master's light footer uses. */
+.store-footer--sheet .copyright-text {
+  @apply text-gray-700;
 }
 
-/* Footer language/currency trigger — master's `.btn--rounded-gray` shape. */
-.store-footer__localization {
-  @apply inline-flex items-center gap-1.5 rounded-md border border-base-300 bg-gray-200/30 px-3.5 py-2 text-sm font-medium text-gray-700 transition-colors;
-  opacity: 1;
-
-  &:hover {
-    @apply bg-gray-200/50;
-    opacity: 1;
-  }
+/* The page footer hides its social row below `lg` (master moves it under the
+   contacts there, and the page footer itself is hidden on phones). The account
+   sheet is the mobile footer, so it keeps the brand card's social row. */
+.store-footer--sheet .store-footer__social {
+  @apply block mt-0;
 }
 
-body.footer-is-dark .store-footer__localization {
-  @apply border-white/30 bg-transparent text-white;
-
-  &:hover {
-    @apply bg-white/10;
-  }
+body.footer-is-dark .store-footer--sheet .store-footer__localization {
+  @apply border-base-300;
 }

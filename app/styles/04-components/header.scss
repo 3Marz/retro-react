@@ -582,11 +582,27 @@
 }
 
 .site-nav-drawer__link {
-  @apply flex w-full items-center justify-between gap-3 py-3.5 text-start text-base font-medium text-gray-800 transition-colors hover:text-primary;
+  @apply flex w-full items-center justify-between gap-3 py-3.5 text-start text-base font-medium text-gray-800 transition-opacity hover:opacity-80;
 
-  /* The parent whose column is currently open — the visible trail. */
+  /* Underline the title itself: the row is a flex container, so a decoration on
+     the link wouldn't reach its (flex-item) label. The chevron sits outside the
+     span, so it is never underlined. */
+  span {
+    @include hover-underline;
+  }
+
+  &:hover span {
+    text-decoration-color: currentColor;
+  }
+
+  /* The parent whose column is currently open — the visible trail. The
+     underline lives on the label span (see above), so the chevron stays plain. */
   &.is-active {
-    @apply font-semibold text-primary underline decoration-1 underline-offset-4;
+    @apply font-semibold text-primary;
+  }
+
+  &.is-active span {
+    text-decoration-color: currentColor;
   }
 
   &.is-active .site-nav-drawer__chevron {
@@ -655,7 +671,15 @@
 }
 
 .site-nav-drawer__browse-all {
-  @apply block py-3 text-sm font-semibold text-primary transition-colors hover:opacity-80;
+  @include hover-underline;
+  @apply block py-3 text-sm font-semibold text-primary hover:opacity-80;
+  transition-property: opacity, text-decoration-color;
+  transition-duration: 150ms, 160ms;
+  transition-timing-function: ease;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 /* Sticky footer bar — language / currency triggers (markup: HeaderNav `NavFooter`).
@@ -679,7 +703,7 @@
 }
 
 .site-nav-drawer__loc {
-  @apply inline-flex items-center gap-1.5 text-sm font-medium text-gray-700 transition-colors hover:text-primary;
+  @apply inline-flex items-center gap-1.5 text-sm font-medium text-gray-700 transition-opacity hover:opacity-80;
 }
 
 .site-nav-drawer__loc-icon {
@@ -741,7 +765,15 @@
   }
 
   a {
-    @apply whitespace-nowrap text-gray-500 transition-colors hover:text-primary;
+    @include hover-underline;
+    @apply whitespace-nowrap text-gray-500 hover:opacity-80;
+    transition-property: opacity, text-decoration-color;
+    transition-duration: 150ms, 160ms;
+    transition-timing-function: ease;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
   }
 
   /* The divider is each item's inline-end border. Equal padding on both of its
@@ -784,7 +816,7 @@
 }
 
 .site-header__topnav-action {
-  @apply inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-gray-600 transition-colors hover:bg-gray-50 hover:text-primary;
+  @apply inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-gray-600 transition hover:bg-gray-50 hover:opacity-80;
 }
 
 .site-header__topnav-action + .site-header__topnav-action {
@@ -810,7 +842,7 @@
 }
 
 .site-header__topnav-contact {
-  @apply inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-gray-600 transition-colors hover:bg-gray-50 hover:text-primary;
+  @apply inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-gray-600 transition hover:bg-gray-50 hover:opacity-80;
 }
 
 .site-header__topnav-action-label {
@@ -929,7 +961,7 @@ body.topnav-is-dark .site-header__topnav {
     }
 
     .s-menu-root-level > a {
-      @apply inline-flex items-center gap-1 whitespace-nowrap rounded px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:text-primary;
+      @apply inline-flex items-center gap-1 whitespace-nowrap rounded px-3 py-2 text-sm font-medium text-gray-700 transition-opacity hover:opacity-80;
     }
 
     /* rows inside a panel — stacked */
@@ -942,7 +974,19 @@ body.topnav-is-dark .site-header__topnav {
     }
 
     .s-menu-sub-menu a {
-      @apply flex items-center justify-between gap-2 whitespace-nowrap rounded px-3 py-2 text-sm text-gray-700 transition-colors hover:bg-gray-50 hover:text-primary;
+      @apply flex items-center justify-between gap-2 whitespace-nowrap rounded px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-50 hover:opacity-80;
+    }
+
+    /* The labels are flex items, so underline the spans, not their link — the
+       submenu caret is an `a::after`, outside the span, and stays plain. */
+    .s-menu-root-level > a span,
+    .s-menu-sub-menu a span {
+      @include hover-underline;
+    }
+
+    .s-menu-root-level > a:hover span,
+    .s-menu-sub-menu a:hover span {
+      text-decoration-color: currentColor;
     }
 
     /* the panel — hidden until the parent item is hovered / focused */
@@ -964,13 +1008,11 @@ body.topnav-is-dark .site-header__topnav {
         visibility 0.18s;
     }
 
-    /* A first-level panel opens flush under the header row, so its top
-       corners are square; nested panels keep all four rounded (above). When
+    /* nested panels keep all four rounded (above). When
        it would cross the window's edge, HeaderMainMenu.tsx sets
        `--panel-shift` to move it back inside (`translate`, so it doesn't fight
        the open animation's `transform`). */
     .s-menu-root-level > .s-menu-sub-menu {
-      @apply rounded-t-none;
       translate: var(--panel-shift, 0) 0;
     }
 
@@ -1181,6 +1223,6 @@ body.topnav-is-dark .site-header__topnav {
   }
 
   .site-header__mainmenu .s-menu-root-level > a {
-    @apply text-white hover:text-primary;
+    @apply text-white;
   }
 }
