@@ -1008,10 +1008,10 @@ body.topnav-is-dark .site-header__topnav {
         visibility 0.18s;
     }
 
-    /* nested panels keep all four rounded (above). When
-       it would cross the window's edge, HeaderMainMenu.tsx sets
-       `--panel-shift` to move it back inside (`translate`, so it doesn't fight
-       the open animation's `transform`). */
+    /* A first-level panel opens flush under the header row, keeping its
+       rounded top corners. When it would cross the window's edge,
+       HeaderMainMenu.tsx sets `--panel-shift` to move it back inside
+       (`translate`, so it doesn't fight the open animation's `transform`). */
     .s-menu-root-level > .s-menu-sub-menu {
       translate: var(--panel-shift, 0) 0;
     }

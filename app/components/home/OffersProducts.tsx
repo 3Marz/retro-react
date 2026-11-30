@@ -1,13 +1,12 @@
 import { memo } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQueries } from '@tanstack/react-query';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { product } from '@salla.sa/twilight-theme-engine/api/product';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { ProductsListSkeleton } from '@salla.sa/twilight-components-react';
-import { SallaCountDown } from '@salla.sa/twilight-components-react/count-down';
 import { ScrollCarousel } from '../common';
-import { ProductCard } from '../product';
 import { firstId } from '../../lib/blockValue';
+import { DiscountProductCard } from './DiscountProductCard';
 
 interface Offer {
   title?: string;
@@ -27,13 +26,17 @@ export interface OffersProductsProps {
 /**
  * `offers-products` home block — one large promo card per offer.
  *
- * Replaces Twig's `<discount-product-card>` custom element with the theme's
- * {@link ProductCard} (horizontal) plus the shared {@link ScrollCarousel}, and
- * the engine's `SallaCountDown` for `discount_ends` instead of a hand-rolled
- * countdown. Products are fetched in one `source=selected` request and put back
- * in the merchant's offer order.
+ * Ported from Twig's `offers-products.twig` + `<discount-product-card>` custom
+ * element: each offer becomes {@link DiscountProductCard} (photo, name, price,
+ * discount countdown, add-to-cart + quick view) in the shared
+ * {@link ScrollCarousel}, with a peek of the neighbouring offers.
  *
- * Styling: `.offers-products__*` in `04-components/home-blocks.scss`.
+ * Products are fetched by detail id, as the Twig element did
+ * (`salla.product.api.fetchOptions`), because the detail payload is what
+ * carries `discount_ends` and `add_to_cart_label` for the card.
+ *
+ * Styling: `.discount-product-card` / `.offers-products__*` in
+ * `04-components/home-blocks.scss`.
  */
 export const OffersProducts = memo(function OffersProducts({ data }: OffersProductsProps) {
   const { t } = useTranslation();
@@ -44,21 +47,18 @@ export const OffersProducts = memo(function OffersProducts({ data }: OffersProdu
     .filter((entry): entry is { offer: Offer; id: number } => entry.id !== null);
   const ids = resolved.map((entry) => entry.id);
 
-  const { data: result, isPending } = useQuery({
-    ...product.queries.list({ source: 'selected', sourceValue: ids, perPage: ids.length }),
-    enabled: ids.length > 0,
+  const details = useQueries({
+    queries: ids.map((id) => product.queries.detail(String(id))),
   });
 
   if (!resolved.length) return null;
 
-  const byId = new Map<number, Product>(
-    (result?.items ?? []).map((item) => [Number(item.id), item])
-  );
   const items = resolved
-    .map((entry) => ({ ...entry, product: byId.get(entry.id) }))
-    .filter((entry): entry is { offer: Offer; id: number; product: Product } =>
-      Boolean(entry.product)
+    .map((entry, index) => ({ ...entry, product: details[index]?.data as Product | undefined }))
+    .filter(
+      (entry): entry is { offer: Offer; id: number; product: Product } => Boolean(entry.product)
     );
+  const isPending = details.some((query) => query.isPending);
 
   if (!isPending && !items.length) return null;
 
@@ -73,18 +73,10 @@ export const OffersProducts = memo(function OffersProducts({ data }: OffersProdu
         >
           {items.map(({ offer, product: item }) => (
             <div key={item.id} className="offers-products__slide">
-              {offer.title && <h2 className="offers-products__title">{offer.title}</h2>}
-              <ProductCard product={item} layout="horizontal" />
-              {item.discount_ends && (
-                <div className="offers-products__countdown">
-                  <SallaCountDown
-                    date={item.discount_ends}
-                    size="sm"
-                    boxed={false}
-                    labeled
-                  />
-                </div>
+              {offer.title && (
+                <h2 className="offers-products__title md:hidden">{offer.title}</h2>
               )}
+              <DiscountProductCard product={item} offerTitle={offer.title} />
             </div>
           ))}
         </ScrollCarousel>

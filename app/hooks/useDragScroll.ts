@@ -5,6 +5,7 @@ import type {
   PointerEvent as ReactPointerEvent,
   RefObject,
 } from 'react';
+import { cancelSmoothScroll } from '../lib/smoothScroll';
 
 const DRAG_THRESHOLD = 3;
 
@@ -33,7 +34,10 @@ export function useDragScroll(ref: RefObject<HTMLDivElement | null>) {
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     const el = ref.current;
-    if (!el || event.pointerType === 'touch' || event.button !== 0) return;
+    if (!el) return;
+    // A drag takes over from a running arrow step.
+    cancelSmoothScroll(el);
+    if (event.pointerType === 'touch' || event.button !== 0) return;
     state.current = {
       active: true,
       startX: event.clientX,

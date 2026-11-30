@@ -7,6 +7,14 @@ vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
   useTranslation: () => ({ t: (_k: string, fb?: string) => fb ?? _k }),
 }));
 
+// The carousel's own tween is covered by the helper's tests; here the arrows
+// only need to say where they scroll.
+vi.mock('../../../app/lib/smoothScroll', () => ({
+  smoothScrollTo: (el: HTMLElement, left: number) => el.scrollTo({ left, behavior: 'smooth' }),
+  smoothScrollBy: (el: HTMLElement, delta: number) => el.scrollBy({ left: delta, behavior: 'smooth' }),
+  cancelSmoothScroll: () => {},
+}));
+
 const measured = ['scrollWidth', 'clientWidth', 'scrollLeft', 'offsetWidth'] as const;
 
 /** Every element measures as a row of this shape: slides 100 wide and no gap in jsdom. */
@@ -40,7 +48,7 @@ function carousel(count = 8, heading?: React.ReactNode) {
   );
 }
 
-/** Renders a row partway along in `dir` and returns the `left` each arrow scrolls by. */
+/** Renders a row partway along in `dir` and returns the options each arrow scrolls with. */
 function arrowScroll(dir: 'ltr' | 'rtl') {
   document.documentElement.dir = dir;
   document.documentElement.style.direction = dir;
@@ -50,7 +58,7 @@ function arrowScroll(dir: 'ltr' | 'rtl') {
   const { getByLabelText } = carousel();
   fireEvent.click(getByLabelText('Previous'));
   fireEvent.click(getByLabelText('Next'));
-  return scrollBy.mock.calls.map(([options]) => (options as ScrollToOptions).left);
+  return scrollBy.mock.calls.map(([options]) => options as ScrollToOptions);
 }
 
 describe('slidesPerPage', () => {
@@ -65,12 +73,20 @@ describe('slidesPerPage', () => {
 });
 
 describe('ScrollCarousel arrows', () => {
-  it('page back then forward in LTR (towards smaller, then larger scrollLeft)', () => {
-    expect(arrowScroll('ltr')).toEqual([-400, 400]);
+  it('step back then forward one slide in LTR (towards smaller, then larger scrollLeft)', () => {
+    expect(arrowScroll('ltr').map((options) => options.left)).toEqual([-100, 100]);
   });
 
-  it('page back then forward in RTL (towards larger, then smaller scrollLeft)', () => {
-    expect(arrowScroll('rtl')).toEqual([400, -400]);
+  it('step back then forward one slide in RTL (towards larger, then smaller scrollLeft)', () => {
+    expect(arrowScroll('rtl').map((options) => options.left)).toEqual([100, -100]);
+  });
+
+  it('scroll each step smoothly, not by a whole page', () => {
+    const calls = arrowScroll('ltr');
+
+    expect(calls.map((options) => options.behavior)).toEqual(['smooth', 'smooth']);
+    // Four slides fit the 400px row; one step is still a single 100px slide.
+    expect(calls.map((options) => options.left)).toEqual([-100, 100]);
   });
 
   it('are disabled at each end of the row', () => {

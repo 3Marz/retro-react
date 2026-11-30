@@ -669,7 +669,7 @@
   &__track {
     @apply relative flex overflow-x-auto cursor-grab;
     gap: var(--stage-gap);
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
     overscroll-behavior-x: contain;
 
     &.is-dragging {
@@ -775,7 +775,6 @@
   flex: 0 0 var(--stage-w);
   aspect-ratio: var(--stage-ratio);
   scroll-snap-align: center;
-  scroll-snap-stop: always;
   /* The neighbours step back. Every copy of the current banner carries
      `is-current`, so the jump between copies changes nothing on screen. */
   opacity: 0.45;
@@ -1337,7 +1336,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
     padding-inline: 10px;
     scroll-padding-inline: 10px;
     padding-block-end: 0.25rem;
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
     overscroll-behavior-x: contain;
 
     @media (min-width: 768px) {
@@ -1853,21 +1852,101 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   }
 }
 
-/* `offers-products` — one wide promo card per slide. Twig's custom element
-   showed a single card per view; keep that, with a peek on phones. */
+/* `offers-products` — master's discount card: one wide offer per view with a
+   peek of the neighbours, centred. Markup: `OffersProducts` +
+   `DiscountProductCard`. */
 .offers-products__slide {
-  flex: 0 0 88%;
-  scroll-snap-align: start;
+  @apply flex flex-col gap-4;
+  flex: 0 0 80%;
+  scroll-snap-align: center;
 
-  @media (min-width: 768px) {
-    flex-basis: 92%;
+  /* Centre the first/last card in the row, as master's centred slider does. */
+  &:first-child {
+    margin-inline-start: 10%;
+  }
+
+  &:last-child {
+    margin-inline-end: 10%;
   }
 }
 
+/* Phones show the title above the card; from `md` it moves inside the panel. */
 .offers-products__title {
-  @apply text-lg text-center underline underline-offset-8 md:text-xl font-bold mb-4;
+  @apply text-lg text-center underline underline-offset-8 font-bold;
 }
 
-.offers-products__countdown {
-  @apply mt-4 flex justify-center;
+/* Side arrows, outside the card, as master's fullwidth slider. */
+.s-block--offers-products {
+  .scroll-carousel {
+    @apply relative;
+  }
+
+  .scroll-carousel__foot {
+    @apply absolute inset-x-0 top-1/2 z-[2] m-0 -translate-y-1/2 pointer-events-none;
+  }
+
+  .scroll-carousel__nav {
+    @apply w-full justify-between pointer-events-none;
+  }
+
+  .scroll-carousel__count {
+    @apply hidden;
+  }
+
+  .scroll-carousel__nav button {
+    @apply pointer-events-auto h-12 w-12 shrink-0 rounded-full border-0 bg-white text-gray-800 shadow-md;
+
+    &:hover:not(:disabled) {
+      @apply bg-white text-primary;
+    }
+  }
+}
+
+/* The offer card itself (master's `<discount-product-card>` markup). */
+.discount-product-card {
+  &__image {
+    img {
+      @apply h-full w-full object-cover;
+    }
+  }
+
+  /* Master's offer price: the sale figure in the text colour, the old price
+     muted and struck through (the theme's card price is red). */
+  &__price {
+    @apply flex items-center gap-1 text-lg whitespace-nowrap;
+    color: inherit;
+
+    b {
+      @apply font-bold;
+    }
+
+    span {
+      @apply text-sm opacity-60 line-through;
+    }
+  }
+
+  &__starting {
+    text-decoration-line: none;
+  }
+
+  &__name {
+    @apply text-text-color;
+  }
+
+  &__actions {
+    @apply flex gap-1 w-5/6;
+
+    salla-add-product-button,
+    .discount-product-card__add {
+      @apply flex-1 min-w-0;
+    }
+  }
+
+  &__quick-view.s-button-icon {
+    @apply h-10 w-10 min-w-0 shrink-0 m-0 rounded-full border-primary bg-transparent text-primary;
+
+    &:hover:not(:disabled) {
+      @apply bg-primary text-primary-reverse;
+    }
+  }
 }

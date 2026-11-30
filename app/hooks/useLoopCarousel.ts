@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { useDragScroll } from './useDragScroll';
 import { useMotionAllowed } from './useMotionAllowed';
+import { smoothScrollTo } from '../lib/smoothScroll';
 
 /** How long the row must be still before it may jump back to the middle copies. */
 const SETTLE_MS = 140;
@@ -99,12 +100,10 @@ export function useLoopCarousel(count: number) {
     const el = track.current;
     if (!el) return;
     target.current = index;
-    // Always animated: this is direct navigation (arrows, dots, a neighbour
-    // banner), and every other row on the site slides — the shared
-    // `ScrollCarousel` and the Swiper rows. Gating this on reduced motion made
-    // the photos slider the one that jumped. Reduced motion still stops
+    // Always a stepped tween: native smooth scrolling jumps in some webviews
+    // and under the OS reduced-motion setting. Reduced motion still stops
     // autoplay and videos.
-    el.scrollTo({ left: centreOf(el, index), behavior: 'smooth' });
+    smoothScrollTo(el, centreOf(el, index));
   };
 
   /** One slide forward (`1`) or back (`-1`), whichever way the row reads. */

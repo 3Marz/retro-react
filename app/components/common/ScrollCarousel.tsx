@@ -5,6 +5,7 @@ import { ArrowLeftIcon, ArrowRightIcon } from '../icons';
 import { useDragScroll } from '../../hooks/useDragScroll';
 import { useMotionAllowed } from '../../hooks/useMotionAllowed';
 import { forwardSign } from '../../lib/scrollDirection';
+import { smoothScrollBy, smoothScrollTo } from '../../lib/smoothScroll';
 import { CarouselDots } from './CarouselDots';
 
 export interface ScrollCarouselProps {
@@ -109,14 +110,15 @@ export function ScrollCarousel({
     return () => observer.disconnect();
   }, [sync, children]);
 
-  /** A page forward (`1`) or back (`-1`), whichever way the row reads. */
-  const page = (dir: 1 | -1) => {
+  /** One slide forward (`1`) or back (`-1`), whichever way the row reads. */
+  const step = (dir: 1 | -1) => {
     const el = track.current;
     if (!el) return;
-    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-    const step = slideStep(el);
-    const distance = slidesPerPage(el.clientWidth, gap, step) * step;
-    el.scrollBy({ left: dir * forwardSign(el) * distance, behavior: 'smooth' });
+    // Move a single slide, as the brutalista carousel does: jumping a whole
+    // page skipped several slides at once and felt rigid. `smoothScrollBy`
+    // tweens it (native `behavior: 'smooth'` jumps in some webviews/reduced
+    // motion), and the track's proximity snap settles on the slide edge.
+    smoothScrollBy(el, dir * forwardSign(el) * slideStep(el));
   };
 
   // Autoplay waits while the visitor hovers, focuses or has just touched the row.
@@ -137,10 +139,10 @@ export function ScrollCarousel({
       const max = el.scrollWidth - el.clientWidth;
       if (max <= 0) return;
       if (Math.abs(el.scrollLeft) >= max - 2) {
-        el.scrollTo({ left: 0, behavior: 'smooth' });
+        smoothScrollTo(el, 0);
         return;
       }
-      el.scrollBy({ left: forwardSign(el) * slideStep(el), behavior: 'smooth' });
+      smoothScrollBy(el, forwardSign(el) * slideStep(el));
     }, AUTO_PLAY_INTERVAL_MS);
     return () => window.clearInterval(timer);
   }, [playing]);
@@ -157,7 +159,7 @@ export function ScrollCarousel({
         type="button"
         aria-label={prevLabel}
         disabled={rail?.atStart ?? true}
-        onClick={() => page(-1)}
+        onClick={() => step(-1)}
       >
         <ArrowRightIcon aria-hidden="true" />
       </button>
@@ -165,7 +167,7 @@ export function ScrollCarousel({
         type="button"
         aria-label={nextLabel}
         disabled={rail?.atEnd ?? false}
-        onClick={() => page(1)}
+        onClick={() => step(1)}
       >
         <ArrowLeftIcon aria-hidden="true" />
       </button>

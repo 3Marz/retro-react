@@ -13,6 +13,12 @@ vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
   useTranslation: () => ({ t: (_k: string, fb?: string) => fb ?? _k }),
 }));
 
+vi.mock('../../../app/lib/smoothScroll', () => ({
+  smoothScrollTo: (el: HTMLElement, left: number) => el.scrollTo({ left, behavior: 'smooth' }),
+  smoothScrollBy: (el: HTMLElement, delta: number) => el.scrollBy({ left: delta, behavior: 'smooth' }),
+  cancelSmoothScroll: () => {},
+}));
+
 vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
   Link: ({ to, children, className }: { to: string; children?: unknown; className?: string }) => (
     <a href={to} className={className}>

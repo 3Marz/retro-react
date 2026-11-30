@@ -1,5 +1,6 @@
 import type { RefObject } from 'react';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
+import { smoothScrollTo } from '../../lib/smoothScroll';
 
 export interface CarouselDotsProps {
   /** The horizontally scrolling track the dots page through. */
@@ -34,7 +35,7 @@ export function CarouselDots({ track, visible, progress }: CarouselDotsProps) {
     const max = el.scrollWidth - el.clientWidth;
     // Forward is towards negative scrollLeft in RTL.
     const forward = getComputedStyle(el).direction === 'rtl' ? -1 : 1;
-    el.scrollTo({ left: forward * (page / (pages - 1)) * max, behavior: 'smooth' });
+    smoothScrollTo(el, forward * (page / (pages - 1)) * max);
   };
 
   return (
