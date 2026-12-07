@@ -116,17 +116,17 @@ describe('ThemeLayout product card image ratio', () => {
 
   const wrapper = (container: HTMLElement) => container.querySelector('.app-inner')!;
 
-  it('takes each shape the merchant setting offers', () => {
+  it('takes each shape the merchant setting offers, square by default', () => {
     const setting = manifest.settings.find((item) => item.id === 'product_card_img_ratio') as {
       options: { value: string }[];
       selected: { value: string }[];
     };
-    expect(setting.selected[0].value).toBe('auto');
+    expect(setting.selected[0].value).toBe('square');
     expect(setting.options.map((option) => option.value)).toEqual([
-      'auto',
       'square',
       'landscape',
       'portrait',
+      'auto',
     ]);
 
     for (const { value } of setting.options) {
@@ -144,11 +144,11 @@ describe('ThemeLayout product card image ratio', () => {
     expect(wrapper(container).classList.contains('product-card-img--portrait')).toBe(true);
   });
 
-  it('is auto, the old Twig card, when the setting is missing or unknown', () => {
+  it('is square when the setting is missing or unknown', () => {
     for (const settings of [{}, { product_card_img_ratio: 'round' }]) {
       theme.settings = settings;
       const { container, unmount } = render(<ThemeLayout />);
-      expect(wrapper(container).classList.contains('product-card-img--auto')).toBe(true);
+      expect(wrapper(container).classList.contains('product-card-img--square')).toBe(true);
       unmount();
     }
   });

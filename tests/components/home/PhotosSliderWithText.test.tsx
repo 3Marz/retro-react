@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { act, render, fireEvent } from '@testing-library/react';
 import { PhotosSliderWithText } from '../../../app/components/home/PhotosSliderWithText';
+import { configureSlider, resetSlider, sliderApi } from '../../stubs/salla-slider';
 
 // The common barrel loads every module in the folder; load only the carousel.
 vi.mock('../../../app/components/common', async () => ({
@@ -9,14 +10,13 @@ vi.mock('../../../app/components/common', async () => ({
   )).ScrollCarousel,
 }));
 
-vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
-  useTranslation: () => ({ t: (_k: string, fb?: string) => fb ?? _k }),
+vi.mock('@salla.sa/twilight-components-react/slider', async () => ({
+  SallaSlider: (await import('../../stubs/salla-slider')).MockSallaSlider,
+  SallaSliderCore: (await import('../../stubs/salla-slider')).MockSallaSlider,
 }));
 
-vi.mock('../../../app/lib/smoothScroll', () => ({
-  smoothScrollTo: (el: HTMLElement, left: number) => el.scrollTo({ left, behavior: 'smooth' }),
-  smoothScrollBy: (el: HTMLElement, delta: number) => el.scrollBy({ left: delta, behavior: 'smooth' }),
-  cancelSmoothScroll: () => {},
+vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
+  useTranslation: () => ({ t: (_k: string, fb?: string) => fb ?? _k }),
 }));
 
 vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
@@ -31,8 +31,8 @@ vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
 }));
 
 beforeEach(() => {
-  Element.prototype.scrollBy = vi.fn();
-  Element.prototype.scrollTo = vi.fn();
+  resetSlider();
+  configureSlider({ total: 2, perView: 1, beginning: false, end: false });
 });
 
 afterEach(() => {
@@ -89,17 +89,13 @@ describe('PhotosSliderWithText', () => {
     expect(container.querySelector('.s-text-photos-slider__overlay')).toBeNull();
   });
 
-  it('scrolls on the arrows, which sit under a row with no title', () => {
-    Object.defineProperty(HTMLElement.prototype, 'scrollWidth', { configurable: true, value: 800 });
-    Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, value: 400 });
+  it('steps the slider on the arrows, which sit under a row with no title', () => {
     const { container, getByLabelText } = render(<PhotosSliderWithText data={{ slides }} />);
     expect(container.querySelector('.scroll-carousel__foot')?.contains(getByLabelText('Next'))).toBe(
       true
     );
     fireEvent.click(getByLabelText('Next'));
-    expect(Element.prototype.scrollBy).toHaveBeenCalled();
-    delete (HTMLElement.prototype as unknown as Record<string, unknown>).scrollWidth;
-    delete (HTMLElement.prototype as unknown as Record<string, unknown>).clientWidth;
+    expect(sliderApi.slideNext).toHaveBeenCalled();
   });
 
   it('auto scrolls unless switched off, and waits while hovered', () => {
@@ -108,27 +104,23 @@ describe('PhotosSliderWithText', () => {
     vi.spyOn(window, 'matchMedia').mockImplementation(
       (query) => ({ matches: false, media: query }) as MediaQueryList
     );
-    const scrollable = (track: HTMLElement) => {
-      Object.defineProperty(track, 'scrollWidth', { value: 2000, configurable: true });
-      Object.defineProperty(track, 'clientWidth', { value: 1000, configurable: true });
-    };
 
     const off = render(<PhotosSliderWithText data={{ slides, auto_play: false }} />);
-    scrollable(off.container.querySelector('.scroll-carousel__track') as HTMLElement);
     act(() => vi.advanceTimersByTime(6000));
-    expect(Element.prototype.scrollBy).not.toHaveBeenCalled();
+    expect(sliderApi.slideNext).not.toHaveBeenCalled();
     off.unmount();
 
+    sliderApi.slideNext.mockClear();
+
     const { container } = render(<PhotosSliderWithText data={{ slides }} />);
-    scrollable(container.querySelector('.scroll-carousel__track') as HTMLElement);
     const carousel = container.querySelector('.scroll-carousel') as HTMLElement;
     fireEvent.mouseEnter(carousel);
     act(() => vi.advanceTimersByTime(6000));
-    expect(Element.prototype.scrollBy).not.toHaveBeenCalled();
+    expect(sliderApi.slideNext).not.toHaveBeenCalled();
 
     fireEvent.mouseLeave(carousel);
     act(() => vi.advanceTimersByTime(5000));
-    expect(Element.prototype.scrollBy).toHaveBeenCalledTimes(1);
+    expect(sliderApi.slideNext).toHaveBeenCalledTimes(1);
   });
 
   it('stops auto scrolling when the visitor turns on reduced motion mid-visit', () => {
@@ -147,16 +139,13 @@ describe('PhotosSliderWithText', () => {
         }) as unknown as MediaQueryList
     );
 
-    const { container } = render(<PhotosSliderWithText data={{ slides }} />);
-    const track = container.querySelector('.scroll-carousel__track') as HTMLElement;
-    Object.defineProperty(track, 'scrollWidth', { value: 2000, configurable: true });
-    Object.defineProperty(track, 'clientWidth', { value: 1000, configurable: true });
+    render(<PhotosSliderWithText data={{ slides }} />);
     act(() => vi.advanceTimersByTime(5000));
-    expect(Element.prototype.scrollBy).toHaveBeenCalledTimes(1);
+    expect(sliderApi.slideNext).toHaveBeenCalledTimes(1);
 
     reduce = true;
     act(() => listeners.forEach((listener) => listener()));
     act(() => vi.advanceTimersByTime(15000));
-    expect(Element.prototype.scrollBy).toHaveBeenCalledTimes(1);
+    expect(sliderApi.slideNext).toHaveBeenCalledTimes(1);
   });
 });

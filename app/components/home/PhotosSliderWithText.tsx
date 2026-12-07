@@ -21,10 +21,12 @@ function SlideCard({
   slide,
   index,
   motionAllowed,
+  className = '',
 }: {
   slide: SliderBanner;
   index: number;
   motionAllowed: boolean;
+  className?: string;
 }) {
   const button = slide.btnname?.trim();
   const content = (
@@ -56,12 +58,19 @@ function SlideCard({
   // Without a button, a link makes the whole card clickable (no link inside a link).
   if (!button && slide.url) {
     return (
-      <Link to={slide.url} className="s-text-photos-slider__slide">
+      <Link
+        to={slide.url}
+        className={['s-text-photos-slider__slide', className].filter(Boolean).join(' ')}
+      >
         {content}
       </Link>
     );
   }
-  return <div className="s-text-photos-slider__slide">{content}</div>;
+  return (
+    <div className={['s-text-photos-slider__slide', className].filter(Boolean).join(' ')}>
+      {content}
+    </div>
+  );
 }
 
 /**

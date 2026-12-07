@@ -107,4 +107,22 @@ describe('DiscountProductCard', () => {
     expect(title?.className).toContain('hidden');
     expect(title?.className).toContain('md:block');
   });
+
+  it('leaves the offer photo ratio to the theme setting', () => {
+    const { container } = render(<DiscountProductCard product={product} />);
+    const image = container.querySelector('.discount-product-card__image') as HTMLElement;
+
+    // Height follows the panel; the ratio (and so the width) comes from CSS.
+    expect(image.className).toContain('md:h-96');
+    expect(image.className).not.toContain('aspect-square');
+    expect(image.className).not.toContain('md:w-96');
+  });
+
+  it('reads the detail endpoint’s Unix-seconds discount end for the countdown', () => {
+    const numericEnd = { ...product, discount_ends: 1883768400 } as unknown as Product;
+    const { getByTestId } = render(<DiscountProductCard product={numericEnd} />);
+
+    // 1883768400 = 2029-09-11 00:00:00 KSA (UTC+3).
+    expect(getByTestId('countdown').getAttribute('data-date')).toBe('2029-09-11 00:00:00');
+  });
 });

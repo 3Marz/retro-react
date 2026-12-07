@@ -1,40 +1,28 @@
 import React from 'react';
-import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, fireEvent, cleanup } from '@testing-library/react';
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
+import { render, fireEvent, cleanup, waitFor } from '@testing-library/react';
 import { ScrollCarousel, slidesPerPage } from '../../../app/components/common/ScrollCarousel';
+import {
+  configureSlider,
+  resetSlider,
+  sliderApi,
+} from '../../stubs/salla-slider';
+
+vi.mock('@salla.sa/twilight-components-react/slider', async () => ({
+  SallaSlider: (await import('../../stubs/salla-slider')).MockSallaSlider,
+  SallaSliderCore: (await import('../../stubs/salla-slider')).MockSallaSlider,
+}));
 
 vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
   useTranslation: () => ({ t: (_k: string, fb?: string) => fb ?? _k }),
 }));
 
-// The carousel's own tween is covered by the helper's tests; here the arrows
-// only need to say where they scroll.
-vi.mock('../../../app/lib/smoothScroll', () => ({
-  smoothScrollTo: (el: HTMLElement, left: number) => el.scrollTo({ left, behavior: 'smooth' }),
-  smoothScrollBy: (el: HTMLElement, delta: number) => el.scrollBy({ left: delta, behavior: 'smooth' }),
-  cancelSmoothScroll: () => {},
-}));
-
-const measured = ['scrollWidth', 'clientWidth', 'scrollLeft', 'offsetWidth'] as const;
-
-/** Every element measures as a row of this shape: slides 100 wide and no gap in jsdom. */
-function layout(sizes: { scrollWidth: number; clientWidth: number; scrollLeft?: number }) {
-  const values = { offsetWidth: 100, scrollLeft: 0, ...sizes };
-  for (const key of measured) {
-    Object.defineProperty(HTMLElement.prototype, key, {
-      configurable: true,
-      get: () => values[key],
-      set: () => {},
-    });
-  }
-}
+beforeEach(() => {
+  resetSlider();
+});
 
 afterEach(() => {
   cleanup();
-  for (const key of measured) delete (HTMLElement.prototype as unknown as Record<string, unknown>)[key];
-  document.documentElement.dir = '';
-  document.documentElement.style.direction = '';
-  vi.restoreAllMocks();
 });
 
 const slides = (count: number) =>
@@ -48,18 +36,7 @@ function carousel(count = 8, heading?: React.ReactNode) {
   );
 }
 
-/** Renders a row partway along in `dir` and returns the options each arrow scrolls with. */
-function arrowScroll(dir: 'ltr' | 'rtl') {
-  document.documentElement.dir = dir;
-  document.documentElement.style.direction = dir;
-  layout({ scrollWidth: 800, clientWidth: 400, scrollLeft: dir === 'rtl' ? -200 : 200 });
-  const scrollBy = vi.fn();
-  Element.prototype.scrollBy = scrollBy as unknown as typeof Element.prototype.scrollBy;
-  const { getByLabelText } = carousel();
-  fireEvent.click(getByLabelText('Previous'));
-  fireEvent.click(getByLabelText('Next'));
-  return scrollBy.mock.calls.map(([options]) => options as ScrollToOptions);
-}
+const disabled = (el: HTMLElement | null) => (el as HTMLButtonElement | null)?.disabled;
 
 describe('slidesPerPage', () => {
   it('counts the slides that fit whole, gap included', () => {
@@ -72,105 +49,101 @@ describe('slidesPerPage', () => {
   });
 });
 
-describe('ScrollCarousel arrows', () => {
-  it('step back then forward one slide in LTR (towards smaller, then larger scrollLeft)', () => {
-    expect(arrowScroll('ltr').map((options) => options.left)).toEqual([-100, 100]);
+describe('ScrollCarousel on the SDK SallaSlider', () => {
+  it('gives the SDK slider each child as a swiper slide', () => {
+    configureSlider({ total: 8, perView: 4 });
+    const { container } = carousel(3);
+
+    const slider = container.querySelector('[data-testid="salla-slider"]');
+    expect(slider?.getAttribute('data-type')).toBe('carousel');
+    expect(container.querySelectorAll('.swiper-slide')).toHaveLength(3);
+    expect(container.querySelector('[slot="items"]')?.children).toHaveLength(3);
   });
 
-  it('step back then forward one slide in RTL (towards larger, then smaller scrollLeft)', () => {
-    expect(arrowScroll('rtl').map((options) => options.left)).toEqual([100, -100]);
+  it('steps one slide with the arrows', async () => {
+    configureSlider({ total: 8, perView: 4, beginning: false, end: false });
+    const { getByLabelText } = carousel(8);
+    await waitFor(() => expect(disabled(getByLabelText('Previous'))).toBe(false));
+
+    fireEvent.click(getByLabelText('Next'));
+    fireEvent.click(getByLabelText('Previous'));
+
+    expect(sliderApi.slideNext).toHaveBeenCalledTimes(1);
+    expect(sliderApi.slidePrev).toHaveBeenCalledTimes(1);
   });
 
-  it('scroll each step smoothly, not by a whole page', () => {
-    const calls = arrowScroll('ltr');
-
-    expect(calls.map((options) => options.behavior)).toEqual(['smooth', 'smooth']);
-    // Four slides fit the 400px row; one step is still a single 100px slide.
-    expect(calls.map((options) => options.left)).toEqual([-100, 100]);
-  });
-
-  it('are disabled at each end of the row', () => {
-    layout({ scrollWidth: 800, clientWidth: 400, scrollLeft: 0 });
+  it('disables each arrow at its end of the row', async () => {
+    configureSlider({ total: 8, perView: 4, beginning: true, end: false });
     const start = carousel();
-    expect((start.getByLabelText('Previous') as HTMLButtonElement).disabled).toBe(true);
-    expect((start.getByLabelText('Next') as HTMLButtonElement).disabled).toBe(false);
+    await waitFor(() => expect(disabled(start.getByLabelText('Previous'))).toBe(true));
+    expect(disabled(start.getByLabelText('Next'))).toBe(false);
     start.unmount();
 
-    layout({ scrollWidth: 800, clientWidth: 400, scrollLeft: 400 });
+    configureSlider({ total: 8, perView: 4, beginning: false, end: true });
     const end = carousel();
-    expect((end.getByLabelText('Previous') as HTMLButtonElement).disabled).toBe(false);
-    expect((end.getByLabelText('Next') as HTMLButtonElement).disabled).toBe(true);
+    await waitFor(() => expect(disabled(end.getByLabelText('Next'))).toBe(true));
+    expect(disabled(end.getByLabelText('Previous'))).toBe(false);
   });
 
-  it('do not exist when every slide fits', () => {
-    layout({ scrollWidth: 400, clientWidth: 400 });
+  it('has no controls when every slide fits', async () => {
+    configureSlider({ total: 3, perView: 3 });
     const { queryByLabelText, container } = carousel(3);
-    expect(queryByLabelText('Next')).toBeNull();
+
+    await waitFor(() => expect(queryByLabelText('Next')).toBeNull());
     expect(container.querySelector('.scroll-carousel__nav')).toBeNull();
   });
-});
 
-describe('ScrollCarousel count', () => {
-  it('names the slides in view and how many there are', () => {
-    layout({ scrollWidth: 800, clientWidth: 400 });
-    const { container } = carousel();
-    expect(container.querySelector('.scroll-carousel__count')?.textContent).toBe('1–4 of 8');
+  it('shows the arrows without a slide count', async () => {
+    configureSlider({ total: 8, perView: 4, active: 0 });
+    const { container, getByLabelText } = carousel(8);
+
+    await waitFor(() => expect(container.querySelector('.scroll-carousel__nav')).toBeTruthy());
+    expect(getByLabelText('Next')).toBeTruthy();
+    expect(container.querySelector('.scroll-carousel__count')).toBeNull();
   });
 
-  it('follows the scroll position, and the last page ends on the last slide', () => {
-    layout({ scrollWidth: 800, clientWidth: 400, scrollLeft: -400 });
-    const { container } = carousel();
-    expect(container.querySelector('.scroll-carousel__count')?.textContent).toBe('5–8 of 8');
+  it('pages the phone dots through the slider', async () => {
+    configureSlider({ total: 8, perView: 4, active: 0 });
+    const { container } = carousel(8);
+
+    await waitFor(() =>
+      expect(container.querySelectorAll('.carousel-dots__dot')).toHaveLength(2)
+    );
+    fireEvent.click(container.querySelectorAll('.carousel-dots__dot')[1]);
+
+    expect(sliderApi.slideTo).toHaveBeenCalledWith(4);
   });
 
-  it('names one slide on its own when only one fits', () => {
-    layout({ scrollWidth: 800, clientWidth: 100 });
-    const { container } = carousel();
-    expect(container.querySelector('.scroll-carousel__count')?.textContent).toBe('1 of 8');
-  });
-});
-
-describe('ScrollCarousel layout', () => {
-  it('puts the arrows on the title line when there is a heading', () => {
-    layout({ scrollWidth: 800, clientWidth: 400 });
+  it('puts the arrows on the title line when there is a heading', async () => {
+    configureSlider({ total: 8, perView: 4 });
     const { container, getByText } = carousel(8, <h2>Title</h2>);
     const head = container.querySelector('.scroll-carousel__head') as HTMLElement;
+
+    await waitFor(() => expect(container.querySelector('.scroll-carousel__nav')).toBeTruthy());
     expect(head.contains(getByText('Title'))).toBe(true);
-    expect(head.querySelector('.scroll-carousel__nav')).toBeTruthy();
     expect(container.querySelector('.scroll-carousel__foot')).toBeNull();
   });
 
-  it('puts the arrows under the row without one', () => {
-    layout({ scrollWidth: 800, clientWidth: 400 });
+  it('puts the arrows under the row without a heading', async () => {
+    configureSlider({ total: 8, perView: 4 });
     const { container } = carousel();
+
+    await waitFor(() =>
+      expect(container.querySelector('.scroll-carousel__foot .scroll-carousel__nav')).toBeTruthy()
+    );
     expect(container.querySelector('.scroll-carousel__head')).toBeNull();
-    expect(container.querySelector('.scroll-carousel__foot .scroll-carousel__nav')).toBeTruthy();
   });
 
-  it('has no progress bar', () => {
-    layout({ scrollWidth: 800, clientWidth: 400 });
-    const { container } = carousel();
-    expect(container.querySelector('[class*="progress"]')).toBeNull();
-  });
+  it('can hide its own arrows and dots', () => {
+    configureSlider({ total: 8, perView: 4 });
+    const { container, queryByLabelText } = render(
+      <ScrollCarousel prevLabel="Previous" nextLabel="Next" showControls={false}>
+        {slides(8)}
+      </ScrollCarousel>
+    );
 
-  it('keeps the title in place but hides the arrows until the row is measured', () => {
-    const observers: unknown[] = [];
-    vi.stubGlobal(
-      'ResizeObserver',
-      class {
-        constructor(callback: unknown) {
-          observers.push(callback);
-        }
-        observe() {}
-        disconnect() {}
-      }
-    );
-    layout({ scrollWidth: 800, clientWidth: 400 });
-    const { container } = carousel(8, <h2>Title</h2>);
-    expect(observers).toHaveLength(1);
-    expect(container.querySelector('.scroll-carousel__nav')?.classList.contains('invisible')).toBe(
-      true
-    );
-    vi.unstubAllGlobals();
+    expect(queryByLabelText('Next')).toBeNull();
+    expect(container.querySelector('.scroll-carousel__nav')).toBeNull();
+    expect(container.querySelector('.carousel-dots')).toBeNull();
   });
 });

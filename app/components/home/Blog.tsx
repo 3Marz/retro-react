@@ -33,7 +33,13 @@ export interface BlogProps {
 // doesn't declare them.
 const IMAGE_LINK_PROPS = { tabIndex: -1, 'aria-hidden': true } as const;
 
-function ArticleCard({ article }: { article: BlogArticleData }) {
+function ArticleCard({
+  article,
+  className = '',
+}: {
+  article: BlogArticleData;
+  className?: string;
+}) {
   const { format } = useDate();
   const author = blogArticleAuthor(article);
   const excerpt = blogArticleExcerpt(article);
@@ -46,7 +52,7 @@ function ArticleCard({ article }: { article: BlogArticleData }) {
   const url = article.url || '#';
 
   return (
-    <article className="s-blog-card">
+    <article className={['s-blog-card', className].filter(Boolean).join(' ')}>
       <Link to={url} className="s-blog-card__image" {...IMAGE_LINK_PROPS}>
         {article.image && (
           <Image

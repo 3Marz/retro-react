@@ -1,16 +1,22 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
-import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import type { ReactElement, ReactNode } from 'react';
+import { SallaSliderCore as SallaSlider } from '@salla.sa/twilight-components-react/slider';
 import { ArrowLeftIcon, ArrowRightIcon } from '../icons';
-import { useDragScroll } from '../../hooks/useDragScroll';
 import { useMotionAllowed } from '../../hooks/useMotionAllowed';
-import { forwardSign } from '../../lib/scrollDirection';
-import { smoothScrollBy, smoothScrollTo } from '../../lib/smoothScroll';
 import { CarouselDots } from './CarouselDots';
 
 export interface ScrollCarouselProps {
   children: ReactNode;
-  /** Extra class on the scroll track. */
+  /** Extra class on the wrapper. */
   className?: string;
   /** The row's title, on the same line as its arrows. Without one the arrows go under the row. */
   heading?: ReactNode;
@@ -18,64 +24,74 @@ export interface ScrollCarouselProps {
   nextLabel: string;
   /** Scroll forward one slide on a timer, back to the start at the end. Off by default. */
   autoPlay?: boolean;
+  /** Show the count, arrows and phone dots. Off for blocks whose settings hide them. */
+  showControls?: boolean;
+  /** Extra Swiper parameters, merged over the shared ones. */
+  sliderConfig?: Record<string, unknown>;
 }
 
-/** One slide and the gap after it. */
-function slideStep(el: HTMLElement) {
-  const first = el.firstElementChild as HTMLElement | null;
-  const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-  return Math.max(1, (first?.offsetWidth || el.clientWidth * 0.8) + gap);
-}
-
-/** How many slides fit whole; the slack keeps a rounding sliver from losing one. */
+/** How many slides fit whole; kept for callers/tests that count a visible page. */
 export function slidesPerPage(width: number, gap: number, step: number): number {
   return Math.max(1, Math.floor((width + gap + 1) / step));
 }
 
+/** The parts of the SDK slider element this component drives. */
+interface SliderSwiper {
+  activeIndex?: number;
+  isBeginning?: boolean;
+  isEnd?: boolean;
+  slides?: unknown[];
+  slidesPerViewDynamic?: () => number;
+  params?: { slidesPerView?: number | 'auto' };
+}
+
+interface SliderElement extends HTMLElement {
+  slideNext?: () => void;
+  slidePrev?: () => void;
+  slideTo?: (index: number, speed?: number, runCallbacks?: boolean) => void;
+}
+
+type SliderEvent = { detail?: SliderSwiper };
+
 interface RailState {
-  /** Nothing to scroll: every slide is in view. */
-  fits: boolean;
+  ready: boolean;
   atStart: boolean;
   atEnd: boolean;
-  /** Visible share of the row and how far along it is, for the phone dots. */
-  visible: number;
-  progress: number;
-  /** The slides in view, 1-based, and how many there are. */
-  first: number;
-  last: number;
+  active: number;
+  perPage: number;
   total: number;
 }
 
-function readRail(el: HTMLElement): RailState {
-  const max = el.scrollWidth - el.clientWidth;
-  const position = Math.abs(el.scrollLeft);
-  const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-  const step = slideStep(el);
-  const total = el.children.length;
-  const perPage = Math.min(total, slidesPerPage(el.clientWidth, gap, step));
-  const first = Math.min(Math.round(position / step), total - perPage);
-  return {
-    fits: max <= 2,
-    atStart: position <= 2,
-    atEnd: position >= max - 2,
-    visible: el.scrollWidth ? el.clientWidth / el.scrollWidth : 1,
-    progress: max > 0 ? Math.min(1, position / max) : 0,
-    first: first + 1,
-    last: first + perPage,
-    total,
-  };
-}
-
-/** How long each slide stays before {@link ScrollCarousel}'s `autoPlay` moves on. */
+/** How long each slide stays before `autoPlay` moves on. */
 const AUTO_PLAY_INTERVAL_MS = 5000;
 
+/** Swiper config shared by every row: one smooth slide per step, the theme's gaps. */
+const SLIDER_CONFIG = {
+  watchOverflow: true,
+  slidesPerView: 'auto' as const,
+  spaceBetween: 12,
+  speed: 420,
+  breakpoints: {
+    768: { spaceBetween: 16 },
+    1024: { spaceBetween: 24 },
+  },
+};
+
 /**
- * Horizontal row of whole slides, with arrows and a "1–4 of 8" count beside its
- * title (dots on phones, {@link CarouselDots}) and no controls at all when every
- * slide fits. The arrows move a page at a time and stop at the ends. Mouse drag,
- * native touch momentum, RTL-aware. The shared mechanism behind the products,
- * testimonials and blog rows; slide widths are set per block in
- * `04-components/home-blocks.scss`.
+ * Horizontal row of whole slides, driven by the SDK's `SallaSlider` (Swiper)
+ * instead of a hand-rolled scroll track. The theme keeps its own heading row,
+ * "1–4 of 8" count, arrows and phone dots; they drive the slider through its
+ * element API, so every block using this component (products, blog,
+ * testimonials, photos-with-text, …) gets the same slider behaviour.
+ *
+ * Each child becomes a `.swiper-slide`; its own flex-basis (set per block in
+ * `04-components/home-blocks.scss`) is the slide width, and the shared
+ * `spaceBetween` supplies the gaps.
+ *
+ * Uses `SallaSliderCore`, not the deferred `SallaSlider`: the deferred wrapper
+ * renders a generic slider skeleton until it enters the viewport, which would
+ * hide the row's cards from the server HTML. The core element hydrates with the
+ * page; the stylesheet lays its slot items out as a row until Swiper takes over.
  */
 export function ScrollCarousel({
   children,
@@ -84,90 +100,114 @@ export function ScrollCarousel({
   prevLabel,
   nextLabel,
   autoPlay = false,
+  showControls = true,
+  sliderConfig,
 }: ScrollCarouselProps) {
-  const { t } = useTranslation();
-  const track = useRef<HTMLDivElement>(null);
-  const { dragging, ...drag } = useDragScroll(track);
-  // Null until measured: the arrows keep their place but stay hidden, so a row
-  // that fits never flashes them and a row that scrolls doesn't move anything.
-  const [rail, setRail] = useState<RailState | null>(null);
+  const sliderRef = useRef<SliderElement | null>(null);
+  const motionAllowed = useMotionAllowed();
+  const slideChildren = useMemo(() => Children.toArray(children), [children]);
+  const total = slideChildren.length;
+  const config = useMemo(
+    () => ({ ...SLIDER_CONFIG, ...sliderConfig }),
+    [sliderConfig]
+  );
 
-  const sync = useCallback(() => {
-    const el = track.current;
-    if (el) setRail(readRail(el));
-  }, []);
+  const [rail, setRail] = useState<RailState>({
+    ready: false,
+    atStart: true,
+    atEnd: false,
+    active: 0,
+    perPage: 1,
+    total,
+  });
 
-  useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    // Measured after layout (and on every resize), so mounting doesn't force a synchronous reflow.
-    if (typeof ResizeObserver === 'undefined') {
-      sync();
-      return;
-    }
-    const observer = new ResizeObserver(sync);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [sync, children]);
+  const sync = useCallback(
+    (swiper?: SliderSwiper) => {
+      if (!swiper) return;
+      const count = swiper.slides?.length ?? total;
+      const perPage = Math.max(
+        1,
+        Math.round(
+          swiper.slidesPerViewDynamic?.() ??
+            (typeof swiper.params?.slidesPerView === 'number'
+              ? swiper.params.slidesPerView
+              : 1)
+        )
+      );
+      setRail({
+        ready: true,
+        atStart: Boolean(swiper.isBeginning),
+        atEnd: Boolean(swiper.isEnd),
+        active: swiper.activeIndex ?? 0,
+        perPage,
+        total: count,
+      });
+    },
+    [total]
+  );
 
-  /** One slide forward (`1`) or back (`-1`), whichever way the row reads. */
-  const step = (dir: 1 | -1) => {
-    const el = track.current;
-    if (!el) return;
-    // Move a single slide, as the brutalista carousel does: jumping a whole
-    // page skipped several slides at once and felt rigid. `smoothScrollBy`
-    // tweens it (native `behavior: 'smooth'` jumps in some webviews/reduced
-    // motion), and the track's proximity snap settles on the slide edge.
-    smoothScrollBy(el, dir * forwardSign(el) * slideStep(el));
-  };
+  const syncEvent = useCallback((event: SliderEvent) => sync(event.detail), [sync]);
 
-  // Autoplay waits while the visitor hovers, focuses or has just touched the row.
+  // Slider children must be Swiper slides; the block's own class stays for its width.
+  const slides = useMemo(
+    () =>
+      slideChildren.map((child) => {
+        if (!isValidElement(child)) return child;
+        const element = child as ReactElement<{ className?: string }>;
+        const className = ['swiper-slide', element.props.className]
+          .filter(Boolean)
+          .join(' ');
+        return cloneElement(element, { className });
+      }),
+    [slideChildren]
+  );
+
+  const fits = rail.ready && rail.total <= rail.perPage;
+  const showNav = showControls && total > 1 && !fits;
+  const pages = rail.ready ? Math.max(1, Math.ceil(rail.total / rail.perPage)) : 1;
+  const activePage = Math.min(pages - 1, Math.floor(rail.active / rail.perPage));
+
+  // Autoplay drives the slider; hover, focus and a hidden tab hold it.
   const hovered = useRef(false);
   const focused = useRef(false);
-  const touchedAt = useRef(0);
-
-  // Follows the setting live: switching reduced motion on mid-visit stops the timer.
-  const motionAllowed = useMotionAllowed();
-  const playing = autoPlay && motionAllowed;
 
   useEffect(() => {
-    if (!playing) return;
+    if (!autoPlay || !motionAllowed || !rail.ready) return;
     const timer = window.setInterval(() => {
-      const el = track.current;
-      if (!el || document.hidden || hovered.current || focused.current) return;
-      if (Date.now() - touchedAt.current < AUTO_PLAY_INTERVAL_MS * 2) return;
-      const max = el.scrollWidth - el.clientWidth;
-      if (max <= 0) return;
-      if (Math.abs(el.scrollLeft) >= max - 2) {
-        smoothScrollTo(el, 0);
-        return;
-      }
-      smoothScrollBy(el, forwardSign(el) * slideStep(el));
+      if (document.hidden || hovered.current || focused.current) return;
+      const slider = sliderRef.current;
+      if (!slider) return;
+      if (rail.atEnd) slider.slideTo?.(0);
+      else slider.slideNext?.();
     }, AUTO_PLAY_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [playing]);
+  }, [autoPlay, motionAllowed, rail.ready, rail.atEnd]);
 
-  const nav = !rail?.fits && (
-    <div className={`scroll-carousel__nav${rail ? '' : ' invisible'}`}>
-      {rail && (
+  const nav = showNav && (
+    <div className={`scroll-carousel__nav${rail.ready ? '' : ' invisible'}`}>
+      {/* Count hidden for now; the arrows alone read cleaner.
+      {rail.ready && (
         <span className="scroll-carousel__count">
-          {rail.first === rail.last ? rail.first : `${rail.first}–${rail.last}`}{' '}
+          {rail.active + 1 === Math.min(rail.total, rail.active + rail.perPage)
+            ? rail.active + 1
+            : `${rail.active + 1}–${Math.min(rail.total, rail.active + rail.perPage)}`}{' '}
           {t('blocks.home.count_of', 'of')} {rail.total}
         </span>
       )}
+      */}
       <button
         type="button"
         aria-label={prevLabel}
-        disabled={rail?.atStart ?? true}
-        onClick={() => step(-1)}
+        disabled={rail.atStart}
+        onClick={() => sliderRef.current?.slidePrev?.()}
       >
         <ArrowRightIcon aria-hidden="true" />
       </button>
       <button
         type="button"
         aria-label={nextLabel}
-        disabled={rail?.atEnd ?? false}
-        onClick={() => step(1)}
+        disabled={rail.atEnd}
+        onClick={() => sliderRef.current?.slideNext?.()}
       >
         <ArrowLeftIcon aria-hidden="true" />
       </button>
@@ -176,7 +216,7 @@ export function ScrollCarousel({
 
   return (
     <div
-      className="scroll-carousel"
+      className={`scroll-carousel ${className}`.trim()}
       {...(autoPlay && {
         onMouseEnter: () => {
           hovered.current = true;
@@ -190,9 +230,6 @@ export function ScrollCarousel({
         onBlur: () => {
           focused.current = false;
         },
-        onPointerDown: () => {
-          touchedAt.current = Date.now();
-        },
       })}
     >
       {heading && (
@@ -202,18 +239,30 @@ export function ScrollCarousel({
         </div>
       )}
 
-      <div
-        ref={track}
-        className={['scroll-carousel__track hide-scroll', dragging && 'is-dragging', className]
-          .filter(Boolean)
-          .join(' ')}
-        onScroll={sync}
-        {...drag}
+      <SallaSlider
+        ref={(element) => {
+          sliderRef.current = element as SliderElement | null;
+        }}
+        type="carousel"
+        showControls={false}
+        slidesPerView="auto"
+        suppressHydrationWarning
+        sliderConfig={config}
+        onAfterInit={syncEvent}
+        onSlideChange={syncEvent}
+        onReachBeginning={syncEvent}
+        onReachEnd={syncEvent}
       >
-        {children}
-      </div>
+        <div slot="items">{slides}</div>
+      </SallaSlider>
 
-      <CarouselDots track={track} visible={rail?.visible ?? 1} progress={rail?.progress ?? 0} />
+      {showControls && rail.ready && pages > 1 && (
+        <CarouselDots
+          pages={pages}
+          page={activePage}
+          onSelect={(page) => sliderRef.current?.slideTo?.(page * rail.perPage)}
+        />
+      )}
 
       {!heading && nav && <div className="scroll-carousel__foot">{nav}</div>}
     </div>

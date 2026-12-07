@@ -2,7 +2,7 @@
   "enabled": true,
   "settings": {
     "product_card_layout": "vertical",
-    "product_card_img_ratio": "auto",
+    "product_card_img_ratio": "square",
     "header_layout": "default",
     "enable_more_menu": true,
     "header_show_store_info": false,
@@ -51,11 +51,13 @@
               "ns_alrabt": "تسوق منتجات الشعر",
               "description": "مع شامبو ريترو غذي وقوي شعرك بأفضل انواع الشامبو الطبيعي"
             },
-            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/-/c1074648913",
+            "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/شعر/c1074648913",
             "image": "https://cdn.salla.sa/form-builder/ViBJca5mHr0JEpVBMUNcc0G9nxdE0hHcVxacMZnU.png",
             "title": "شعرك مسؤليتنا",
             "ns_alrabt": "تسوق منتجات الشعر",
-            "description": "مع شامبو ريترو غذي وقوي شعرك بأفضل انواع الشامبو الطبيعي"
+            "description": "مع شامبو ريترو غذي وقوي شعرك بأفضل انواع الشامبو الطبيعي",
+            "btnname": "تسوق منتجات الشعر",
+            "without_overlay": false
           },
           {
             "ar": {

@@ -1,6 +1,7 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, fireEvent } from '@testing-library/react';
 import { CustomTestimonials } from '../../../app/components/home/CustomTestimonials';
+import { configureSlider, resetSlider, sliderApi } from '../../stubs/salla-slider';
 
 // Only the module under test, not the whole barrel and everything it re-exports.
 vi.mock('../../../app/components/common', async () => ({
@@ -9,14 +10,13 @@ vi.mock('../../../app/components/common', async () => ({
   )).TestimonialsCarousel,
 }));
 
-vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
-  useTranslation: () => ({ t: (_k: string, fb?: string) => fb ?? _k }),
+vi.mock('@salla.sa/twilight-components-react/slider', async () => ({
+  SallaSlider: (await import('../../stubs/salla-slider')).MockSallaSlider,
+  SallaSliderCore: (await import('../../stubs/salla-slider')).MockSallaSlider,
 }));
 
-vi.mock('../../../app/lib/smoothScroll', () => ({
-  smoothScrollTo: (el: HTMLElement, left: number) => el.scrollTo({ left, behavior: 'smooth' }),
-  smoothScrollBy: (el: HTMLElement, delta: number) => el.scrollBy({ left: delta, behavior: 'smooth' }),
-  cancelSmoothScroll: () => {},
+vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
+  useTranslation: () => ({ t: (_k: string, fb?: string) => fb ?? _k }),
 }));
 
 const items = [
@@ -26,15 +26,8 @@ const items = [
 ];
 
 beforeEach(() => {
-  Element.prototype.scrollBy = vi.fn();
-  // A row that overflows: jsdom has no layout, so everything else would "fit".
-  Object.defineProperty(HTMLElement.prototype, 'scrollWidth', { configurable: true, value: 800 });
-  Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, value: 400 });
-});
-
-afterEach(() => {
-  delete (HTMLElement.prototype as unknown as Record<string, unknown>).scrollWidth;
-  delete (HTMLElement.prototype as unknown as Record<string, unknown>).clientWidth;
+  resetSlider();
+  configureSlider({ total: 3, perView: 1, beginning: false, end: false });
 });
 
 describe('CustomTestimonials', () => {
@@ -47,7 +40,8 @@ describe('CustomTestimonials', () => {
     const { container, getByText } = render(<CustomTestimonials data={{ items }} />);
     expect(getByText('Customer reviews')).toBeTruthy();
     expect(container.querySelectorAll('.testimonial-card')).toHaveLength(3);
-    expect(container.querySelector('.scroll-carousel__track')).toBeTruthy();
+    expect(container.querySelector('[data-testid="salla-slider"]')).toBeTruthy();
+    expect(container.querySelectorAll('.swiper-slide')).toHaveLength(3);
   });
 
   it('renders the rating as a row of stars, read out as a number', () => {
@@ -92,37 +86,10 @@ describe('CustomTestimonials', () => {
     ).toBe(true);
   });
 
-  it('scrolls the row when a nav button is clicked', () => {
+  it('steps the slider when a nav button is clicked', () => {
     const { getByLabelText } = render(<CustomTestimonials data={{ items }} />);
     fireEvent.click(getByLabelText('Next'));
-    expect(Element.prototype.scrollBy).toHaveBeenCalled();
-  });
-
-  it('drags the row with the mouse and swallows the trailing click', () => {
-    const { container } = render(<CustomTestimonials data={{ items }} />);
-    const scroller = container.querySelector('.scroll-carousel__track') as HTMLElement;
-
-    fireEvent.pointerDown(scroller, { pointerType: 'mouse', button: 0, clientX: 200 });
-    // the pointer is captured (and `is-dragging` added) only once the drag moves,
-    // so a plain click still reaches the element under it
-    expect(scroller.classList.contains('is-dragging')).toBe(false);
-
-    fireEvent.pointerMove(scroller, { clientX: 120 });
-    expect(scroller.classList.contains('is-dragging')).toBe(true);
-
-    fireEvent.pointerUp(scroller, { clientX: 120 });
-    expect(scroller.classList.contains('is-dragging')).toBe(false);
-
-    // a drag past the threshold cancels the click it would otherwise fire
-    expect(fireEvent.click(scroller)).toBe(false);
-  });
-
-  it('leaves plain clicks (no drag) alone', () => {
-    const { container } = render(<CustomTestimonials data={{ items }} />);
-    const scroller = container.querySelector('.scroll-carousel__track') as HTMLElement;
-    fireEvent.pointerDown(scroller, { pointerType: 'mouse', button: 0, clientX: 200 });
-    fireEvent.pointerUp(scroller, { clientX: 200 });
-    expect(fireEvent.click(scroller)).toBe(true);
+    expect(sliderApi.slideNext).toHaveBeenCalled();
   });
 
   it('uses the block title/description when provided', () => {

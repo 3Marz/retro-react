@@ -220,34 +220,41 @@ export function SlideVideo({ url, poster }: { url?: string; poster?: string }) {
 
 function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean }) {
   return (
-    <div className="flex-center container py-16 sm:py-0 home-slider__content relative h-full">
-      <div className="w-4/6 text-center md:w-7/12 lg:w-5/12 text-white">
-        {slide.title && (
-          <h2
-            data-swiper-parallax="-500"
-            className="lg:text-title-size font-bold leading-tight mb-4 last:mb-0"
-          >
-            {slide.title}
-          </h2>
-        )}
-        {(slide.subtitle || slide.description) && (
-          <p data-swiper-parallax="-300" className="line-clamp-2 description">
-            {slide.subtitle || slide.description}
-          </p>
-        )}
-        {/* A button text shows the button; legacy `slider_banner` data can still switch it off. */}
-        {slide.btnname?.trim() && slide.show_button !== false && (
-          <Link
-            to={slide.url || slide.link || '#'}
-            data-swiper-parallax="-100"
-            className="home-slider__cta"
-            // The poster is aria-hidden, so its copy stays out of the tab order. Both link
-            // adapters forward it; BaseLinkProps just doesn't declare it.
-            {...(poster && { tabIndex: -1 })}
-          >
-            {slide.btnname}
-          </Link>
-        )}
+    <div className="flex-center home-slider__content container relative h-full pb-12 sm:pb-4">
+      <div className="flex h-full w-full items-end justify-center sm:h-4/5 sm:w-4/5 sm:items-center sm:ltr:justify-end sm:rtl:justify-start">
+        <div
+          data-swiper-parallax="-300"
+          className="home-slider__card overflow-hidden flex w-62 flex-col gap-4 rounded-3xl bg-base-100 p-6 lg:w-96"
+        >
+          {slide.title && (
+            <h2
+              data-swiper-parallax="-500"
+              className="text-lg font-bold leading-tight lg:text-2xl xl:text-3xl"
+            >
+              {slide.title}
+            </h2>
+          )}
+          {(slide.subtitle || slide.description) && (
+            <p
+              data-swiper-parallax="-300"
+              className="line-clamp-4 text-sm description md:text-base"
+            >
+              {slide.subtitle || slide.description}
+            </p>
+          )}
+          {/* A button text shows the button; legacy `slider_banner` data can still switch it off. */}
+          {slide.btnname?.trim() && slide.show_button !== false && (
+            <Link
+              to={slide.url || slide.link || '#'}
+              className="home-slider__cta mt-auto w-fit"
+              // The poster is aria-hidden, so its copy stays out of the tab order. Both link
+              // adapters forward it; BaseLinkProps just doesn't declare it.
+              {...(poster && { tabIndex: -1 })}
+            >
+              {slide.btnname}
+            </Link>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -292,7 +299,7 @@ export const EnhancedSlider = memo(function EnhancedSlider({ data }: EnhancedSli
         // Swiper's autoplay redraws every frame for its countdown, so a single slide skips it.
         autoPlay={hasMultipleSlides && data.auto_play !== false}
         sliderConfig={{ lazy: false, watchOverflow: true }}
-        showControls={hasMultipleSlides}
+        showControls={false}
         pagination={hasMultipleSlides}
         type="fullwidth"
         className={inContainer ? 'in-container' : undefined}

@@ -62,7 +62,7 @@ describe('EnhancedSlider', () => {
     );
     const slider = container.querySelector('salla-slider');
     expect(slider?.getAttribute('auto-play')).not.toBe('true');
-    expect(slider?.getAttribute('show-controls')).toBe('true');
+    expect(slider?.getAttribute('show-controls')).toBe('false');
   });
 
   it('autoplays when auto_play is on', () => {
@@ -72,10 +72,20 @@ describe('EnhancedSlider', () => {
     expect(container.querySelector('salla-slider')?.getAttribute('auto-play')).toBe('true');
   });
 
-  it('enables pagination dots alongside the arrows when there are multiple slides', () => {
+  it('enables pagination dots when there are multiple slides', () => {
     const { container } = render(<EnhancedSlider data={{ slider_banner: mockSlides }} />);
     const slider = container.querySelector('salla-slider');
     expect(slider?.hasAttribute('pagination')).toBe(true);
+    expect(slider?.getAttribute('show-controls')).toBe('false');
+  });
+
+  it('puts the slide copy in a white info card', () => {
+    const { container } = render(<EnhancedSlider data={{ slider_banner: mockSlides }} />);
+    const card = container.querySelector('.home-slider__card');
+
+    expect(card?.className).toContain('bg-base-100');
+    expect(card?.querySelector('h2')?.textContent).toBe('Slide 1');
+    expect(card?.querySelector('.description')?.textContent).toBe('Description 1');
   });
 
   it('adds the in-container class when in_container is enabled', () => {

@@ -3,6 +3,17 @@ import { describe, it, expect, vi } from 'vitest';
 import { render } from '@testing-library/react';
 import { MainLinks } from '../../../app/components/home/MainLinks';
 
+// The common barrel loads every module in the folder; load only the carousel.
+vi.mock('../../../app/components/common', async () => ({
+  ScrollCarousel: (await vi.importActual<typeof import('../../../app/components/common/ScrollCarousel')>(
+    '../../../app/components/common/ScrollCarousel'
+  )).ScrollCarousel,
+}));
+
+vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
+  useTranslation: () => ({ t: (_k: string, fb?: string) => fb ?? _k }),
+}));
+
 // Mock the sub-path exports
 vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
   Link: ({
@@ -33,13 +44,12 @@ describe('MainLinks', () => {
     { url: '/cat2', name: 'Category 2', image: 'cat2.jpg' },
   ];
 
-  it('renders SallaSlider with carousel type', () => {
-    const { container } = render(<MainLinks data={{ links: mockLinks, position: 1 }} />);
-    const slider = container.querySelector('salla-slider');
+  it('renders its links in the shared ScrollCarousel', () => {
+    const { container } = render(<MainLinks data={{ links: mockLinks }} />);
+    const slider = container.querySelector('.scroll-carousel salla-slider');
+
     expect(slider?.getAttribute('type')).toBe('carousel');
-    expect(slider?.getAttribute('id')).toBe('main-links-1');
-    expect(slider?.getAttribute('controls-outer')).toBe('true');
-    expect(slider?.getAttribute('show-controls')).toBe('false');
+    expect(container.querySelectorAll('[slot=items] > .swiper-slide')).toHaveLength(2);
   });
 
   it('centers links that fit without scrolling instead of leaving them at the start edge', () => {
@@ -48,6 +58,25 @@ describe('MainLinks', () => {
       container.querySelector('salla-slider')?.getAttribute('slider-config') ?? '{}'
     );
     expect(config.centerInsufficientSlides).toBe(true);
+  });
+
+  it('shows the arrows only when the block setting allows them', () => {
+    const off = render(<MainLinks data={{ links: mockLinks }} />);
+    expect(off.queryByLabelText('Next')).toBeNull();
+    off.unmount();
+
+    const on = render(<MainLinks data={{ links: mockLinks, show_controls: true }} />);
+    expect(on.getByLabelText('Next')).toBeTruthy();
+    expect(on.getByLabelText('Previous')).toBeTruthy();
+  });
+
+  it('puts the block title in the carousel head', () => {
+    const { container } = render(<MainLinks data={{ links: mockLinks, title: 'Quick links' }} />);
+
+    expect(
+      container.querySelector('.scroll-carousel__heading .s-block--categories__title')
+        ?.textContent
+    ).toBe('Quick links');
   });
 
   it('renders links with icon', () => {

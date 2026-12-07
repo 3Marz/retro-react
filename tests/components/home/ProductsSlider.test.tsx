@@ -2,8 +2,18 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ProductsSlider } from '../../../app/components/home/ProductsSlider';
+import {
+  configureSlider,
+  resetSlider,
+  sliderApi,
+} from '../../stubs/salla-slider';
 
 const listMock = vi.fn();
+
+vi.mock('@salla.sa/twilight-components-react/slider', async () => ({
+  SallaSlider: (await import('../../stubs/salla-slider')).MockSallaSlider,
+  SallaSliderCore: (await import('../../stubs/salla-slider')).MockSallaSlider,
+}));
 
 // Only the module under test, not the whole barrel and everything it re-exports.
 const cardLayout = { value: 'vertical' as 'vertical' | 'horizontal' };
@@ -19,12 +29,6 @@ vi.mock('../../../app/components/common', async () => ({
 
 vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
   useTranslation: () => ({ t: (_k: string, fb?: string) => fb ?? _k }),
-}));
-
-vi.mock('../../../app/lib/smoothScroll', () => ({
-  smoothScrollTo: (el: HTMLElement, left: number) => el.scrollTo({ left, behavior: 'smooth' }),
-  smoothScrollBy: (el: HTMLElement, delta: number) => el.scrollBy({ left: delta, behavior: 'smooth' }),
-  cancelSmoothScroll: () => {},
 }));
 
 vi.mock('@salla.sa/twilight-theme-engine/api/product', () => ({
@@ -79,7 +83,8 @@ beforeEach(() => {
       { id: 3, name: 'P3' },
     ],
   });
-  Element.prototype.scrollBy = vi.fn();
+  resetSlider();
+  configureSlider({ total: 3, perView: 1, beginning: false, end: false });
   cardLayout.value = 'vertical';
 });
 
@@ -176,10 +181,7 @@ describe('ProductsSlider', () => {
     );
   });
 
-  it('renders prev/next controls beside the title and scrolls on click', async () => {
-    // A row that overflows: jsdom has no layout, so everything else would "fit".
-    Object.defineProperty(HTMLElement.prototype, 'scrollWidth', { configurable: true, value: 800 });
-    Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, value: 400 });
+  it('renders prev/next controls beside the title and steps the slider on click', async () => {
     const { container, getByLabelText, getAllByTestId, getByText } = renderWithClient(
       <ProductsSlider data={{ title: 'New', products: { source: 'related', source_value: 1 } }} />
     );
@@ -189,16 +191,15 @@ describe('ProductsSlider', () => {
     expect(container.querySelector('.scroll-carousel__head')?.contains(getByText('New'))).toBe(true);
 
     fireEvent.click(getByLabelText('Next'));
-    expect(Element.prototype.scrollBy).toHaveBeenCalled();
-    delete (HTMLElement.prototype as unknown as Record<string, unknown>).scrollWidth;
-    delete (HTMLElement.prototype as unknown as Record<string, unknown>).clientWidth;
+    expect(sliderApi.slideNext).toHaveBeenCalled();
   });
 
   it('shows no controls when every product fits', async () => {
+    configureSlider({ total: 3, perView: 3 });
     const { queryByLabelText, getAllByTestId } = renderWithClient(
       <ProductsSlider data={{ products: { source: 'related', source_value: 1 } }} />
     );
     await waitFor(() => expect(getAllByTestId('product-card').length).toBe(3));
-    expect(queryByLabelText('Next')).toBeNull();
+    await waitFor(() => expect(queryByLabelText('Next')).toBeNull());
   });
 });

@@ -63,6 +63,36 @@ function addButtonLabel(product: Product, t: ReturnType<typeof useTranslation>['
   return t('pages.products.donation_exceed', 'Donation amount exceeded');
 }
 
+/** Pad a number to two digits for the countdown's date format. */
+const pad = (value: number) => String(value).padStart(2, '0');
+
+/**
+ * The countdown wants a date string, but the product detail endpoint returns
+ * `discount_ends` as Unix seconds (the list endpoint returns a date string).
+ * Convert seconds to the SDK's KSA (UTC+3) `YYYY-MM-DD HH:mm:ss` format; pass
+ * date strings through unchanged.
+ */
+function offerCountdownDate(raw: unknown): string | undefined {
+  if (raw === null || raw === undefined || raw === '') return undefined;
+
+  let seconds: number | undefined;
+  if (typeof raw === 'number') {
+    seconds = raw > 1e11 ? raw / 1000 : raw; // tolerate milliseconds
+  } else if (typeof raw === 'string' && /^\d{10,13}$/.test(raw.trim())) {
+    const value = Number(raw.trim());
+    seconds = raw.trim().length > 10 ? value / 1000 : value;
+  }
+
+  if (seconds !== undefined && Number.isFinite(seconds)) {
+    const date = new Date((seconds + 3 * 60 * 60) * 1000);
+    return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(
+      date.getUTCDate()
+    )} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}:${pad(date.getUTCSeconds())}`;
+  }
+
+  return typeof raw === 'string' ? raw : undefined;
+}
+
 /**
  * `offers-products`' discount card, reimplemented from Twig's
  * `<discount-product-card>` custom element (`discount-product-card.js`).
@@ -79,12 +109,13 @@ function addButtonLabel(product: Product, t: ReturnType<typeof useTranslation>['
 export function DiscountProductCard({ product, offerTitle }: DiscountProductCardProps) {
   const { t } = useTranslation();
   const image = product.image?.url || product.images?.[0]?.url;
+  const endsAt = offerCountdownDate(product.discount_ends);
 
   return (
     <div className="discount-product-card flex flex-col md:flex-row w-full md:h-96">
       <Link
         to={product.url}
-        className="discount-product-card__image block w-full h-80 md:h-auto rounded-3xl border border-base-200 shadow-md overflow-hidden"
+        className="discount-product-card__image block w-full max-w-[20rem] mx-auto md:mx-0 md:h-96 md:w-auto md:shrink-0 md:max-w-none rounded-3xl border border-base-200 shadow-md overflow-hidden"
       >
         {image ? (
           <Image
@@ -116,19 +147,19 @@ export function DiscountProductCard({ product, offerTitle }: DiscountProductCard
 
           <DiscountPrice product={product} />
 
-          {product.discount_ends && (
-            <div className="w-full text-center">
+          {endsAt && (
+            <div className="w-full md:w-4/5 text-center">
               <SallaCountDown
                 className="discount-product-card__countdown"
                 size="sm"
-                date={product.discount_ends}
+                date={endsAt}
                 boxed={false}
                 labeled
               />
             </div>
           )}
 
-          <div className="discount-product-card__actions flex gap-1 w-5/6">
+          <div className="discount-product-card__actions flex justify-center gap-1 w-5/6">
             <SallaAddProductButton
               width="wide"
               className="discount-product-card__add"
@@ -138,7 +169,7 @@ export function DiscountProductCard({ product, offerTitle }: DiscountProductCard
             >
               {product.status === 'sale' && (
                 <i
-                  className={`text-base sicon-${
+                  className={`text-base mx-1 md:mx-2 sicon-${
                     product.type === 'booking' ? 'calendar-time' : 'shopping-bag'
                   }`}
                   aria-hidden="true"

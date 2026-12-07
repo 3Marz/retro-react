@@ -103,18 +103,21 @@ describe('main-links block', () => {
   it('shows three per row on phones, four from `sm`, six on desktop', () => {
     const slide = baseDeclarations('.s-block--main-links .slide--one-eighth');
 
-    expect(slide.width).toBe('33.333333%');
+    // The shared carousel's gap is part of the width.
+    expect(slide.flex).toBe('0 0 calc((100% - 1.5rem) / 3)');
+    expect(slide.width).toBe('auto');
 
     const widths: string[] = [];
     root.walkAtRules('media', (atRule) => {
       if (!atRule.params.includes('min-width')) return;
       atRule.walkRules((rule) => {
         if (rule.selectors.includes('.s-block--main-links .slide--one-eighth')) {
-          rule.walkDecls('width', (decl) => widths.push(decl.value));
+          rule.walkDecls('flex-basis', (decl) => widths.push(decl.value));
         }
       });
     });
-    expect(widths).toContain('25%');
-    expect(widths).toContain('16%');
+    expect(widths).toContain('calc((100% - 2.25rem) / 4)');
+    expect(widths).toContain('calc((100% - 3rem) / 4)');
+    expect(widths).toContain('calc((100% - 7.5rem) / 6)');
   });
 });

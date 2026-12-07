@@ -23,8 +23,8 @@ if (typeof window !== 'undefined' && !window.matchMedia) {
   })) as typeof window.matchMedia;
 }
 
-vi.mock('@salla.sa/twilight-components-react/slider', () => ({
-  SallaSlider: ({
+vi.mock('@salla.sa/twilight-components-react/slider', () => {
+  const Mock = ({
     type,
     id,
     centered,
@@ -50,8 +50,9 @@ vi.mock('@salla.sa/twilight-components-react/slider', () => ({
     if (sliderConfig) attrs['slider-config'] = JSON.stringify(sliderConfig);
     if (className) attrs.class = String(className);
     return React.createElement('salla-slider', { ...attrs, ...props }, children);
-  },
-}));
+  };
+  return { SallaSlider: Mock, SallaSliderCore: Mock };
+});
 
 vi.mock('@salla.sa/twilight-components-react/rating-stars', () => ({
   SallaRatingStars: ({ value, size, reviews, withLabel, ...props }: Record<string, unknown>) => {

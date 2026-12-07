@@ -32,15 +32,16 @@ function declarations(selector: string): Record<string, string> {
 }
 
 describe('offers-products', () => {
-  it('shows one 80% offer per view, centred with its neighbours peeking', () => {
-    const slide = declarations('.offers-products__slide');
-    const first = declarations('.offers-products__slide:first-child');
-    const last = declarations('.offers-products__slide:last-child');
+  it('gives each offer 80% of the SDK slider, with neighbours peeking', () => {
+    const slide = declarations(
+      '.s-block--offers-products salla-slider .offers-products__slide'
+    );
+    const frame = declarations('.offers-products__slide');
 
     expect(String(slide.flex ?? slide['flex-basis'] ?? '')).toContain('80%');
-    expect(slide['scroll-snap-align']).toBe('center');
-    expect(first['margin-inline-start']).toBe('10%');
-    expect(last['margin-inline-end']).toBe('10%');
+    expect(slide.width).toBe('80%');
+    expect(frame['flex-direction']).toBe('column');
+    expect(frame.gap).toBe('1rem');
   });
 
   it('keeps master’s muted struck-through old price', () => {
@@ -57,11 +58,35 @@ describe('offers-products', () => {
     expect(quick['border-color']).toBe('var(--color-primary)');
     expect(quick.width).toBe('2.5rem');
   });
+});
 
-  it('puts the arrows on the card’s sides, not in a footer row', () => {
-    const foot = declarations('.s-block--offers-products .scroll-carousel__foot');
+describe('discount product card image ratio', () => {
+  it('follows the theme setting, square by default', () => {
+    expect(declarations('.discount-product-card__image')['aspect-ratio']).toBe(
+      'var(--discount-product-img-ratio, 1/1)'
+    );
+    expect(
+      declarations('.product-card-img--landscape .discount-product-card__image')[
+        '--discount-product-img-ratio'
+      ]
+    ).toBe('4 / 3');
+    expect(
+      declarations('.product-card-img--portrait .discount-product-card__image')[
+        '--discount-product-img-ratio'
+      ]
+    ).toBe('3 / 4');
+  });
+});
 
-    expect(foot.position).toBe('absolute');
-    expect(foot.margin ?? foot['margin-top']).toBe('0px');
+describe('scroll carousel slides', () => {
+  it('stretch to the tallest slide, so every card reaches the row bottom', () => {
+    expect(declarations('.scroll-carousel .swiper-slide').height).toBe('auto');
+  });
+
+  it('shows every slide before the SDK slider hydrates', () => {
+    const slide = declarations('.scroll-carousel salla-slider:not(.hydrated) > [slot=items] > *');
+
+    expect(slide.display).toBe('block');
+    expect(slide['flex-shrink']).toBe('0');
   });
 });

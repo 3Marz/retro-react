@@ -12,13 +12,21 @@ export interface TestimonialItem {
 const MAX_STARS = 5;
 const STAR_POSITIONS = Array.from({ length: MAX_STARS }, (_, position) => position + 1);
 
-function TestimonialCard({ item, index }: { item: TestimonialItem; index: number }) {
+function TestimonialCard({
+  item,
+  index,
+  className = '',
+}: {
+  item: TestimonialItem;
+  index: number;
+  className?: string;
+}) {
   const { t } = useTranslation();
   const name = item.name?.trim();
   const stars = Math.max(0, Math.min(MAX_STARS, Math.round(Number(item.stars ?? 0))));
 
   return (
-    <figure className="testimonial-card">
+    <figure className={['testimonial-card', className].filter(Boolean).join(' ')}>
       <div className="testimonial-card__head">
         <QuoteIcon className="testimonial-card__quote" aria-hidden="true" />
         {stars > 0 && (

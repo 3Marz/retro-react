@@ -74,22 +74,17 @@
       "format": "dropdown-list",
       "icon": "sicon-image",
       "label": "شكل صورة بطاقة المنتج",
-      "description": "يطبَّق على بطاقات المنتجات العمودية. عند اختيار «حسب شكل الصورة» يأخذ إطار الصورة شكل الصورة الأصلي، وتتساوى بطاقات الصف الواحد مع أطولها فتُقص الصور الأقصر منها.",
+      "description": "يطبَّق على بطاقات المنتجات العمودية. «مربعة» هي الافتراضية. «حسب شكل الصورة» يأخذ إطار الصورة شكل الصورة الأصلي، وتتساوى بطاقات الصف الواحد مع أطولها فتُقص الصور الأقصر منها.",
       "source": "Manual",
       "required": true,
       "selected": [
         {
-          "label": "حسب شكل الصورة",
-          "value": "auto",
-          "key": "product-card-img-ratio-auto"
+          "label": "مربعة (1:1)",
+          "value": "square",
+          "key": "product-card-img-ratio-square"
         }
       ],
       "options": [
-        {
-          "label": "حسب شكل الصورة",
-          "value": "auto",
-          "key": "product-card-img-ratio-auto"
-        },
         {
           "label": "مربعة (1:1)",
           "value": "square",
@@ -104,6 +99,11 @@
           "label": "طولية (3:4)",
           "value": "portrait",
           "key": "product-card-img-ratio-portrait"
+        },
+        {
+          "label": "حسب شكل الصورة",
+          "value": "auto",
+          "key": "product-card-img-ratio-auto"
         }
       ]
     },

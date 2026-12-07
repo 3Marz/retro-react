@@ -83,11 +83,10 @@ describe('promotion chip', () => {
     expect(chip['z-index']).toBe('4');
   });
 
-  it('recolours the engine card badge too, where it is still rendered', async () => {
+  it('hides the engine card badge, which the theme chip replaces', async () => {
     const root = await compile('product.scss');
     const badge = declarations(root, '.s-product-card-promotion-title');
 
-    expect(badge['background-color']).toBe('var(--color-primary)');
-    expect(badge.color).toBe('var(--base-100)');
+    expect(badge.display).toBe('none');
   });
 });

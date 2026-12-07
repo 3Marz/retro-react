@@ -53,13 +53,13 @@
 
     .swiper-lazy {
       &:after {
-        @apply content-[''] absolute transition top-0 bg-black/60 w-full h-full;
+        @apply content-[''] absolute transition top-0 bg-black/15 w-full h-full;
       }
     }
 
     .overlay-bg {
       &:after {
-        @apply content-[''] absolute top-0 bg-black/60 w-full h-full;
+        @apply content-[''] absolute top-0 bg-black/15 w-full h-full;
       }
     }
   }
@@ -82,6 +82,7 @@
 
 .s-block--enhanced-slider .s-skeleton-slider-image {
   height: auto !important;
+  min-height: 528px;
   aspect-ratio: 4 / 3; /* EnhancedSlider's slide ratio, below */
 
   @media (min-width: 640px) {
@@ -858,10 +859,8 @@
     max-width: 1920px;
   }
 
-  .scroll-carousel__track {
-    margin-inline: 0;
+  .scroll-carousel .swiper {
     padding-inline: 1rem;
-    scroll-padding-inline: 1rem;
   }
 
   .scroll-carousel__foot {
@@ -881,9 +880,8 @@
     }
 
     @media (min-width: 768px) {
-      .scroll-carousel__track {
+      .scroll-carousel .swiper {
         padding-inline: 0;
-        scroll-padding-inline: 0;
       }
     }
   }
@@ -922,7 +920,8 @@
     +.merge-with-top-component {
       @apply -mt-28 md:-mt-32 z-1;
 
-      .s-slider-block__title {
+      .s-slider-block__title,
+      .scroll-carousel__heading .s-block--categories__title {
         color: #fff !important;
         @apply text-center sm:text-start sm:mb-4;
       }
@@ -931,7 +930,8 @@
     +.merged-has-no-title {
       @apply -mt-16 md:-mt-[74px];
 
-      .s-slider-block__title {
+      .s-slider-block__title,
+      .scroll-carousel__heading .s-block--categories__title {
         @apply sm:mb-0;
       }
     }
@@ -1126,13 +1126,21 @@
   }
 
   /* Slides (and the SSR poster): 12:5 is too short on a phone for the title,
-     the description and the arrows, so phones get 4:3. */
+     the description and the arrows, so phones get 4:3 and a 528px minimum
+     (master's hero height) — the info card sits at the bottom. */
   .swiper-slide {
     aspect-ratio: 4 / 3;
+    min-height: 528px;
 
     @media (min-width: 640px) {
       aspect-ratio: 12 / 5;
     }
+  }
+
+  /* The CTA sits inside the white info card, so it uses the theme's primary
+     pill — not the white overlay pill shared with the photos slider. */
+  .home-slider__cta {
+    @apply mt-auto w-fit bg-primary px-5 text-primary-reverse hover:scale-100 hover:bg-primary-d;
   }
 
   /* Optional "in container" layout (twilight.json `in_container` toggle on
@@ -1312,17 +1320,17 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
 }
 
 /*
-  Shared scroll carousel (app/components/common/ScrollCarousel.tsx): a row of whole
-  slides boxed to its container, used by the products, testimonials and blog rows
-  and the product page's "similar products". Each block sets its slide widths. On
-  phones the row runs on past the container to the screen's edge.
+  Shared slider (app/components/common/ScrollCarousel.tsx): the SDK `SallaSlider`
+  row of whole slides, used by the products, testimonials, blog and
+  photos-with-text rows and the product page's "similar products". Each block
+  sets its slide widths; Swiper supplies the gaps and the motion.
 */
 .scroll-carousel {
   &__head {
     @apply mb-4 flex items-center gap-4 lg:mb-6;
 
     @media (min-width: 768px) {
-      min-height: 2.75rem; /* the arrows, which arrive once the row is measured */
+      min-height: 2.75rem; /* the arrows, which arrive once the slider reports its size */
     }
   }
 
@@ -1330,25 +1338,55 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
     @apply min-w-0 flex-1;
   }
 
-  &__track {
-    @apply flex gap-3 overflow-x-auto cursor-grab md:gap-4 lg:gap-6;
-    margin-inline: -10px; /* the container's padding */
-    padding-inline: 10px;
-    scroll-padding-inline: 10px;
-    padding-block-end: 0.25rem;
-    scroll-snap-type: x proximity;
-    overscroll-behavior-x: contain;
+  salla-slider {
+    @apply block;
+  }
+
+  /* Before the SDK upgrades the element (and Swiper lays out the wrapper), the
+     slot children are a plain block: show the row as one line of their own
+     widths, so the server-rendered cards stay visible and don't stack. The
+     components library hides every slide but the first by default, because the
+     React wrapper sets `type` as a property, not an attribute; `!important`
+     beats that rule's specificity. */
+  salla-slider:not(.hydrated) > [slot='items'] {
+    @apply flex flex-nowrap overflow-hidden;
+    gap: 0.75rem;
 
     @media (min-width: 768px) {
-      margin-inline: 0;
-      padding-inline: 0;
-      scroll-padding-inline: 0;
+      gap: 1rem;
     }
 
-    &.is-dragging {
-      @apply cursor-grabbing select-none;
-      scroll-snap-type: none;
-      scroll-behavior: auto;
+    @media (min-width: 1024px) {
+      gap: 1.5rem;
+    }
+
+    > * {
+      @apply shrink-0;
+      display: block !important;
+    }
+  }
+
+  /* Swiper's own slides are `height: 100%` against a wrapper whose height is
+     auto, which makes each slide its own content's height instead of the row's
+     tallest. `height: auto` lets the wrapper's `align-items: stretch` level the
+     row, so every card reaches the bottom. */
+  .swiper-slide {
+    flex-grow: 0;
+    height: auto;
+  }
+
+  .swiper {
+    padding-block: 0.25rem; /* room for the cards' shadow */
+  }
+
+  /* Phones: the row still runs on past the container to the screen's edge. */
+  @media (max-width: 767px) {
+    salla-slider {
+      margin-inline: -10px;
+    }
+
+    .swiper {
+      padding-inline: 10px;
     }
   }
 
@@ -1467,9 +1505,29 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   @extend .s-block--categories;
 
   /* Master's link grid (`main-links.twig`): three a row on phones, four from
-     `sm`, six on desktop — not the shared slider's two (slider.scss). */
+     `sm`, six on desktop. The shared carousel's gaps are part of the width, so
+     each row still holds exactly that many whole cards. */
   .slide--one-eighth {
-    @apply w-1/3 sm:w-1/4 lg:w-[16%];
+    flex: 0 0 calc((100% - 1.5rem) / 3); /* 12px gaps */
+    width: auto;
+
+    @media (min-width: 640px) {
+      flex-basis: calc((100% - 2.25rem) / 4); /* 3 × 12px */
+    }
+
+    @media (min-width: 768px) {
+      flex-basis: calc((100% - 3rem) / 4); /* 3 × 16px */
+    }
+
+    @media (min-width: 1024px) {
+      flex-basis: calc((100% - 7.5rem) / 6); /* 5 × 24px */
+    }
+  }
+
+  /* The carousel head owns the title's bottom gap; the categories title's own
+     margin would double it. */
+  .scroll-carousel__heading .s-block--categories__title {
+    @apply mb-0 sm:mb-0;
   }
 
   /* Square photo card: the image fills the card, a primary wash sits over it,
@@ -1674,7 +1732,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
 .s-block--blog {
   @apply overflow-hidden;
 
-  .scroll-carousel__track {
+  .scroll-carousel .swiper {
     padding-block: 0.5rem; /* room for the cards' shadow */
   }
 }
@@ -1852,22 +1910,19 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   }
 }
 
-/* `offers-products` — master's discount card: one wide offer per view with a
-   peek of the neighbours, centred. Markup: `OffersProducts` +
-   `DiscountProductCard`. */
+/* `offers-products` — master's discount slider: the SDK `SallaSlider`
+   (`type="fullwidth"`, `centered`) with one wide card per slide and a peek of
+   the neighbours. Markup: `OffersProducts` + `DiscountProductCard`. */
 .offers-products__slide {
   @apply flex flex-col gap-4;
+}
+
+/* The vendor `.swiper-slide` is 100% wide; give the offer slides master's 80%
+   share (with a little margin either side) inside this slider only. */
+.s-block--offers-products salla-slider .offers-products__slide {
   flex: 0 0 80%;
-  scroll-snap-align: center;
-
-  /* Centre the first/last card in the row, as master's centred slider does. */
-  &:first-child {
-    margin-inline-start: 10%;
-  }
-
-  &:last-child {
-    margin-inline-end: 10%;
-  }
+  width: 80%;
+  max-width: 80%;
 }
 
 /* Phones show the title above the card; from `md` it moves inside the panel. */
@@ -1875,31 +1930,18 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   @apply text-lg text-center underline underline-offset-8 font-bold;
 }
 
-/* Side arrows, outside the card, as master's fullwidth slider. */
-.s-block--offers-products {
-  .scroll-carousel {
-    @apply relative;
-  }
+/* The offer photo follows the theme's product-image ratio (`ThemeLayout` puts
+   `product-card-img--<ratio>` on `.app-inner`); square is the fallback. */
+.discount-product-card__image {
+  aspect-ratio: var(--discount-product-img-ratio, 1 / 1);
+}
 
-  .scroll-carousel__foot {
-    @apply absolute inset-x-0 top-1/2 z-[2] m-0 -translate-y-1/2 pointer-events-none;
-  }
+.product-card-img--landscape .discount-product-card__image {
+  --discount-product-img-ratio: 4 / 3;
+}
 
-  .scroll-carousel__nav {
-    @apply w-full justify-between pointer-events-none;
-  }
-
-  .scroll-carousel__count {
-    @apply hidden;
-  }
-
-  .scroll-carousel__nav button {
-    @apply pointer-events-auto h-12 w-12 shrink-0 rounded-full border-0 bg-white text-gray-800 shadow-md;
-
-    &:hover:not(:disabled) {
-      @apply bg-white text-primary;
-    }
-  }
+.product-card-img--portrait .discount-product-card__image {
+  --discount-product-img-ratio: 3 / 4;
 }
 
 /* The offer card itself (master's `<discount-product-card>` markup). */

@@ -248,19 +248,19 @@
     }
   }
 
-  /* subtitle → title → price */
+  /* subtitle → title → rating */
   .s-product-card-content-main {
     display: flex;
     flex-direction: column;
+    row-gap: 0.25rem;
   }
 
   .s-product-card-content-subtitle {
-    // order: -1;
-    @apply text-xs sm:text-sm mb-1;
+    @apply text-xs sm:text-sm mb-0;
   }
 
   .s-product-card-content-title {
-    @apply mb-1 text-base;
+    @apply mb-0 text-base;
   }
 }
 
@@ -291,65 +291,65 @@
 }
 
 /*
-  Product-card image ratio — auto / square / landscape / portrait.
-  `ThemeLayout` puts `product-card-img--<ratio>` on `.app-inner` from the
-  `product_card_img_ratio` theme setting.
+  Product-card image ratio — square / landscape / portrait / auto, from the
+  `product_card_img_ratio` theme setting (`ThemeLayout` puts
+  `product-card-img--<ratio>` on `.app-inner`).
 
-  `auto` is the old Twig Raed card, and what a store with no saved value gets, so
-  a store moving over looks the same: the image box takes the photo's own shape,
-  and the tallest card sets its row's height. A shorter photo in that row fills
-  its box and is cropped. Its `img` keeps the card's 300x300 attributes, so it holds a square until the photo loads. A skeleton
-  has no `img` and stays square. A `fit_type` card doesn't follow its photo: under
-  `auto` it is portrait (Twig gave it a 176-240px image instead).
+  The fixed ratios size the tile by its width alone: it never grows with the
+  row, so the card's spare height goes to the text below it. The engine
+  `<Image>` wrapper carries an inline `aspect-ratio`; every layer inside the
+  tile is stretched to fill it, so the photo crops to the chosen shape.
 
-  The fixed ratios:
-
-  Uses the padding-bottom % technique (like theme Matjar) rather than the
-  `aspect-ratio` property: the image box height comes from `padding-bottom`, and
-  everything inside — the `<a>`, the engine `<Image>` wrapper (which carries its
-  own inline `aspect-ratio`), the `<picture>` and the `<img>` — is stretched
-  absolutely to fill it.
+  `auto` keeps the old Twig card: the image box takes the photo's own shape and
+  fills the row's extra height; a shorter photo is cropped. A `fit_type` card
+  under `auto` is portrait, as before.
 */
-[class*='product-card-img--']:not(.product-card-img--auto) .s-product-card-vertical .s-product-card-image,
+[class*='product-card-img--']:not(.product-card-img--auto)
+  .s-product-card-vertical
+  .s-product-card-image,
 .product-card-img--auto .s-product-card-vertical.s-product-card-fit-height .s-product-card-image {
-  flex: 0 0 auto;
   position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: var(--product-card-img-ratio, 1 / 1);
   overflow: hidden;
-  height: 0;
-  aspect-ratio: auto;
 
   > a {
-    position: absolute;
-    inset: 0;
     display: block;
+    width: 100%;
+    height: 100%;
   }
 
-  [style*='aspect-ratio'] {
-    position: absolute;
-    inset: 0;
+  /* The engine `<Image>` wrapper (inline aspect-ratio) and any `<picture>`. */
+  > a > *,
+  picture {
+    display: block;
     width: 100%;
     height: 100%;
     aspect-ratio: auto !important;
   }
 
-  picture {
-    display: block;
-  }
-
-  picture,
   img {
     width: 100%;
     height: 100%;
   }
 }
 
-/* The fit-height card's image grows with a taller card in its row (`sm:flex-1`,
-   further down), which would bend the ratio: its text takes that room instead. */
-[class*='product-card-img--'] .s-product-card-vertical.s-product-card-fit-height .s-product-card-image {
-  flex: 0 0 auto;
+.product-card-img--landscape .s-product-card-vertical .s-product-card-image {
+  --product-card-img-ratio: 4 / 3;
 }
 
-.product-card-img--auto .s-product-card-vertical:not(.s-product-card-fit-height) .s-product-card-image:has(img) {
+.product-card-img--portrait .s-product-card-vertical .s-product-card-image,
+.product-card-img--auto .s-product-card-vertical.s-product-card-fit-height .s-product-card-image {
+  --product-card-img-ratio: 3 / 4;
+}
+
+/* `auto`: the photo's own shape, stretched to the row's tallest card. */
+.product-card-img--auto
+  .s-product-card-vertical:not(.s-product-card-fit-height)
+  .s-product-card-image:has(img) {
   display: flex;
   flex: 1 1 auto;
   height: auto;
@@ -377,19 +377,10 @@
 }
 
 /* A row's extra height goes to the photo, as in Twig, not to the text under it. */
-.product-card-img--auto .s-product-card-vertical:not(.s-product-card-fit-height) .s-product-card-content {
+.product-card-img--auto
+  .s-product-card-vertical:not(.s-product-card-fit-height)
+  .s-product-card-content {
   flex: 0 0 auto;
-}
-
-.product-card-img--square .s-product-card-vertical .s-product-card-image {
-  padding-bottom: 100%;
-}
-.product-card-img--landscape .s-product-card-vertical .s-product-card-image {
-  padding-bottom: 75%;
-}
-.product-card-img--portrait .s-product-card-vertical .s-product-card-image,
-.product-card-img--auto .s-product-card-vertical.s-product-card-fit-height .s-product-card-image {
-  padding-bottom: 133.3333%;
 }
 
 /* Product page — tighten the title's bottom margin (engine renders it as mb-6) */
@@ -449,15 +440,11 @@ salla-gifting {
   overflow: visible;
 }
 
-/* Promotion badge — pill on the image corner */
+/* The engine's own promotion badge is replaced by the theme's
+   `.product-card-promotion` chip (portaled by `ProductCard.tsx`), so hide the
+   duplicate everywhere it would otherwise render. */
 .s-product-card-promotion-title {
-  top: 0.75rem;
-  inset-inline-start: 0.75rem;
-  inset-inline-end: auto;
-  padding: 0.375rem 0.75rem;
-  border-radius: 9999px;
-  max-width: calc(100% - 1.5rem);
-  @apply bg-primary text-base-100 text-[11px] font-semibold leading-none shadow-sm;
+  display: none !important;
 }
 
 /* Add to cart sticky bar */
@@ -1197,8 +1184,23 @@ salla-gifting {
   @apply p-0 px-2;
 }
 
+/* One vertical rhythm for the vertical card: title block, price, then the
+   actions. `main` takes the row's spare height, so the price and the footer
+   stay together at the bottom and line up across the cards of a row. */
+.s-product-card-vertical .s-product-card-content {
+  row-gap: 0.5rem;
+}
+
+.s-product-card-vertical .s-product-card-content-main {
+  flex: 1 1 auto;
+}
+
+.s-product-card-vertical .s-product-card-content-footer {
+  margin-top: 0;
+}
+
 .s-product-card-content-title {
-  @apply mb-2 leading-6;
+  @apply mb-0 leading-6;
 }
 
 .s-product-card-content-title a {
@@ -1210,7 +1212,7 @@ salla-gifting {
 }
 
 .s-product-card-content-subtitle {
-  @apply text-xs opacity-80;
+  @apply text-xs opacity-80 mb-0;
 }
 
 .s-product-card-content-sub {
@@ -1242,7 +1244,7 @@ salla-gifting {
 /* Full star row portaled below the title (kept out of the price row, where it
    is squeezed on half-width mobile cards). */
 .product-card-rating {
-  @apply mt-0.5 flex items-center;
+  @apply mt-0 flex items-center;
 }
 
 /* Out-of-stock ribbon — Twig's diagonal corner band. Rendered by
@@ -1281,7 +1283,7 @@ salla-gifting {
   }
 
   .s-product-card-content-title {
-    @apply mb-1;
+    @apply mb-0;
   }
 
   .s-product-card-content-title a {
