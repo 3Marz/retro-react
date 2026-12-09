@@ -1927,7 +1927,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
 
 /* Phones show the title above the card; from `md` it moves inside the panel. */
 .offers-products__title {
-  @apply text-lg text-center underline underline-offset-8 font-bold;
+  @apply text-base md:text-lg text-center underline underline-offset-8 font-bold;
 }
 
 /* The offer photo follows the theme's product-image ratio (`ThemeLayout` puts
@@ -1955,7 +1955,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   /* Master's offer price: the sale figure in the text colour, the old price
      muted and struck through (the theme's card price is red). */
   &__price {
-    @apply flex items-center gap-1 text-lg whitespace-nowrap;
+    @apply flex items-center gap-1 text-base md:text-lg whitespace-nowrap;
     color: inherit;
 
     b {
@@ -1963,7 +1963,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
     }
 
     span {
-      @apply text-sm opacity-60 line-through;
+      @apply text-xs md:text-sm opacity-60 line-through;
     }
   }
 
@@ -1976,16 +1976,55 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   }
 
   &__actions {
-    @apply flex gap-1 w-5/6;
+    @apply flex items-center;
+
+    /* The deferred add-to-cart is wrapped in a bare <div>; stretch that, then
+       the element itself, so its `width="wide"` button fills the row. The
+       quick-view button stays its fixed circle. */
+    > div:has(salla-add-product-button),
+    > salla-add-product-button {
+      @apply flex-1 min-w-0;
+    }
 
     salla-add-product-button,
     .discount-product-card__add {
-      @apply flex-1 min-w-0;
+      @apply block w-full min-w-0;
+    }
+  }
+
+  /* The SDK's countdown list carries its own vertical margins and item padding,
+     which double the card's own gaps. Flatten them and keep the number/label
+     sizes in step with the rest of the card. */
+  &__countdown {
+    .s-count-down-list {
+      margin: 0 !important;
+      justify-content: center;
+    }
+
+    .s-count-down-item {
+      padding-block: 0.25rem;
+      font-size: 1rem !important;
+    }
+
+    .s-count-down-item-label {
+      margin-top: 0.125rem !important;
+      font-size: 0.75rem !important;
+    }
+
+    @media (max-width: 767px) {
+      .s-count-down-item {
+        padding-block: 0.125rem;
+        font-size: 0.875rem !important;
+      }
+
+      .s-count-down-item-label {
+        font-size: 0.6875rem !important;
+      }
     }
   }
 
   &__quick-view.s-button-icon {
-    @apply h-10 w-10 min-w-0 shrink-0 m-0 rounded-full border-primary bg-transparent text-primary;
+    @apply h-9 w-9 md:h-10 md:w-10 min-w-0 shrink-0 m-0 rounded-full border-primary bg-transparent text-primary;
 
     &:hover:not(:disabled) {
       @apply bg-primary text-primary-reverse;

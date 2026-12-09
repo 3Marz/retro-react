@@ -115,7 +115,7 @@ export function DiscountProductCard({ product, offerTitle }: DiscountProductCard
     <div className="discount-product-card flex flex-col md:flex-row w-full md:h-96">
       <Link
         to={product.url}
-        className="discount-product-card__image block w-full max-w-[20rem] mx-auto md:mx-0 md:h-96 md:w-auto md:shrink-0 md:max-w-none rounded-3xl border border-base-200 shadow-md overflow-hidden"
+        className="discount-product-card__image block w-full mx-auto md:mx-0 md:h-96 md:w-auto md:shrink-0 md:max-w-none rounded-3xl border border-base-200 shadow-md overflow-hidden"
       >
         {image ? (
           <Image
@@ -130,17 +130,17 @@ export function DiscountProductCard({ product, offerTitle }: DiscountProductCard
         )}
       </Link>
 
-      <div className="discount-product-card__body w-full h-72 md:h-auto gap-6 flex md:flex-col justify-center items-start md:items-center">
+      <div className="discount-product-card__body w-full gap-4 md:gap-6 flex md:flex-col justify-center items-start md:items-center">
         {offerTitle && (
           <h2 className="text-lg text-center underline underline-offset-8 md:text-xl font-bold hidden md:block">
             {offerTitle}
           </h2>
         )}
 
-        <div className="discount-product-card__panel p-3 bg-base-50 flex flex-col gap-2 md:gap-3 justify-center items-center border border-base-200 shadow-md md:w-full w-[90%] border-t-0 md:border-t md:ltr:border-l-0 md:rtl:border-r-0 rounded-b-3xl md:ltr:rounded-bl-none md:rtl:rounded-br-none md:ltr:rounded-r-3xl md:rtl:rounded-l-3xl">
+        <div className="discount-product-card__panel p-3 md:p-5 bg-base-50 flex flex-col gap-2 md:gap-3 justify-center items-center border border-base-200 shadow-md md:w-full w-[90%] border-t-0 md:border-t md:ltr:border-l-0 md:rtl:border-r-0 rounded-b-3xl md:ltr:rounded-bl-none md:rtl:rounded-br-none md:ltr:rounded-r-3xl md:rtl:rounded-l-3xl">
           <Link
             to={product.url}
-            className="discount-product-card__name text-base md:text-lg font-normal hover:underline underline-offset-4 text-center"
+            className="discount-product-card__name text-sm md:text-lg font-normal hover:underline underline-offset-4 text-center leading-snug line-clamp-2"
           >
             {product.name}
           </Link>
@@ -159,7 +159,7 @@ export function DiscountProductCard({ product, offerTitle }: DiscountProductCard
             </div>
           )}
 
-          <div className="discount-product-card__actions flex justify-center gap-1 w-5/6">
+          <div className="discount-product-card__actions flex justify-center gap-2 w-full md:w-5/6">
             <SallaAddProductButton
               width="wide"
               className="discount-product-card__add"
@@ -169,13 +169,13 @@ export function DiscountProductCard({ product, offerTitle }: DiscountProductCard
             >
               {product.status === 'sale' && (
                 <i
-                  className={`text-base mx-1 md:mx-2 sicon-${
+                  className={`text-sm md:text-base mx-1 md:mx-2 sicon-${
                     product.type === 'booking' ? 'calendar-time' : 'shopping-bag'
                   }`}
                   aria-hidden="true"
                 />
               )}
-              <span>{addButtonLabel(product, t)}</span>
+              <span className="text-sm">{addButtonLabel(product, t)}</span>
             </SallaAddProductButton>
 
             <SallaButton
