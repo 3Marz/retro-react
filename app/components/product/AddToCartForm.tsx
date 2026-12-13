@@ -95,10 +95,10 @@ function WeightAndSizeGuideSection({ product }: { product: Product }) {
   if (!product.weight && !product.has_size_guide) return null;
 
   return (
-    <section>
+    <section className="p-5 mb-1">
       {product.weight && (
         <div
-          className={`center-between ${product.has_size_guide ? 'pb-5 mb-5 border-b-[1px]' : ''}`}
+          className={`center-between ${product.has_size_guide ? 'pb-5 mb-5 border-b-[1px] border-base-300' : ''}`}
         >
           <b className="form-label rtl:space-x-reverse space-x-1">
             <i className="sicon-luggage-cart"></i>
@@ -150,12 +150,13 @@ function AttachmentsSection({
   const fileId = `file_${product.id}`;
 
   return (
-    <section>
+    <section className="p-5 rounded-neo mb-5">
       <div className="sm:grid sm:grid-cols-3 sm:gap-4 sm:items-start">
-        <div className="form-label">
+        <label className="flex gap-3 text-xl">
+          <i className="sicon-edit"></i>
           <b className="block">{t('pages.products.attachments')}</b>
-        </div>
-        <div className="mt-1 sm:mt-0 sm:col-span-2 text-end">
+        </label>
+        <div className="mt-2 sm:mt-0 sm:col-span-2 text-end">
           <div className="flex rtl:space-x-reverse space-x-3">
             {product.can_add_note && (
               <button
@@ -302,14 +303,17 @@ function StickyQuantityField({ product }: { product: Product }) {
   }
 
   return (
-    <SallaQuantityInput
-      ref={quantityRef}
-      max={product.max_quantity ?? undefined}
-      value={1}
-      name="quantity"
-      aria-label={t('pages.products.quantity')}
-      className="border-gray-200 flex ms-auto"
-    />
+    <div className="sticky-product-bar__quantity flex flex-col gap-2 my-2">
+      <label className="form-label opacity-80">{t('pages.products.quantity')}</label>
+      <SallaQuantityInput
+        ref={quantityRef}
+        max={product.max_quantity ?? undefined}
+        value={1}
+        name="quantity"
+        aria-label={t('pages.products.quantity')}
+        className="border-gray-200 flex"
+      />
+    </div>
   );
 }
 
@@ -325,6 +329,7 @@ function StickyProductBar({
   priceBump: number;
   hasPreorder: boolean;
 }) {
+  const { t } = useTranslation();
   const { store } = useTwilight();
   // The storefront API doesn't send `can_quick_buy` for a product, so gating on it
   // alone never shows the buy-now (+ Apple Pay) widget. Fall back to the store's
@@ -341,13 +346,17 @@ function StickyProductBar({
   const soldOut = product.is_out_of_stock && product.status !== 'out-and-notify';
   return (
     <section
-      className={`sticky-product-bar bg-white${soldOut ? ' sticky-product-bar--sold-out' : ''}`}
+      className={`w-full sticky-product-bar${stickyAddToCart ? ' bg-base-50 sm:bg-transparent shadow-sm z-10' : ''}${soldOut ? ' sticky-product-bar--sold-out' : ''}`}
     >
-      {/* Live price on the start side, quantity stepper on the end side
-          (replaces the standalone price section and the "Quantity" label). */}
-      <div className="sticky-product-bar__quantity center-between mb-5">
-        <StickyPriceDisplay product={product} priceBump={priceBump} />
+      {/* Master's quantity/price row: quantity on the start side, the final
+          price on the end side, each under its label. */}
+      <div className="sticky-product-bar__row flex gap-4 justify-between items-end w-full px-3 sm:px-0">
         <StickyQuantityField product={product} />
+
+        <div className="sticky-product-bar__price flex flex-col gap-2 my-2">
+          <label className="form-label opacity-80">{t('pages.products.price')}</label>
+          <StickyPriceDisplay product={product} priceBump={priceBump} />
+        </div>
       </div>
 
       <SallaAddProductButton
@@ -389,12 +398,12 @@ function StickyProductBar({
 }
 
 /**
- * Theme fork of the engine `AddToCartForm`.
+ * Theme fork of the engine `AddToCartForm`, following master's
+ * `partials/product/options.twig` + `single.twig` form: options, bundle,
+ * weight/size-guide, attachments, pre-order countdown, then the
+ * quantity/price row and add-to-cart. The collapsible options panel and the
+ * mobile sticky bar are kept from the React theme.
  *
- * Differs from the engine version: the form is a `flex flex-col gap-8` column and its
- * section blocks (weight / size-guide, attachments, price, quantity) render flat:
- * no `bg-white` card padding, no `rounded`, no per-block `mb`. The sticky
- * add-to-cart bar keeps `bg-white` for its mobile fixed-position backdrop.
  * Upgrade notes: `FORKS.md`.
  */
 export function AddToCartForm({
@@ -466,7 +475,7 @@ export function AddToCartForm({
   return (
     <form
       ref={formRef}
-      className="form product-form mt-6 flex flex-col gap-8"
+      className="form product-form mt-5"
       encType="multipart/form-data"
       method="post"
       onClickCapture={handleQuickBuyClick}
@@ -504,7 +513,7 @@ export function AddToCartForm({
       {formEndSlot}
 
       {hasPreorder ? (
-        <section className="mt-5">
+        <section className="mt-5 p-5">
           <SallaCountDown preOrder={JSON.stringify(product.preorder)} boxed labeled />
         </section>
       ) : null}

@@ -85,7 +85,7 @@ describe('footer skin (master)', () => {
     const pill = declarations(root, '.store-footer__localization');
 
     expect(pill['border-radius']).toBe('0.375rem');
-    expect(pill.color).toContain('rgb(55 65 81');
+    expect(pill.color).toBe('var(--base-100)');
     expect(declarations(root, 'body.footer-is-dark .store-footer__localization')['border-color']).toBe(
       'var(--base-100)'
     );

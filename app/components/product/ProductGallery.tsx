@@ -9,8 +9,6 @@ import { isNativeApp } from '@salla.sa/twilight-theme-engine/native-app';
 import type { Product, ProductImage } from '@salla.sa/twilight-theme-engine/types';
 import { ArrowRightIcon } from '../icons';
 import { useHydrated } from '../../hooks/useHydrated';
-import { useMobileViewport } from '../../hooks/useMobileViewport';
-import { ProductMetadata } from './ProductMetadata';
 
 export interface ProductGalleryProps {
   product: Product;
@@ -54,15 +52,12 @@ function sliderObjectFit(raw: unknown): ObjectFit {
 /**
  * Theme fork of the engine `ProductGallery`.
  *
- * Differs from upstream in four ways:
+ * Differs from upstream in three ways:
  *  - the thumbnails slider runs `slidesPerView: 'auto'` (`thumbsConfig`). The
  *    theme sizes thumbs to a fixed 80px in `slider.scss`; with the engine
  *    default (`slidesPerView: 4`) Swiper lays the track out for quarter-width
  *    slides, so a product with few images left a long, mostly empty track.
  *    `'auto'` makes Swiper measure the real CSS width instead.
- *  - `<SallaMetadata>` (specs table) renders here, below the slider, instead of
- *    in the buy-box column — so the column drops its `md:sticky` when a product
- *    has metadata.
  *  - the Salla app's gallery opens through `salla.mobile.openGallery` on the
  *    tapped item, as the engine does from twilight-platform #439 (not in an
  *    engine release yet).
@@ -81,7 +76,6 @@ export function ProductGallery({ product }: ProductGalleryProps) {
   const sliderRef = useRef<ComponentRef<typeof SallaSlider>>(null);
   const objectFit = sliderObjectFit(theme.settings.slider_background_size);
   const hydrated = useHydrated();
-  const isMobile = useMobileViewport();
   // `onAfterInit` fires once Swiper actually finishes laying the slider out —
   // later than `hydrated` (which only means React has mounted; the slider web
   // component upgrades and initializes on its own, separate timeline).
@@ -138,13 +132,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
   };
 
   return (
-    // Sticky only when there's nothing under the slider; with `<SallaMetadata>`
-    // below it the column is tall, so let it scroll with the page instead.
-    // `top-24` clears the sticky header once stuck — `md:` scoped to match
-    // `md:sticky`. Unscoped, `relative` (below) made `top` apply on mobile
-    // too, visually shifting the whole gallery down 96px while the content
-    // after it (ProductDetails' title / tags) still flowed right where the
-    // gallery would have sat unshifted — the two rendered on top of each other.
+    // Sticky under the header, as in master's `single.twig` sidebar.
     <div className={galleryClassName(product, images[0])}>
       {/* Mobile: a floating bar over the top of the image — back on one side,
           wishlist + share on the other. Hidden until hydrated, then slides
@@ -185,7 +173,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
       <SallaSlider
         ref={sliderRef}
         id={sliderId}
-        className="details-slider rounded image-slider"
+        className="details-slider rounded-md image-slider"
         type="thumbs"
         pagination
         loop={false}
@@ -204,7 +192,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
         )}
 
         {product.calories && (
-          <div className="absolute z-[2] top-4 rtl:left-4 ltr:right-4 bg-white shadow-sm flex flex-col justify-center items-center rounded-full w-20 h-20 md:w-24 md:h-24">
+          <div className="absolute border border-base-200 z-[2] top-4 rtl:left-4 ltr:right-4 bg-base-50 shadow-sm flex flex-col justify-center items-center rounded-full w-20 h-20 md:w-24 md:h-24">
             <span className="text-red-500 text-xl leading-none font-bold">{product.calories}</span>
             <span className="text-xs text-gray-500">
               {t('pages.products.calories', 'Calories')}
@@ -251,24 +239,10 @@ export function ProductGallery({ product }: ProductGalleryProps) {
             alt=""
             className="h-full w-full"
             objectFit={objectFit}
-            aspectRatio="1/1"
             priority
             noWrapper
           />
         </div>
-      )}
-
-      {/* Product metadata / specs — on `md`+ it renders here, below the slider.
-          On mobile it moves to the end of the description in `ProductDetails`.
-          Both copies render until hydration completes (matches the pre-hydration
-          CSS-hidden state exactly, so no SSR/first-paint mismatch) — once
-          `hydrated`, only the copy the current viewport actually shows stays
-          mounted, so a `has_metadata` product doesn't run two full
-          `<SallaMetadata>` instances (each its own async spec fetch, its own
-          MutationObserver, its own click listener) for the rest of the page's
-          life on every load. */}
-      {product.has_metadata && (!hydrated || !isMobile) && (
-        <ProductMetadata className="mt-8 hidden md:block" />
       )}
     </div>
   );
@@ -278,8 +252,7 @@ function galleryClassName(product: Product, first: ProductImage | undefined): st
   return [
     'product-gallery',
     first?.three_d_image_url && 'product-gallery--model',
-    'sidebar relative md:top-24 w-full md:!w-2/4 rtl:ml-8 ltr:mr-8 pb-8 md:pb-16 overflow-hidden shrink-0',
-    !product.has_metadata && 'md:sticky',
+    'sidebar relative md:sticky top-32 w-full md:!w-2/4 rtl:ml-8 ltr:mr-8 mb-5 md:mb-0 overflow-hidden shrink-0',
   ]
     .filter(Boolean)
     .join(' ');
@@ -318,8 +291,6 @@ function ImageSlide({
   lightboxReady: RefObject<boolean>;
   onNativeOpen: (image: ProductImage) => boolean;
 }) {
-  const [loaded, setLoaded] = useState(false);
-
   if (image.three_d_image_url) {
     return (
       // biome-ignore lint/a11y/noStaticElementInteractions: model-viewer is an interactive web component.
@@ -362,19 +333,17 @@ function ImageSlide({
       aria-label={product.name}
       className={`swiper-slide magnify-wrapper homeslider__slide ${image.video_url ? 'video-entry' : ''}`}
     >
-      <div className={`w-full ${loaded ? '' : 'aspect-square bg-gray-100 animate-pulse'}`}>
-        <Image
-          id={String(image.id)}
-          src={image.url}
-          alt={image.alt || product.name}
-          className="h-full w-full"
-          objectFit={objectFit}
-          aspectRatio="1/1"
-          priority={index === 0}
-          noWrapper
-          onLoad={() => setLoaded(true)}
-        />
-      </div>
+      {/* Master's slide: the photo at its natural height (the slider is
+          auto-height), fitted by `slider_background_size`. */}
+      <Image
+        id={String(image.id)}
+        src={image.url}
+        alt={image.alt || product.name}
+        className="h-full w-full"
+        objectFit={objectFit}
+        priority={index === 0}
+        noWrapper
+      />
     </a>
   );
 }

@@ -145,7 +145,7 @@
 
   /* --- language / currency trigger -------------------------------------- */
   &__localization {
-    @apply inline-flex items-center gap-1.5 rounded-md border border-base-300 bg-gray-200/30 px-3.5 py-2 text-sm font-medium text-gray-700 transition-colors;
+    @apply inline-flex items-center gap-1.5 rounded-md border border-base-300 bg-gray-200/30 px-3.5 py-2 text-sm font-medium text-base-100 transition-colors;
     opacity: 1;
 
     &:hover {

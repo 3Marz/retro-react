@@ -15,11 +15,11 @@ salla-slider{
     }
 
     .s-slider-container{
-      @apply bg-white border-[1px] rounded;
+      @apply bg-transparent;
     }
 
     .swiper-slide{
-      @apply relative rounded bg-white ring-1 ring-inset ring-gray-100;
+      @apply relative bg-base-100 rounded-neo overflow-hidden;
     }
 
     /* Fixed 80×80 thumbnails. The theme `ProductGallery` fork runs the thumbs

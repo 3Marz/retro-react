@@ -383,16 +383,10 @@
   flex: 0 0 auto;
 }
 
-/* Product page — tighten the title's bottom margin (engine renders it as mb-6) */
-.main-content > h1 {
-  @apply mb-2.5;
-}
-
-/*
-  Product page data column — the SKU / remaining-quantity / availability rows are
-  rendered as padded, rounded white cards. Flatten them so they align with the
-  title / price above.
-*/
+/* Direct SDK-rendered blocks in the data column can arrive as padded white
+   cards; flatten those so they align with the title/price above. Master's own
+   rows (description card, availability) don't carry `bg-white`, so they keep
+   their surfaces. */
 .main-content > div.bg-white,
 .main-content > section.bg-white {
   padding: 0;
@@ -413,23 +407,18 @@ salla-gifting {
 }
 
 /*
-  Product page data column — the engine wraps each block (options, weight,
-  attachments, price, quantity) in a padded, rounded `bg-white` card with its
-  own `mb`. Strip the padding / radius / margin off the children and let the
-  form control the vertical rhythm with a single `gap`.
+  Product page form spacing follows master's `single.twig` + options partial:
+  each section carries its own padding/margin (weight `p-5 mb-1`, attachments
+  `p-5 rounded-neo mb-5`, pre-order `mt-5 p-5`). The React options panel is a
+  plain `<div>`, so it needs the gap master's `<salla-product-options>` had.
 */
 .product-form {
-  @apply mt-6 flex flex-col gap-5;
+  > .options-panel {
+    @apply mb-5;
+  }
 
   > salla-hook:empty {
     display: none;
-  }
-
-  > section,
-  .s-product-options-wrapper {
-    padding: 0;
-    border-radius: 0;
-    margin-bottom: 0;
   }
 }
 
@@ -475,7 +464,7 @@ salla-gifting {
         @apply translate-y-5 opacity-0 transition duration-700 ease-elastic w-full;
       }
 
-      &__price,
+      &:not(.sticky-product-bar--sold-out) &__price,
       .form-label {
         @apply hidden;
       }
@@ -507,15 +496,16 @@ salla-gifting {
     }
 
     /* Sold out with no "notify me" (`StickyProductBar`): nothing to buy, so the
-       bar is just the out-of-stock label — no stepper, no button. */
+       bar is just the out-of-stock label in the price block — no stepper, no
+       button, and the row centres it. */
     .sticky-product-bar--sold-out {
-      > :not(.sticky-product-bar__quantity),
-      .sticky-product-bar__quantity > :not(.out-of-stock) {
+      > div:has(> salla-add-product-button),
+      > salla-add-product-button,
+      .sticky-product-bar__quantity {
         display: none;
       }
 
-      /* The row is `center-between` for price + stepper; alone, the label sits in the middle. */
-      .sticky-product-bar__quantity {
+      .sticky-product-bar__row {
         justify-content: center;
       }
     }
@@ -724,7 +714,7 @@ salla-gifting {
      `.sidebar` above, so it briefly showed before hiding on every load.
      `ProductDetails.tsx` (the only thing that renders this) is exclusively
      used on the product page. */
-  .product-details__title-actions {
+  .product-details__share-row {
     display: none;
   }
 
@@ -1105,15 +1095,15 @@ salla-gifting {
   }
 }
 
-/* The slider skeleton takes the loaded slider's square and bottom gap (`slider.scss`),
-   so nothing moves when the slider replaces it. */
+/* The slider skeleton takes the loaded slider's natural height and bottom gap
+   (`slider.scss`), so nothing moves when the slider replaces it. */
 .product-gallery .s-skeleton-slider {
   @apply mb-2.5 md:mb-0;
 }
 
 .product-gallery .s-skeleton-slider-image {
   height: auto !important;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: auto;
 }
 
 /* A 3D model first: its slide is the model-viewer's 500px minimum, not a square. */
@@ -1128,12 +1118,19 @@ salla-gifting {
   overflow: hidden;
 }
 
-/* ProductGallery's SSR copy of the first image, over the slider skeleton until Swiper is up. */
+/* ProductGallery's SSR copy of the first image, in flow over the slider
+   skeleton until Swiper is up: it gives the gallery the photo's natural
+   height (the skeleton's own is auto), then unmounts once the real slider is
+   laid out. */
 .product-gallery__poster {
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
+  position: relative;
   z-index: 2;
+}
+
+/* While the poster is up it is the gallery's height; the empty skeleton under
+   it would only add its own bar on top. */
+.product-gallery:has(.product-gallery__poster) .s-skeleton-slider {
+  display: none;
 }
 
 /* =========================================================================

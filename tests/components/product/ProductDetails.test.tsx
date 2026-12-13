@@ -213,7 +213,7 @@ describe('ProductDetails wishlist heart', () => {
   });
 
   const heart = (container: HTMLElement) =>
-    container.querySelector('.product-details__title-actions .btn--wishlist');
+    container.querySelector('.product-details__share-row .btn--wishlist');
 
   it('shows a saved product as added', async () => {
     const { container } = render(<ProductDetails product={makeProduct({ id: 111 })} />);
@@ -267,7 +267,7 @@ describe('ProductDetails price', () => {
     );
 
     const price = () =>
-      [...container.querySelectorAll('p')].find((p) => p.textContent?.includes('118.66'));
+      [...container.querySelectorAll('h2')].find((el) => el.textContent?.includes('118.66'));
     await waitFor(() => expect(price()?.textContent).toContain('EUR'));
     expect(price()?.querySelector('.sicon-sar')).toBeNull();
   });
@@ -285,18 +285,17 @@ describe('ProductDetails remaining quantity', () => {
     expect(container.textContent).not.toContain('blocks.product.in_stock');
   });
 
-  it('keeps the in stock row while quantity is left', async () => {
+  it('shows the remaining count while quantity is left, as Twig does', async () => {
     const { container } = render(
       <ProductDetails product={makeProduct({ can_show_remained_quantity: true, quantity: 19 })} />
     );
-
-    await waitFor(() => expect(container.textContent).toContain('blocks.product.in_stock (19)'));
-    expect(container.textContent).not.toContain('pages.products.remained');
+    expect(container.textContent).toContain('pages.products.remained');
+    expect(container.textContent).toContain('19');
   });
 
-  // The sold / remaining box (`mb-5 inline-flex text-sm`).
+  // The sold / remaining box (`py-2.5 mb-5 rounded-md inline-flex text-sm`).
   const quantityBox = (container: HTMLElement) =>
-    container.querySelector('div.mb-5.inline-flex.text-sm');
+    container.querySelector('div.rounded-md.inline-flex.text-sm');
 
   it('leaves no empty gap for a product that sold 0 with the remaining count hidden', async () => {
     const { container } = render(

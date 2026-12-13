@@ -1,4 +1,4 @@
-import { Fragment, useRef, useState, type MouseEvent } from 'react';
+import { useRef, useState, type MouseEvent } from 'react';
 import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
 import { HookName } from '@salla.sa/twilight-theme-engine/types/hooks';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
@@ -10,8 +10,6 @@ import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { SallaRatingStars } from '@salla.sa/twilight-components-react/rating-stars';
 import { SallaSocialShare } from '@salla.sa/twilight-components-react/social-share';
 import { SallaInstallment } from '@salla.sa/twilight-components-react/installment';
-import { useHydrated } from '../../hooks/useHydrated';
-import { useMobileViewport } from '../../hooks/useMobileViewport';
 import { youtubeFacades } from '../../lib/descriptionVideos';
 import { ProductMetadata } from './ProductMetadata';
 import { WishlistHeartButton } from './WishlistHeartButton';
@@ -26,14 +24,15 @@ interface ProductDetailsProps {
 }
 
 /**
- * Theme fork of the engine `ProductDetails`.
+ * Theme fork of the engine `ProductDetails`, following the Twig product page
+ * (`src/views/pages/product/single.twig` on master): title, subtitle, rating,
+ * tags, price, share/wishlist, description card, sold/remaining, SKU,
+ * installment, metadata and availability in that order.
  *
- * Differs from the engine version: the data-column blocks (title, SKU row,
- * availability, sold / remaining quantity) render flat: no `bg-white`, no
- * `rounded`, no card padding. The `.product-form` `gap` / element `mb`
- * classes control the vertical rhythm. The brand logo passes `objectFit="contain"`
- * to `<Image>` rather than an `object-contain` class, which the component's own
- * `object-cover` default overrides. Upgrade notes: `FORKS.md`.
+ * On phones the share/wishlist row is hidden (`product.scss`); the gallery's
+ * floating bar carries those actions instead.
+ *
+ * Upgrade notes: `FORKS.md`.
  */
 export function ProductDetails({
   product,
@@ -42,8 +41,6 @@ export function ProductDetails({
   showTags = true,
 }: ProductDetailsProps) {
   const { t } = useTranslation();
-  const hydrated = useHydrated();
-  const isMobile = useMobileViewport();
 
   // Context for all product hooks - contains product data
   const productHookContext = { product };
@@ -67,25 +64,13 @@ export function ProductDetails({
         </div>
       )}
 
-      <div className="mb-2.5 flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-xl md:text-2xl leading-10 font-bold text-gray-800">{product.name}</h1>
-          {product.subtitle && (
-            <h2 className="product-entry__sub-title text-sm text-gray-500 leading-6 font-normal">
-              {product.subtitle}
-            </h2>
-          )}
-        </div>
+      <h1 className="text-xl/8 md:text-2xl/10 font-bold mb-3 text-text-color">{product.name}</h1>
 
-        {/* share + wishlist, pulled up beside the title on the end side.
-            On mobile these move to the gallery overlay bar (`ProductGallery`),
-            so this copy is hidden — see `product.scss`. */}
-        <div className="product-details__title-actions flex shrink-0">
-          <SallaSocialShare className="inline-flex" aria-label="social share" />
-
-          <TitleWishlistButton productId={Number(product.id)} />
-        </div>
-      </div>
+      {product.subtitle && (
+        <h2 className="product-entry__sub-title text-sm text-text-color opacity-80 leading-6 mb-2.5">
+          {product.subtitle}
+        </h2>
+      )}
 
       {product.rating && (
         <div className="product-details__rating">
@@ -97,38 +82,37 @@ export function ProductDetails({
         <small className="color-grey">{t('pages.products.tax_included')}</small>
       )}
 
-      <ProductPrice product={product} />
-
-      <ProductDescription product={product} />
-
-      {/* Metadata / specs — mobile only. On `md`+ it renders under the gallery
-          slider instead (`ProductGallery`) — same hydration-gated mounting
-          there, so together the two never run two `<SallaMetadata>` instances
-          at once past first paint; see the comment on that copy. */}
-      {product.has_metadata && (!hydrated || isMobile) && (
-        <ProductMetadata className="mb-3 md:hidden" />
-      )}
-
       {!!product.tags?.length && showTags && (
-        <div className="mb-3">
-          {product.tags.map((tag, index, tags) => (
-            <Fragment key={tag.name}>
-              <Link
-                to={tag.url}
-                className="rtl:ml-2 ltr:mr-2 inline-flex text-gray-500 hover:text-primary underline text-sm mb-1"
-              >
-                {tag.name}
-              </Link>
-              {index < tags.length - 1 && ','}
-            </Fragment>
+        <div className="mb-5 space-x-2 rtl:space-x-reverse">
+          {product.tags.map((tag) => (
+            <Link
+              key={tag.name}
+              to={tag.url}
+              className="py-1 px-2 transition-all border hover:bg-base-200 border-base-200 text-text-color rounded-full text-xs"
+            >
+              {tag.name}
+            </Link>
           ))}
         </div>
       )}
 
+      <ProductPrice product={product} />
+
+      {/* Share + wishlist under the price, as in master's `single.twig`. On
+          phones this row is hidden (`product.scss`); the gallery's floating
+          bar carries the same actions instead. */}
+      <div className="product-details__share-row flex rtl:space-x-reverse space-x-1 mt-3">
+        <SallaSocialShare className="inline-flex mb-3" aria-label="social share" />
+
+        <TitleWishlistButton productId={Number(product.id)} />
+      </div>
+
+      <ProductDescription product={product} />
+
       <ProductQuantityInfo product={product} />
 
       {sku && (
-        <div className="mb-4 flex justify-between sm:grid sm:grid-cols-3">
+        <div className="mb-4 flex justify-between sm:grid sm:grid-cols-3 rounded-md px-4 py-2">
           <div className="flex items-center">
             <i className="sicon-barcode mx-1"></i>
             {t('pages.products.sku')}
@@ -138,7 +122,7 @@ export function ProductDetails({
       )}
 
       {barcode && (
-        <div className="mb-4 flex justify-between sm:grid sm:grid-cols-3">
+        <div className="mb-4 flex justify-between sm:grid sm:grid-cols-3 rounded-md px-4 py-2">
           <div className="flex items-center">
             <i className="sicon-barcode mx-1"></i>
             {t('pages.products.barcode')}
@@ -147,13 +131,25 @@ export function ProductDetails({
         </div>
       )}
 
+      <HookSlot name={HookName.PRODUCT_DESCRIPTION} context={productHookContext} />
+
+      <SallaInstallment
+        price={String(
+          typeof product.base_currency_price === 'object'
+            ? product.base_currency_price.amount
+            : product.base_currency_price
+        )}
+      />
+
+      {product.has_metadata && <ProductMetadata />}
+
       {product.show_availability && (
-        <section className="mb-5 last:mb-0">
+        <section className="p-5 rounded-md mb-5 last:mb-0">
           <div className="center-between">
-            <span className="flex items-center text-base">
+            <label className="flex items-center text-base">
               <span className="sicon-location rtl:ml-1 ltr:mr-1"></span>
               <span className="inline-block">{t('pages.products.availability')}</span>
-            </span>
+            </label>
             <div className="mt-1 sm:mt-0 sm:col-span-2 text-end">
               <div className="flex rtl:space-x-reverse space-x-3">
                 {/* A button, not `href="#!"`: it opens the branch picker and leaves the URL
@@ -176,16 +172,6 @@ export function ProductDetails({
           </div>
         </section>
       )}
-
-      <HookSlot name={HookName.PRODUCT_DESCRIPTION} context={productHookContext} />
-
-      <SallaInstallment
-        price={String(
-          typeof product.base_currency_price === 'object'
-            ? product.base_currency_price.amount
-            : product.base_currency_price
-        )}
-      />
     </>
   );
 }
@@ -198,7 +184,7 @@ function TitleWishlistButton({ productId }: { productId: number }) {
     <WishlistHeartButton
       productId={productId}
       pressed={wishlist.has(productId)}
-      className={`btn--wishlist animated hidden sm:inline-flex ${wishlist.has(productId) ? 'is-added' : 'not-added'}`}
+      className={`btn--wishlist animated ${wishlist.has(productId) ? 'is-added' : 'not-added'}`}
       onClick={() => window.salla?.wishlist.toggle(productId)}
       ariaLabel={t('pages.products.add_to_wishlist', 'Add to wishlist')}
     />
@@ -211,24 +197,34 @@ function ProductPrice({ product }: { product: Product }) {
   const priceCurrency = getActiveCurrency(product.currency);
 
   return (
-    <div className="flex whitespace-nowrap gap-4 items-center mb-2.5">
-      <div
-        className={`${product.is_on_sale ? '' : 'hidden'} space-x-2 rtl:space-x-reverse whitespace-nowrap`}
-      >
-        <p className="text-red-800 font-bold text-xl inline-block">
-          {product.sale_price} <CurrencySymbol currency={priceCurrency} />
-        </p>
-        <span className="text-gray-500 line-through">
-          {product.regular_price} <CurrencySymbol currency={priceCurrency} />
-        </span>
+    <section className="total-price-container flex bg-transparent">
+      <div className="w-full">
+        <div className="flex whitespace-nowrap price-wrapper gap-4 items-center">
+          <div
+            className={`${product.is_on_sale ? '' : 'hidden'} price_is_on_sale space-x-2 rtl:space-x-reverse whitespace-nowrap`}
+          >
+            <h2 className="text-red-800 text-xl inline-block">
+              {product.sale_price} <CurrencySymbol currency={priceCurrency} />
+            </h2>
+            <span className="text-gray-500 line-through">
+              {product.regular_price} <CurrencySymbol currency={priceCurrency} />
+            </span>
+          </div>
+          <div
+            className={`starting-or-normal-price gap-4 ${product.is_on_sale ? 'hidden' : 'flex'}`}
+          >
+            {product.starting_price && <span>{t('pages.products.starting_price')}</span>}
+            <h2 className="total-price text-text-color opacity-80 text-xl inline-block">
+              {product.starting_price ?? product.price} <CurrencySymbol currency={priceCurrency} />
+            </h2>
+          </div>
+        </div>
+
+        <div className="out-of-stock min-h-7 leading-7 hidden text-base text-red-600 !opacity-50 font-bold">
+          {t('pages.products.out_of_stock')}
+        </div>
       </div>
-      <div className={`gap-4 ${product.is_on_sale ? 'hidden' : 'flex'}`}>
-        {product.starting_price && <span>{t('pages.products.starting_price')}</span>}
-        <p className="font-bold text-xl inline-block">
-          {product.starting_price ?? product.price} <CurrencySymbol currency={priceCurrency} />
-        </p>
-      </div>
-    </div>
+    </section>
   );
 }
 
@@ -269,43 +265,47 @@ function ProductDescription({ product }: { product: Product }) {
 
   if (product.has_read_more) {
     return (
-      <div className="product__description leading-7 mb-3">
-        <article
-          ref={articleRef}
-          className="article article--main relative leading-8 overflow-hidden transition-[max-height] duration-300 py-4 focus:outline-none"
-          id="more-content"
-          tabIndex={-1}
-          style={{ maxHeight: isExpanded ? 'none' : '5.25rem' }}
-          onClick={playVideo}
-          dangerouslySetInnerHTML={{ __html: description }}
-        />
-        {/* Fades out once used, so it is also `inert`; focus moves to the text it revealed
-            rather than dropping to the top of the page. */}
-        <button
-          type="button"
-          id="btn-show-more"
-          aria-expanded={isExpanded}
-          aria-controls="more-content"
-          inert={isExpanded}
-          className={`link--primary inline-block mt-2 cursor-pointer bg-transparent border-0 p-0 ${isExpanded ? 'is-expanded' : ''}`}
-          onClick={() => {
-            setIsExpanded(true);
-            articleRef.current?.focus({ preventScroll: true });
-          }}
-        >
-          {t('pages.products.read_more')}
-        </button>
+      <div className="bg-base-50 border border-base-200 md:p-3 p-2 shadow-sm rounded-2xl mx-2 mb-2">
+        <div className="product__description leading-7">
+          <article
+            ref={articleRef}
+            className="article article--main relative leading-8 overflow-hidden transition-all max-h-0 duration-300 py-4 focus:outline-none"
+            id="more-content"
+            tabIndex={-1}
+            style={{ maxHeight: isExpanded ? 'none' : '5.25rem' }}
+            onClick={playVideo}
+            dangerouslySetInnerHTML={{ __html: description }}
+          />
+          {/* Fades out once used, so it is also `inert`; focus moves to the text it revealed
+              rather than dropping to the top of the page. */}
+          <button
+            type="button"
+            id="btn-show-more"
+            aria-expanded={isExpanded}
+            aria-controls="more-content"
+            inert={isExpanded}
+            className={`link--primary inline-block mt-2 cursor-pointer bg-transparent border-0 p-0 ${isExpanded ? 'is-expanded' : ''}`}
+            onClick={() => {
+              setIsExpanded(true);
+              articleRef.current?.focus({ preventScroll: true });
+            }}
+          >
+            {t('pages.products.read_more')}
+          </button>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="product__description leading-7 mb-3">
-      <article
-        className="article--main pb-1"
-        onClick={playVideo}
-        dangerouslySetInnerHTML={{ __html: description }}
-      />
+    <div className="bg-base-50 border border-base-200 md:p-3 p-2 shadow-sm rounded-2xl mx-2 mb-2">
+      <div className="product__description leading-7">
+        <article
+          className="article--main pb-1"
+          onClick={playVideo}
+          dangerouslySetInnerHTML={{ __html: description }}
+        />
+      </div>
     </div>
   );
 }
@@ -319,34 +319,20 @@ function ProductQuantityInfo({ product }: { product: Product }) {
   }
 
   return (
-    <div className="mb-5 inline-flex text-sm">
+    <div className="py-2.5 mb-5 rounded-md inline-flex text-sm">
       {(product.sold_quantity ?? 0) > 0 && (
-        <div className="px-4 only:px-0 !text-red-800">
+        <div className="px-4 !text-red-800">
           <i className="sicon-fire rtl:ml-1.5 ltr:mr-1.5"></i> {t('pages.products.sold')}{' '}
           {/* Salla ships `sold_times` in Laravel plural format; resolve it for the count. */}
           <span>{formatSallaPlural(t('pages.products.sold_times'), product.sold_quantity!)}</span>
         </div>
       )}
-      {product.can_show_remained_quantity &&
-        ((product.quantity ?? 0) > 0 ? (
-          <div className="inline-flex items-center gap-2 px-4 only:px-1 font-medium text-green-700">
-            {/* live "in stock" dot with pulsing waves */}
-            <span className="relative flex h-2.5 w-2.5 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
-              <span
-                className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-40"
-                style={{ animationDelay: '0.75s' }}
-              />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-600" />
-            </span>
-            {t('blocks.product.in_stock')} ({product.quantity})
-          </div>
-        ) : (
-          <div className="px-4 only:px-1 !text-red-800">
-            <i className="sicon-box-bankers rtl:ml-1.5 ltr:mr-1.5"></i>
-            {t('pages.products.remained')} <span>{product.quantity ?? 0}</span>
-          </div>
-        ))}
+      {product.can_show_remained_quantity && (
+        <div className="px-4 rtl:even:border-r ltr:even:border-l even:border-gray-200">
+          <i className="!text-red-800 sicon-box-bankers rtl:ml-1.5 ltr:mr-1.5"></i>
+          {t('pages.products.remained')} <span>{product.quantity}</span>
+        </div>
+      )}
     </div>
   );
 }
