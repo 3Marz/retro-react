@@ -98,31 +98,6 @@
   }
 }
 
-/*
-  List view — the engine's horizontal product card. Space the image off the
-  content and make the add-to-cart solid + pill, matching the grid card.
-*/
-.s-products-list-horizontal-cards .s-product-card-horizontal {
-  @apply gap-4 overflow-hidden rounded border border-gray-100 sm:gap-6;
-
-  .s-product-card-content {
-    @apply py-3 rtl:pl-4 ltr:pr-4;
-  }
-
-  /* outline, pill add-to-cart, matching the grid card and Twig */
-  salla-add-product-button {
-    .s-button-btn,
-    .s-button-element {
-      @apply rounded-full border-primary bg-transparent text-primary;
-    }
-
-    .s-button-btn:hover,
-    .s-button-element:hover {
-      @apply border-primary bg-primary text-primary-reverse opacity-100;
-    }
-  }
-}
-
 /* Phones: the toolbar pins under the sticky title bar (`.mobile-page-title`,
    3rem) once it reaches it, slides out of view while the page scrolls down and
    back in when it scrolls up. `ProductListPage.tsx` (`MobileStickyToolbar`)

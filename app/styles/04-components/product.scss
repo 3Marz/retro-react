@@ -866,45 +866,106 @@ salla-gifting {
   @apply p-0 pt-5 grow;
 }
 
-// Horizontal card
-.s-product-card-horizontal {
-  .s-product-card-content {
-    @apply mb-0;
-  }
+/* Horizontal card — list rows and featured side cards. The image is a square
+   rounded tile; the content column keeps title, price and footer actions in a
+   tidy stack instead of the engine's asymmetric padding. */
+.s-product-card-horizontal.s-product-card-entry {
+  @apply flex-row items-stretch gap-3 p-2 sm:gap-4 sm:p-3;
 
-  @media (max-width: 480px) {
-    salla-button.s-product-card-wishlist-btn {
-      @apply absolute bottom-2.5 rtl:-right-12 ltr:-left-12;
+  .s-product-card-image {
+    @apply relative block flex-none self-center overflow-hidden rounded-xl;
+    width: 6rem;
+    aspect-ratio: 1 / 1;
+    height: auto;
+
+    > a {
+      @apply block h-full w-full;
+    }
+
+    [style*='aspect-ratio'] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto !important;
+    }
+
+    picture,
+    img {
+      @apply h-full w-full object-cover;
     }
   }
 
+  .s-product-card-content {
+    @apply flex w-auto min-w-0 flex-1 flex-col justify-center gap-2 p-0 mb-0;
+  }
+
+  .s-product-card-content-main {
+    @apply mb-0 flex flex-col gap-1;
+  }
+
+  .s-product-card-content-title {
+    @apply mb-0 text-sm leading-5;
+
+    a {
+      @apply line-clamp-2;
+    }
+  }
+
+  .s-product-card-content-subtitle {
+    @apply text-xs;
+  }
+
+  .s-product-card-content-sub {
+    @apply mb-0 justify-start gap-3;
+  }
+
+  .s-product-card-content-footer {
+    @apply gap-1.5;
+  }
+
+  .s-product-card-content-footer .s-button-btn {
+    @apply h-9 px-4 text-xs;
+  }
+
+  .s-product-card-content-footer > .product-card-quick-view {
+    @apply w-9 h-9;
+  }
+
+  .s-product-card-content-footer .product-card-quick-view .s-button-icon {
+    @apply w-9 h-9;
+  }
+
   salla-progress-bar {
-    @apply flex flex-col grow;
-  }
-}
-
-/* As Twig: the photo keeps its own shape unless the store unifies image heights (`fit_type`). */
-.s-product-card-horizontal:not(.s-product-card-fit-height, .featured-products__column-body *) .s-product-card-image:has(img) {
-  aspect-ratio: auto;
-
-  [style*='aspect-ratio'] {
-    aspect-ratio: auto !important;
+    @apply flex grow flex-col;
   }
 
-  img {
-    height: auto;
+  @media (min-width: 768px) {
+    .s-product-card-image {
+      width: 10rem;
+    }
+
+    .s-product-card-content-title {
+      @apply text-base;
+    }
   }
-}
 
-/* With it, the photo fills Twig's 176-240px box (`.s-product-card-fit-height`). */
-.s-product-card-horizontal.s-product-card-fit-height .s-product-card-image {
-  aspect-ratio: auto;
+  @media (max-width: 767.98px) {
+    .s-product-card-image {
+      width: 6rem;
+    }
 
-  > a,
-  [style*='aspect-ratio'] {
-    display: block;
-    height: 100%;
-    aspect-ratio: auto !important;
+    .s-product-card-content-footer .s-button-btn {
+      @apply h-8 px-3 text-[11px];
+    }
+
+    .s-product-card-content-footer > .product-card-quick-view {
+      @apply w-8 h-8;
+    }
+
+    .s-product-card-content-footer .product-card-quick-view .s-button-icon {
+      @apply w-8 h-8;
+    }
   }
 }
 
@@ -1284,32 +1345,37 @@ salla-gifting {
   }
 
   .s-product-card-content-title a {
-    @apply text-sm;
+    @apply text-[13px] leading-5;
   }
 
   .s-product-card-content-subtitle {
-    @apply text-[11px];
+    @apply text-[10px];
   }
 
   .s-product-card-sale-price h4,
   .s-product-card-starting-price h4,
   .s-product-card-price {
-    @apply text-sm;
+    @apply text-[13px];
   }
 
   .s-product-card-sale-price span {
-    @apply text-xs;
+    @apply text-[10px];
   }
 
   .s-product-card .s-product-card-content-footer .s-button-btn {
-    @apply h-8 text-xs;
+    @apply h-8 px-3 text-[11px];
   }
 
   .s-product-card .s-product-card-content-footer > .s-button-wrap:has(> .product-card-quick-view) {
     @apply w-8 h-8;
   }
 
-  .s-product-card .s-product-card-content-footer .product-card-quick-view.s-button-icon {
+  .s-product-card .s-product-card-content-footer > .product-card-quick-view {
+    @apply w-8 h-8;
+  }
+
+  .s-product-card .s-product-card-content-footer .product-card-quick-view.s-button-icon,
+  .s-product-card .s-product-card-content-footer .product-card-quick-view .s-button-icon {
     @apply w-8 h-8;
   }
 

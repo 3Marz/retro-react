@@ -43,21 +43,49 @@ function allDeclarations(selector: string): Record<string, string> {
   return decls;
 }
 
-describe('horizontal product card image', () => {
-  it("keeps the photo's own shape without the store's unified image height, as Twig does", () => {
-    const css = rules();
-    const box =
-      '.s-product-card-horizontal:not(.s-product-card-fit-height, .featured-products__column-body *) .s-product-card-image:has(img)';
-    expect(css.get(box)).toBe('aspect-ratio: auto');
-    expect(css.get(`${box} [style*=aspect-ratio]`)).toBe('aspect-ratio: auto !important');
-    expect(css.get(`${box} img`)).toBe('height: auto');
+describe('horizontal product card', () => {
+  const card = '.s-product-card-horizontal.s-product-card-entry';
+
+  it('uses the merchant card border colour, not a fixed gray border', () => {
+    expect(
+      allDeclarations('.s-product-card.s-product-card-entry')['border-color']
+    ).toBe('var(--product-card-border-color)');
   });
 
-  it('fills the unified-height box with the photo', () => {
-    const css = rules();
-    expect(
-      css.get('.s-product-card-horizontal.s-product-card-fit-height .s-product-card-image')
-    ).toBe('aspect-ratio: auto');
+  it('uses a square, rounded image tile instead of the photo shape', () => {
+    const image = allDeclarations(`${card} .s-product-card-image`);
+
+    expect(image['aspect-ratio']).toBe('1/1');
+    expect(image['border-radius']).toBe('0.75rem');
+    expect(image.flex).toBe('none');
+    expect(image.overflow).toBe('hidden');
+  });
+
+  it('fills the tile with the photo', () => {
+    const anchor = allDeclarations(`${card} .s-product-card-image > a`);
+    expect(anchor.width).toBe('100%');
+    expect(anchor.height).toBe('100%');
+
+    // The engine Image wrapper carries an inline aspect-ratio; stretch it over
+    // the square tile instead of letting the photo set the height.
+    const wrapper = allDeclarations(`${card} .s-product-card-image [style*=aspect-ratio]`);
+    expect(wrapper.position).toBe('absolute');
+    expect(wrapper.inset).toBe('0');
+    expect(wrapper['aspect-ratio']).toBe('auto');
+
+    const img = allDeclarations(`${card} .s-product-card-image img`);
+    expect(img['object-fit']).toBe('cover');
+    expect(img.width).toBe('100%');
+    expect(img.height).toBe('100%');
+  });
+
+  it('keeps the content column flush: no engine padding or bottom margin', () => {
+    const content = allDeclarations(`${card} .s-product-card-content`);
+
+    expect(content.padding).toMatch(/^0(px)?$/);
+    expect(content['margin-bottom']).toMatch(/^0(px)?$/);
+    expect(content['min-width']).toMatch(/^0(px)?$/);
+    expect(content.flex).toBe('1 1 0%');
   });
 });
 

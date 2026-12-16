@@ -19,8 +19,10 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     // Several tests render the real SSR/engine graph or compile the theme's SCSS;
-    // under full-suite CPU contention they sit right at the 5s default.
+    // under full-suite CPU contention they sit right at the 5s default, and the
+    // full-asset Sass compile hooks can exceed the 10s hook default.
     testTimeout: 15000,
+    hookTimeout: 30000,
     setupFiles: ['./tests/setup.tsx'],
     include: ['tests/**/*.test.{ts,tsx}'],
     server: {

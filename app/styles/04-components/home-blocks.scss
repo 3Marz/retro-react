@@ -439,7 +439,7 @@
 
   /* The list cards share half a column with the featured product: a small
      image so the name and price keep most of the width. */
-  .featured-products__column-body .s-product-card-horizontal {
+  .featured-products__column-body .s-product-card-horizontal.s-product-card-entry {
     .s-product-card-image {
       @apply w-24 self-center sm:w-28;
       height: auto;
