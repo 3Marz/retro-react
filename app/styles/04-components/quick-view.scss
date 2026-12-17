@@ -84,12 +84,32 @@ body > div:has(> .quick-view-modal) {
 .quick-view__actions {
   @apply flex items-center gap-2;
 
+  /* Deferred hydration wrapper carries an inline `width: 100%` until the
+     share widget hydrates; keep it hugging the button. */
+  > div:first-child {
+    width: auto !important;
+  }
+
   .s-social-share-wrapper {
     @apply flex items-center justify-center;
   }
 
-  .s-social-share-btn {
-    @include icon-button(2.5rem);
+  /* Same outlined-primary circle as the wishlist heart and the product card's
+     quick-view eye. Target the inner button (the `<salla-button>` host copies
+     `.s-social-share-btn` too) and beat the engine's `!important` border. */
+  .s-social-share-btn.s-button-element {
+    @include icon-button-primary;
+    @apply m-0 inline-flex;
+    border-color: var(--color-primary) !important;
+    background-color: transparent !important;
+    color: var(--color-primary) !important;
+    fill: currentColor;
+
+    &:hover:not(:disabled) {
+      border-color: var(--color-primary) !important;
+      background-color: var(--color-primary) !important;
+      color: var(--color-primary-reverse) !important;
+    }
   }
 
   /* The wishlist uses the shared `.btn--wishlist` circle. */

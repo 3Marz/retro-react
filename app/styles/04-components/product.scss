@@ -40,6 +40,40 @@
   }
 }
 
+/* Share + wishlist under the product price. The social-share trigger wears the
+   same outlined-primary circle as the wishlist heart and the product-card
+   quick-view eye. Scoped to this row — the gallery bar's share button keeps its
+   own neutral-inside-primary circle. */
+.product-details__share-row {
+  /* Deferred hydration wrapper carries an inline `width: 100%` until the
+     share widget hydrates; keep it hugging the trigger. */
+  > div:first-child {
+    width: auto !important;
+  }
+
+  .s-social-share-wrapper {
+    @apply flex items-center justify-center;
+  }
+
+  /* Target the inner button: the `<salla-button>` host copies the same
+     `.s-social-share-btn` class. The engine's light-outline forces a gray
+     border and white background with `!important`. */
+  .s-social-share-btn.s-button-element {
+    @include icon-button-primary;
+    @apply m-0 inline-flex;
+    border-color: var(--color-primary) !important;
+    background-color: transparent !important;
+    color: var(--color-primary) !important;
+    fill: currentColor;
+
+    &:hover:not(:disabled) {
+      border-color: var(--color-primary) !important;
+      background-color: var(--color-primary) !important;
+      color: var(--color-primary-reverse) !important;
+    }
+  }
+}
+
 // cart
 .cart-item {
   salla-conditional-fields > section {
@@ -407,10 +441,11 @@ salla-gifting {
 }
 
 /*
-  Product page form spacing follows master's `single.twig` + options partial:
-  each section carries its own padding/margin (weight `p-5 mb-1`, attachments
-  `p-5 rounded-neo mb-5`, pre-order `mt-5 p-5`). The React options panel is a
-  plain `<div>`, so it needs the gap master's `<salla-product-options>` had.
+  Product page form spacing: weight and attachment rows align flush with the
+  column (no horizontal padding, `py-2 mb-4`), the option panel is a separated
+  card, and the pre-order box keeps master's `mt-5 p-5`. The React options
+  panel is a plain `<div>`, so it needs the gap master's
+  `<salla-product-options>` had.
 */
 .product-form {
   > .options-panel {
@@ -448,7 +483,7 @@ salla-gifting {
     }
 
     .sticky-product-bar {
-      @apply flex flex-wrap flex-col gap-2.5 sm:gap-4 fixed z-[2] bottom-0 p-3 justify-between items-center shadow-[-1px_-2px_9px_0_rgba(0,0,0,0.05)] transition duration-700 delay-500 translate-y-100 opacity-0 ease-elastic;
+      @apply flex flex-wrap flex-col gap-2.5 sm:gap-4 fixed z-[2] bottom-0 p-3 justify-between items-center shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition duration-700 delay-500 translate-y-100 opacity-0 ease-elastic;
       /* Floats inset from the screen edges, matching the bottom nav's own
          rounded pill (mobile-bottom-bar.scss) rather than running flush edge
          to edge. */
@@ -769,6 +804,13 @@ salla-gifting {
       transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
       opacity 0.35s ease;
 
+    /* Deferred hydration wrapper carries an inline `width: 100%` until the
+       share widget hydrates; keep it hugging its child like the wishlist. */
+    > div {
+      width: auto !important;
+      display: inline-flex;
+    }
+
     &.is-visible {
       pointer-events: auto;
       visibility: visible;
@@ -782,14 +824,12 @@ salla-gifting {
   }
 
   .product-gallery__bar-btn {
-    @apply relative inline-flex h-10 w-10 items-center justify-center rounded-full text-gray-800 transition-colors;
+    @include icon-button-primary;
+    @apply relative inline-flex;
     pointer-events: auto;
     /* `!important` — the store's Twig CSS otherwise strips the background off
        `<salla-social-share>` */
-    background-color: #fff !important;
-    box-shadow:
-      0 4px 14px rgb(0 0 0 / 5%),
-      0 1px 3px rgb(0 0 0 / 3%);
+    background-color: transparent !important;
 
     /* Same filled hover as the wishlist and social circles. */
     &:hover {
@@ -819,9 +859,22 @@ salla-gifting {
       @apply flex h-full w-full items-center justify-center bg-transparent;
     }
 
+    /* The outer host draws the circle, so the slotted salla-button and its
+       inner button stay flat and just inherit the host's icon colour. */
     .s-social-share-btn,
     button {
-      @apply h-full w-full border-0 bg-transparent p-0 text-inherit justify-center items-center flex;
+      @apply m-0 flex h-full w-full items-center justify-center p-0;
+
+      border: 0 !important;
+      background-color: transparent !important;
+      color: inherit !important;
+      fill: currentColor;
+    }
+
+    /* Engine pins the share svg at 1rem; match the back/wishlist glyphs. */
+    .s-social-share-btn span svg {
+      width: 1.25rem;
+      height: 1.25rem;
     }
 
     /* drop the list straight below the button (engine pins it `left: 2.5px;
@@ -1073,10 +1126,17 @@ salla-gifting {
 /*
   The quantity stepper pill lives in `04-components/quantity-stepper.scss` (shared
   with the cart page). Product page only: cap the width so it sits compact next
-  to the price.
+  to the price (2 × 40px buttons + 48px input + 2px border = 130px).
 */
 .sticky-product-bar__quantity .s-quantity-input-container {
-  @apply w-full max-w-[120px];
+  @apply w-full max-w-[130px];
+}
+
+/* The installment widget hides itself when empty (`:empty` from the SDK);
+   give it block spacing only when it actually renders plans. */
+.main-content salla-installment:not(:empty) {
+  display: block;
+  margin-bottom: 1rem;
 }
 
 /* Product-page add-to-cart — pill-rounded, matching the product-card button */

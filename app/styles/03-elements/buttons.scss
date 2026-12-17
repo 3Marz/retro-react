@@ -90,37 +90,24 @@ salla-button {
   }
 
   &--wishlist {
-    /* One wishlist shape everywhere (product page, gallery bar, cards use
-       `.s-product-card-wishlist-btn` but the same frame). Deliberately no
-       `display`: the product page's button is `hidden sm:inline-flex` and the
-       engine's `s-button-icon` / the gallery's own class already supply the
-       flex layout. */
-    @apply shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 transition-colors m-0;
-    width: 2.5rem;
-    height: 2.5rem;
+    /* One wishlist shape everywhere (product page, gallery bar, quick view,
+       cards use `.s-product-card-wishlist-btn` but the same frame): the
+       outlined-primary circle of the product-card quick-view eye. Deliberately
+       no `display`: the engine's `s-button-icon` / the gallery's own class
+       already supply the flex layout, and the product page can hide the row. */
+    @include icon-button-primary;
+    @apply m-0;
 
-    &:hover:not(:disabled) {
-      @apply border-primary bg-primary text-primary-reverse;
-    }
-
-    &:disabled {
-      @apply cursor-default opacity-40;
-    }
-
-    svg {
-      @apply h-5 w-5;
-    }
-
-    /* The engine's `s-button-light-outline` forces a gray border with
-       `!important`; these outrank it so the saved/hover states match the card
-       and gallery wishlist buttons. */
+    /* The engine's `s-button-light-outline` forces a gray border and white
+       background with `!important`; these outrank it so the saved/hover states
+       match the card and gallery wishlist buttons. */
     &.s-button-element,
     &.s-button-icon,
     &.s-button-btn {
       margin: 0 !important;
-      border-color: #e5e7eb !important;
-      background-color: #fff !important;
-      color: #374151 !important;
+      border-color: var(--color-primary) !important;
+      background-color: transparent !important;
+      color: var(--color-primary) !important;
       fill: currentColor;
 
       &:hover:not(:disabled) {
@@ -129,8 +116,8 @@ salla-button {
         color: var(--color-primary-reverse) !important;
       }
 
+      /* Saved: only the heart turns red — the circle keeps its primary frame. */
       &.is-added {
-        border-color: #fecaca !important;
         color: #ef4444 !important;
       }
 
@@ -142,7 +129,7 @@ salla-button {
     }
 
     &.is-added {
-      @apply border-red-200 text-red-500;
+      @apply text-red-500;
     }
   }
 

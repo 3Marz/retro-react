@@ -27,6 +27,8 @@ const PHONE = '(max-width: 640px)';
 
 /** Selectors of the rules that hide something at phone width in `product.scss`. */
 let phoneHiders: string[] = [];
+/** The phone-width sticky card shadow value (box-shadow uses the `--tw-shadow` var chain). */
+let phoneStickyShadow = '';
 
 beforeAll(async () => {
   const { css } = sass.compile(`${themeRoot}app/styles/04-components/product.scss`);
@@ -36,6 +38,11 @@ beforeAll(async () => {
   root.walkRules((rule: Rule) => {
     const media = rule.parent?.type === 'atrule' ? (rule.parent as AtRule) : null;
     if (media?.name !== 'media' || media.params !== PHONE) return;
+    if (rule.selectors.includes('.is-sticky-product-bar .sticky-product-bar')) {
+      rule.walkDecls('--tw-shadow', (d) => {
+        phoneStickyShadow = d.value;
+      });
+    }
     let hides = false;
     rule.walkDecls('display', (d) => {
       if (d.value === 'none') hides = true;
@@ -104,6 +111,11 @@ async function renderBar(product: Product) {
 describe('sticky add-to-cart bar on phones', () => {
   it('compiles the phone-width rules it is checked against', () => {
     expect(phoneHiders.length).toBeGreaterThan(0);
+  });
+
+  it('lifts the sticky card off the page with a soft shadow on phones', () => {
+    expect(phoneStickyShadow).toContain('24px');
+    expect(phoneStickyShadow).toContain('rgba(0,0,0,0.12)');
   });
 
   it('shows only the out-of-stock label for a sold-out product', async () => {

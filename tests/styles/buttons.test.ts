@@ -37,6 +37,19 @@ function declarations(root: Root, selector: string): Record<string, string> {
   return decls;
 }
 
+/** Declarations with `!important` kept, so tests can prove a rule outranks the SDK. */
+function importantDeclarations(root: Root, selector: string): Record<string, string> {
+  const decls: Record<string, string> = {};
+  root.walkRules((rule) => {
+    if (rule.selectors.includes(selector)) {
+      rule.walkDecls((decl) => {
+        decls[decl.prop] = `${decl.value}${decl.important ? ' !important' : ''}`;
+      });
+    }
+  });
+  return decls;
+}
+
 describe('shared button system', () => {
   it('unifies regular buttons as the product-card pill', async () => {
     const root = await compileElement('buttons.scss');
@@ -96,15 +109,113 @@ describe('shared button system', () => {
     expect(base['border-radius']).toBe('9999px');
     expect(base.width).toBe('2.5rem');
     expect(base.height).toBe('2.5rem');
-    expect(base['border-color']).toContain('rgb(229 231 235');
-    expect(base['background-color']).toContain('rgb(255 255 255');
+    expect(base['border-color']).toBe('var(--color-primary)');
+    expect(base['background-color']).toBe('transparent');
+    expect(base.color).toBe('var(--color-primary)');
     // `display` must stay out of this rule: the product-page button relies on
     // `hidden sm:inline-flex`.
     expect(base.display).toBeUndefined();
 
-    expect(declarations(root, '.btn--wishlist:hover:not(:disabled)')['background-color']).toBe(
-      'var(--color-primary)'
+    const hover = declarations(root, '.btn--wishlist:hover:not(:disabled)');
+    expect(hover['border-color']).toBe('var(--color-primary)');
+    expect(hover['background-color']).toBe('var(--color-primary)');
+    expect(hover.color).toBe('var(--color-primary-reverse)');
+  });
+
+  it('keeps the primary outline important over the engine and turns only the saved heart red', async () => {
+    const root = await compileElement('buttons.scss');
+    const compound = importantDeclarations(root, '.btn--wishlist.s-button-element');
+
+    expect(compound.margin).toBe('0 !important');
+    expect(compound['border-color']).toBe('var(--color-primary) !important');
+    expect(compound['background-color']).toBe('transparent !important');
+    expect(compound.color).toBe('var(--color-primary) !important');
+    expect(compound.fill).toBe('currentColor');
+
+    const hover = importantDeclarations(
+      root,
+      '.btn--wishlist.s-button-element:hover:not(:disabled)'
     );
+    expect(hover['border-color']).toBe('var(--color-primary) !important');
+    expect(hover['background-color']).toBe('var(--color-primary) !important');
+    expect(hover.color).toBe('var(--color-primary-reverse) !important');
+
+    const saved = importantDeclarations(root, '.btn--wishlist.s-button-element.is-added');
+    expect(saved.color).toBe('#ef4444 !important');
+    // Saved keeps the primary frame: only the heart turns red.
+    expect(saved['border-color']).toBeUndefined();
+    expect(saved['background-color']).toBeUndefined();
+    expect(declarations(root, '.btn--wishlist.is-added').color).toContain('rgb(239 68 68');
+
+    const savedHover = importantDeclarations(
+      root,
+      '.btn--wishlist.s-button-element.is-added:hover:not(:disabled)'
+    );
+    expect(savedHover['border-color']).toBe('var(--color-primary) !important');
+    expect(savedHover.color).toBe('var(--color-primary-reverse) !important');
+  });
+
+  it('gives the product page and quick view share buttons the same outlined circle', async () => {
+    const product = await compile('product.scss');
+    const quickView = await compile('quick-view.scss');
+
+    const shareButton = (root: Root, selector: string) => {
+      const base = importantDeclarations(root, selector);
+      expect(base['border-radius']).toBe('9999px');
+      expect(base.width).toBe('2.5rem');
+      expect(base.height).toBe('2.5rem');
+      expect(base.display).toBe('inline-flex');
+      expect(base.margin).toBe('0px');
+      expect(base['border-color']).toBe('var(--color-primary) !important');
+      expect(base['background-color']).toBe('transparent !important');
+      expect(base.color).toBe('var(--color-primary) !important');
+      expect(base.fill).toBe('currentColor');
+
+      const hover = importantDeclarations(root, `${selector}:hover:not(:disabled)`);
+      expect(hover['border-color']).toBe('var(--color-primary) !important');
+      expect(hover['background-color']).toBe('var(--color-primary) !important');
+      expect(hover.color).toBe('var(--color-primary-reverse) !important');
+    };
+
+    shareButton(product, '.product-details__share-row .s-social-share-btn.s-button-element');
+    shareButton(quickView, '.quick-view__actions .s-social-share-btn.s-button-element');
+
+    // The deferred hydration wrapper carries an inline 100% width until hydrated;
+    // keep the share trigger hugging its own circle.
+    expect(
+      importantDeclarations(product, '.product-details__share-row > div:first-child').width
+    ).toBe('auto !important');
+    expect(
+      importantDeclarations(quickView, '.quick-view__actions > div:first-child').width
+    ).toBe('auto !important');
+  });
+
+  it('gives the floating gallery buttons the primary circle with a flat neutral share trigger', async () => {
+    const product = await compile('product.scss');
+    const button = declarations(product, '.product-gallery__bar-btn');
+
+    expect(button['border-radius']).toBe('9999px');
+    expect(button.width).toBe('2.5rem');
+    expect(button.height).toBe('2.5rem');
+    expect(button['border-color']).toBe('var(--color-primary)');
+    expect(button['background-color']).toBe('transparent');
+    expect(button.color).toBe('var(--color-primary)');
+    expect(button['box-shadow']).toBeUndefined();
+
+    const wrapper = importantDeclarations(product, '.product-gallery__bar-actions > div');
+    expect(wrapper.width).toBe('auto !important');
+    expect(wrapper.display).toBe('inline-flex');
+
+    const inner = importantDeclarations(product, '.product-gallery__bar-btn .s-social-share-btn');
+    expect(inner.margin).toBe('0px');
+    expect(inner.border).toBe('0 !important');
+    expect(inner['background-color']).toBe('transparent !important');
+    expect(inner.color).toBe('inherit !important');
+    expect(inner.fill).toBe('currentColor');
+
+    const icon = declarations(product, '.product-gallery__bar-btn .s-social-share-btn span svg');
+    expect(icon.width).toBe('1.25rem');
+    expect(icon.height).toBe('1.25rem');
   });
 
   it('keeps the header social circles while the footer uses master’s borderless icons', async () => {

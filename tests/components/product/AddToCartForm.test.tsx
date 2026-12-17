@@ -233,6 +233,37 @@ describe('AddToCartForm sticky bar when sold out', () => {
   });
 });
 
+describe('AddToCartForm spacing', () => {
+  it('keeps the weight, attachments and sticky rows on the same gutter-free rhythm', async () => {
+    const { container } = render(
+      <AddToCartForm
+        product={makeProduct({ weight: '1 kg', has_size_guide: true, can_add_note: true })}
+      />
+    );
+
+    const sections = [...container.querySelectorAll('section')];
+    const weight = sections.find((s) => s.textContent?.includes('pages.products.weight'))!;
+    expect(weight.className).toBe('py-2 mb-4');
+    const weightRow = [...weight.querySelectorAll('div')].find((d) =>
+      d.className.includes('center-between')
+    )!;
+    expect(weightRow.className).toContain('pb-4');
+    expect(weightRow.className).toContain('mb-4');
+
+    const attachments = sections.find((s) =>
+      s.textContent?.includes('pages.products.attachments')
+    )!;
+    expect(attachments.className).toBe('py-2 mb-4');
+
+    const row = container.querySelector('.sticky-product-bar__row')!;
+    expect(row.className).not.toContain('px-3');
+    expect(container.querySelector('.sticky-product-bar__quantity')!.className).not.toContain(
+      'my-2'
+    );
+    expect(container.querySelector('.sticky-product-bar__price')!.className).not.toContain('my-2');
+  });
+});
+
 describe('AddToCartForm note and file tabs', () => {
   const tab = (container: HTMLElement, text: string) =>
     [...container.querySelectorAll<HTMLButtonElement>('.btn--collapse')].find((b) =>

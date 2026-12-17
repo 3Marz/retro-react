@@ -50,7 +50,7 @@ export function ProductDetails({
       <HookSlot name={HookName.PRODUCT_DESCRIPTION_START} context={productHookContext} />
 
       {product.brand?.name && (
-        <div className="product-brand mb-5 w-12">
+        <div className="product-brand mb-4 w-12">
           <Link className="brand-logo" to={product.brand.url || '#'} title={product.brand.name}>
             <Image
               className="max-h-full"
@@ -67,23 +67,23 @@ export function ProductDetails({
       <h1 className="text-xl/8 md:text-2xl/10 font-bold mb-3 text-text-color">{product.name}</h1>
 
       {product.subtitle && (
-        <h2 className="product-entry__sub-title text-sm text-text-color opacity-80 leading-6 mb-2.5">
+        <h2 className="product-entry__sub-title text-sm text-text-color opacity-80 leading-6 mb-2">
           {product.subtitle}
         </h2>
       )}
 
       {product.rating && (
-        <div className="product-details__rating">
+        <div className="product-details__rating mb-2.5">
           <SallaRatingStars value={product.rating.stars} reviews={product.rating.count} />
         </div>
       )}
 
       {product.is_taxable && (
-        <small className="color-grey">{t('pages.products.tax_included')}</small>
+        <small className="color-grey block mb-2.5">{t('pages.products.tax_included')}</small>
       )}
 
       {!!product.tags?.length && showTags && (
-        <div className="mb-5 space-x-2 rtl:space-x-reverse">
+        <div className="mb-4 space-x-2 rtl:space-x-reverse">
           {product.tags.map((tag) => (
             <Link
               key={tag.name}
@@ -101,8 +101,8 @@ export function ProductDetails({
       {/* Share + wishlist under the price, as in master's `single.twig`. On
           phones this row is hidden (`product.scss`); the gallery's floating
           bar carries the same actions instead. */}
-      <div className="product-details__share-row flex rtl:space-x-reverse space-x-1 mt-3">
-        <SallaSocialShare className="inline-flex mb-3" aria-label="social share" />
+      <div className="product-details__share-row flex items-center gap-2 mt-3 mb-5">
+        <SallaSocialShare className="inline-flex" aria-label="social share" />
 
         <TitleWishlistButton productId={Number(product.id)} />
       </div>
@@ -112,7 +112,7 @@ export function ProductDetails({
       <ProductQuantityInfo product={product} />
 
       {sku && (
-        <div className="mb-4 flex justify-between sm:grid sm:grid-cols-3 rounded-md px-4 py-2">
+        <div className="mb-2 flex justify-between py-1 text-sm sm:grid sm:grid-cols-3">
           <div className="flex items-center">
             <i className="sicon-barcode mx-1"></i>
             {t('pages.products.sku')}
@@ -122,7 +122,7 @@ export function ProductDetails({
       )}
 
       {barcode && (
-        <div className="mb-4 flex justify-between sm:grid sm:grid-cols-3 rounded-md px-4 py-2">
+        <div className="mb-2 flex justify-between py-1 text-sm sm:grid sm:grid-cols-3">
           <div className="flex items-center">
             <i className="sicon-barcode mx-1"></i>
             {t('pages.products.barcode')}
@@ -144,7 +144,7 @@ export function ProductDetails({
       {product.has_metadata && <ProductMetadata />}
 
       {product.show_availability && (
-        <section className="p-5 rounded-md mb-5 last:mb-0">
+        <section className="py-2 mb-4 last:mb-0 rounded-md">
           <div className="center-between">
             <label className="flex items-center text-base">
               <span className="sicon-location rtl:ml-1 ltr:mr-1"></span>
@@ -265,11 +265,11 @@ function ProductDescription({ product }: { product: Product }) {
 
   if (product.has_read_more) {
     return (
-      <div className="bg-base-50 border border-base-200 md:p-3 p-2 shadow-sm rounded-2xl mx-2 mb-2">
+      <div className="bg-base-50 border border-base-200 p-4 md:p-5 shadow-sm rounded-2xl mt-5 mb-5 md:mt-0">
         <div className="product__description leading-7">
           <article
             ref={articleRef}
-            className="article article--main relative leading-8 overflow-hidden transition-all max-h-0 duration-300 py-4 focus:outline-none"
+            className="article article--main relative leading-8 overflow-hidden transition-all max-h-0 duration-300 focus:outline-none"
             id="more-content"
             tabIndex={-1}
             style={{ maxHeight: isExpanded ? 'none' : '5.25rem' }}
@@ -298,10 +298,10 @@ function ProductDescription({ product }: { product: Product }) {
   }
 
   return (
-    <div className="bg-base-50 border border-base-200 md:p-3 p-2 shadow-sm rounded-2xl mx-2 mb-2">
+    <div className="bg-base-50 border border-base-200 p-4 md:p-5 shadow-sm rounded-2xl mt-5 mb-5 md:mt-0">
       <div className="product__description leading-7">
         <article
-          className="article--main pb-1"
+          className="article--main"
           onClick={playVideo}
           dangerouslySetInnerHTML={{ __html: description }}
         />
@@ -319,16 +319,16 @@ function ProductQuantityInfo({ product }: { product: Product }) {
   }
 
   return (
-    <div className="py-2.5 mb-5 rounded-md inline-flex text-sm">
+    <div className="mb-4 inline-flex flex-wrap items-center gap-x-4 gap-y-1 rounded-md text-sm">
       {(product.sold_quantity ?? 0) > 0 && (
-        <div className="px-4 !text-red-800">
+        <div className="!text-red-800">
           <i className="sicon-fire rtl:ml-1.5 ltr:mr-1.5"></i> {t('pages.products.sold')}{' '}
           {/* Salla ships `sold_times` in Laravel plural format; resolve it for the count. */}
           <span>{formatSallaPlural(t('pages.products.sold_times'), product.sold_quantity!)}</span>
         </div>
       )}
       {product.can_show_remained_quantity && (
-        <div className="px-4 rtl:even:border-r ltr:even:border-l even:border-gray-200">
+        <div className="rtl:even:border-r ltr:even:border-l even:border-gray-200 even:ps-4">
           <i className="!text-red-800 sicon-box-bankers rtl:ml-1.5 ltr:mr-1.5"></i>
           {t('pages.products.remained')} <span>{product.quantity}</span>
         </div>

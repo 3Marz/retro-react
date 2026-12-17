@@ -293,7 +293,7 @@ describe('ProductDetails remaining quantity', () => {
     expect(container.textContent).toContain('19');
   });
 
-  // The sold / remaining box (`py-2.5 mb-5 rounded-md inline-flex text-sm`).
+  // The sold / remaining box (`mb-4 inline-flex flex-wrap items-center gap-x-4 gap-y-1 rounded-md text-sm`).
   const quantityBox = (container: HTMLElement) =>
     container.querySelector('div.rounded-md.inline-flex.text-sm');
 
@@ -312,6 +312,38 @@ describe('ProductDetails remaining quantity', () => {
     );
 
     await waitFor(() => expect(quantityBox(container)?.textContent).toContain('pages.products.sold'));
+  });
+});
+
+describe('ProductDetails spacing', () => {
+  it('keeps one spacing rhythm between price, share row and description card', async () => {
+    const { container, rerender } = render(
+      <ProductDetails product={makeProduct({ description: '<p>About</p>' })} />
+    );
+
+    const row = container.querySelector('.product-details__share-row')!;
+    expect(row.className).toContain('mt-3');
+    expect(row.className).toContain('mb-5');
+    expect(row.className).toContain('gap-2');
+
+    const card = container.querySelector('.product__description')!.parentElement!;
+    expect(card.className).toContain('p-4');
+    expect(card.className).toContain('md:p-5');
+    expect(card.className).toContain('mt-5');
+    expect(card.className).toContain('md:mt-0');
+    expect(card.className).toContain('mb-5');
+    expect(card.className).not.toContain('mx-2');
+    expect(container.querySelector('.article--main')!.className).not.toContain('pb-1');
+
+    // The read-more branch uses the same card padding and doesn't double-pad the article.
+    rerender(
+      <ProductDetails
+        product={makeProduct({ description: '<p>Long text</p>', has_read_more: true })}
+      />
+    );
+    const readMoreCard = container.querySelector('.product__description')!.parentElement!;
+    expect(readMoreCard.className).toBe(card.className);
+    expect(container.querySelector('.article--main')!.className).not.toContain('py-4');
   });
 });
 

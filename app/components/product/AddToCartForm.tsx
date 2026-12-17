@@ -95,10 +95,10 @@ function WeightAndSizeGuideSection({ product }: { product: Product }) {
   if (!product.weight && !product.has_size_guide) return null;
 
   return (
-    <section className="p-5 mb-1">
+    <section className="py-2 mb-4">
       {product.weight && (
         <div
-          className={`center-between ${product.has_size_guide ? 'pb-5 mb-5 border-b-[1px] border-base-300' : ''}`}
+          className={`center-between ${product.has_size_guide ? 'pb-4 mb-4 border-b-[1px] border-base-300' : ''}`}
         >
           <b className="form-label rtl:space-x-reverse space-x-1">
             <i className="sicon-luggage-cart"></i>
@@ -150,7 +150,7 @@ function AttachmentsSection({
   const fileId = `file_${product.id}`;
 
   return (
-    <section className="p-5 rounded-neo mb-5">
+    <section className="py-2 mb-4">
       <div className="sm:grid sm:grid-cols-3 sm:gap-4 sm:items-start">
         <label className="flex gap-3 text-xl">
           <i className="sicon-edit"></i>
@@ -303,7 +303,7 @@ function StickyQuantityField({ product }: { product: Product }) {
   }
 
   return (
-    <div className="sticky-product-bar__quantity flex flex-col gap-2 my-2">
+    <div className="sticky-product-bar__quantity flex flex-col gap-2">
       <label className="form-label opacity-80">{t('pages.products.quantity')}</label>
       <SallaQuantityInput
         ref={quantityRef}
@@ -350,10 +350,10 @@ function StickyProductBar({
     >
       {/* Master's quantity/price row: quantity on the start side, the final
           price on the end side, each under its label. */}
-      <div className="sticky-product-bar__row flex gap-4 justify-between items-end w-full px-3 sm:px-0">
+      <div className="sticky-product-bar__row flex gap-4 justify-between items-end w-full">
         <StickyQuantityField product={product} />
 
-        <div className="sticky-product-bar__price flex flex-col gap-2 my-2">
+        <div className="sticky-product-bar__price flex flex-col gap-2">
           <label className="form-label opacity-80">{t('pages.products.price')}</label>
           <StickyPriceDisplay product={product} priceBump={priceBump} />
         </div>

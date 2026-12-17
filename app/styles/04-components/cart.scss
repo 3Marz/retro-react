@@ -4,7 +4,7 @@
 */
 .cart-titles {
   span span:first-child {
-    @apply w-[120px] text-center;
+    @apply w-[130px] text-center;
   }
 }
 
@@ -13,9 +13,10 @@
     @apply md:justify-end;
   }
 
-  /* line the stepper up under the "Quantity" heading (fixed 120px column) */
+  /* line the stepper up under the "Quantity" heading (fixed 130px column:
+     2 × 40px buttons + 48px input + 2px border) */
   &__controls .s-quantity-input .s-quantity-input-container {
-    @apply w-[120px];
+    @apply w-[130px];
   }
 
   &__delete {

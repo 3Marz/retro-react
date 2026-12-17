@@ -53,3 +53,28 @@
     @apply h-5 w-5;
   }
 }
+
+/**
+ * Primary outlined icon button — the product page's wishlist heart, social
+ * share trigger and the floating gallery buttons (same skin as the product
+ * card's quick-view eye): transparent fill, primary border and icon, filled
+ * primary on hover. Deliberately no `display`: callers pick flex / inline-flex
+ * or hide the button themselves.
+ */
+@mixin icon-button-primary($size: 2.5rem) {
+  @apply shrink-0 items-center justify-center rounded-full border border-primary bg-transparent text-primary transition-colors;
+  width: $size;
+  height: $size;
+
+  &:hover:not(:disabled) {
+    @apply border-primary bg-primary text-primary-reverse;
+  }
+
+  &:disabled {
+    @apply cursor-default opacity-40;
+  }
+
+  svg {
+    @apply h-5 w-5;
+  }
+}
