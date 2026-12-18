@@ -1147,6 +1147,42 @@ salla-gifting {
   }
 }
 
+/* Product page add-to-cart + fast-checkout "Buy now": the engine lays them out
+   50/50 inside `.s-add-product-button-main`. On larger screens stack them so
+   each button gets the full column width. */
+@media (min-width: 640px) {
+  .product-form .s-add-product-button-main,
+  .sticky-product-bar .s-add-product-button-main {
+    flex-direction: column;
+    row-gap: 0.625rem;
+  }
+
+  .product-form .s-add-product-button-main > salla-button,
+  .product-form .s-add-product-button-main:not(.w-full) > salla-button,
+  .sticky-product-bar .s-add-product-button-main > salla-button,
+  .sticky-product-bar .s-add-product-button-main:not(.w-full) > salla-button {
+    width: 100% !important;
+    flex: none;
+  }
+
+  .product-form .s-add-product-button-main > salla-button .s-button-btn,
+  .product-form .s-add-product-button-main > salla-button .s-button-element,
+  .sticky-product-bar .s-add-product-button-main > salla-button .s-button-btn,
+  .sticky-product-bar .s-add-product-button-main > salla-button .s-button-element,
+  .product-form .s-add-product-button-main .s-add-product-button-mini-checkout button,
+  .sticky-product-bar .s-add-product-button-main .s-add-product-button-mini-checkout button {
+    width: 100%;
+  }
+
+  .product-form .s-add-product-button-main .s-add-product-button-mini-checkout,
+  .product-form .s-add-product-button-main .s-add-product-button-buy-now,
+  .sticky-product-bar .s-add-product-button-main .s-add-product-button-mini-checkout,
+  .sticky-product-bar .s-add-product-button-main .s-add-product-button-buy-now {
+    width: 100% !important;
+    flex: none;
+  }
+}
+
 /* Buy-now button (`<salla-mini-checkout-widget>`, a shadow-DOM widget from the
    CDN) — same pill as add-to-cart. The widget reads its radius from this custom
    property (its own `:host` default is 0.375rem); a value set on the host element

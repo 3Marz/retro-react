@@ -59,7 +59,9 @@ export const MainLinks = memo(function MainLinks({ data }: MainLinksProps) {
   const items = showCats ? categories : links;
   if (!items.length) return null;
 
-  const heading = title ? <h2 className="s-block--categories__title">{title}</h2> : undefined;
+  const heading = title ? (
+    <h2 className="section-title s-block--categories__title">{title}</h2>
+  ) : undefined;
 
   return (
     <div className="container">

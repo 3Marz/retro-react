@@ -132,7 +132,7 @@ export function DiscountProductCard({ product, offerTitle }: DiscountProductCard
 
       <div className="discount-product-card__body w-full gap-4 md:gap-6 flex md:flex-col justify-center items-start md:items-center">
         {offerTitle && (
-          <h2 className="text-lg text-center underline underline-offset-8 md:text-xl font-bold hidden md:block">
+          <h2 className="text-lg text-center underline underline-offset-[10px] md:text-xl font-bold hidden md:block">
             {offerTitle}
           </h2>
         )}

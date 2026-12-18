@@ -332,14 +332,14 @@ export function FeaturedProducts({
         // Title at the start, tabs at the end of the same row.
         (heading || triggers) && (
           <div className="featured-products__header">
-            {heading && <h2 className="s-block__title text-lg font-semibold">{heading}</h2>}
+            {heading && <h2 className="section-title">{heading}</h2>}
             {triggers}
           </div>
         )
       ) : (
         <>
           {heading && (
-            <h2 className="s-block__title text-center text-lg font-semibold mb-4">{heading}</h2>
+            <h2 className="section-title text-center mb-4">{heading}</h2>
           )}
           {triggers}
         </>
@@ -394,7 +394,7 @@ function SpecialProductColumns({
         const hasSpecial = isFullProduct(special) || toIds(special).length > 0;
         return (
           <div key={tab.key} className="featured-products__column">
-            <h2 className="s-block__title text-lg font-semibold">{tab.label}</h2>
+            <h2 className="section-title">{tab.label}</h2>
             <div
               className={`featured-products__column-body grid grid-cols-1 gap-4 ${hasSpecial ? 'has-special sm:grid-cols-2' : ''}`}
             >

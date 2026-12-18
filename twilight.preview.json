@@ -1463,6 +1463,51 @@
       }
     },
     {
+      "id": "b-6531b6235c32",
+      "path": "brutal_testimonials",
+      "fields": {
+        "key": "629fff08-7693-483d-a2df-bf90f991efcc",
+        "title": "آراء العملاء",
+        "limit": 5,
+        "hide_names": true,
+        "display_all_url": true,
+        "order_by": "highest"
+      }
+    },
+    {
+      "id": "b-f7891f3632fc",
+      "path": "custom-testimonials",
+      "fields": {
+        "key": "541cc423-90c7-4230-8a33-a0342cfde4ad",
+        "items": [
+          {
+            "name": "ندى الحسيني",
+            "avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_female.png",
+            "stars": 5,
+            "text": "وصلتني اليوم  وطلعت جميلة متحمسة أجربها ❤️"
+          },
+          {
+            "name": "خالد الأحمد",
+            "avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
+            "stars": 5,
+            "text": "اشتريت من هنا لعيالي وصراحة شئ لا يعلى عليه 👏"
+          },
+          {
+            "name": "خالد المسعودي",
+            "avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
+            "stars": 5,
+            "text": "رهيبين يفكون أزمة. 👌"
+          },
+          {
+            "name": "عبدالعزيز اليامي",
+            "avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
+            "stars": 5,
+            "text": "أحب هذا المتجر وتعاملهم الراقي مع العملاء ❤️"
+          }
+        ]
+      }
+    },
+    {
       "id": "b-3e5dc134b400",
       "path": "questions",
       "fields": {

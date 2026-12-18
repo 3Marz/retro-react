@@ -350,7 +350,7 @@ function StickyProductBar({
     >
       {/* Master's quantity/price row: quantity on the start side, the final
           price on the end side, each under its label. */}
-      <div className="sticky-product-bar__row flex gap-4 justify-between items-end w-full">
+      <div className="sticky-product-bar__row flex gap-4 justify-between items-end w-full pe-2">
         <StickyQuantityField product={product} />
 
         <div className="sticky-product-bar__price flex flex-col gap-2">

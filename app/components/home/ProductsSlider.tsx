@@ -31,7 +31,7 @@ function ProductsHeading({ title, displayAllUrl }: { title?: string; displayAllU
   const { t } = useTranslation();
   return (
     <div className="s-products-carousel__head">
-      {title && <h2 className="s-products-carousel__title">{title}</h2>}
+      {title && <h2 className="section-title">{title}</h2>}
       {displayAllUrl && (
         <Link to={displayAllUrl} className="s-block__display-all">
           {t('blocks.home.display_all', 'View All')}

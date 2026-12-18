@@ -38,7 +38,7 @@ export const Categories = memo(function Categories({ data }: CategoriesProps) {
       {title && (
         <div className="s-block__title">
           <div className="right-side">
-            <h2>{title}</h2>
+            <h2 className="section-title">{title}</h2>
           </div>
         </div>
       )}

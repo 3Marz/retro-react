@@ -1,5 +1,5 @@
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
-import { QuoteIcon, StarIcon } from '../icons';
+import { StarIcon } from '../icons';
 import { ScrollCarousel } from './ScrollCarousel';
 
 export interface TestimonialItem {
@@ -28,34 +28,13 @@ function TestimonialCard({
   return (
     <figure className={['testimonial-card', className].filter(Boolean).join(' ')}>
       <div className="testimonial-card__head">
-        <QuoteIcon className="testimonial-card__quote" aria-hidden="true" />
-        {stars > 0 && (
-          <span
-            className="testimonial-card__stars"
-            role="img"
-            aria-label={`${stars} ${t('blocks.home.count_of', 'of')} ${MAX_STARS}`}
-          >
-            {STAR_POSITIONS.map((position) => (
-              <StarIcon
-                key={position}
-                className={position <= stars ? 'is-on' : undefined}
-                aria-hidden="true"
-              />
-            ))}
-          </span>
-        )}
-      </div>
-
-      <blockquote className="testimonial-card__text">{item.text}</blockquote>
-
-      <figcaption className="testimonial-card__person">
         {item.avatar ? (
           <img
             className="testimonial-card__avatar"
             src={item.avatar}
             alt={name ?? `testimonial-${index}`}
-            width={44}
-            height={44}
+            width={96}
+            height={96}
             loading="lazy"
             decoding="async"
             draggable={false}
@@ -67,8 +46,28 @@ function TestimonialCard({
             </span>
           )
         )}
-        <b className="testimonial-card__name">{item.name}</b>
-      </figcaption>
+
+        <div className="testimonial-card__meta">
+          {stars > 0 && (
+            <span
+              className="testimonial-card__stars"
+              role="img"
+              aria-label={`${stars} ${t('blocks.home.count_of', 'of')} ${MAX_STARS}`}
+            >
+              {STAR_POSITIONS.map((position) => (
+                <StarIcon
+                  key={position}
+                  className={position <= stars ? 'is-on' : undefined}
+                  aria-hidden="true"
+                />
+              ))}
+            </span>
+          )}
+          {name && <b className="testimonial-card__name">{name}</b>}
+        </div>
+      </div>
+
+      <blockquote className="testimonial-card__text">{item.text}</blockquote>
     </figure>
   );
 }
@@ -80,11 +79,15 @@ export interface TestimonialsCarouselProps {
 }
 
 /**
- * Customer reviews as whole cards in the shared {@link ScrollCarousel}: three in
- * the container on desktop, with the arrows beside the title and none at all when
- * every review fits. Used by the `custom-testimonials` home block
- * ({@link CustomTestimonials}). Styling: `04-components/home-blocks.scss`
- * (`.s-testimonials` / `.testimonial-card`).
+ * Customer reviews as whole cards in the shared {@link ScrollCarousel}:
+ * three in the container on desktop, with the arrows beside the title and
+ * none at all when every review fits. Shared by both testimonial blocks —
+ * `custom-testimonials` ({@link CustomTestimonials}) and `custom_reviews`
+ * ({@link CustomReviews}) — so the two always look the same.
+ *
+ * Card design is Twig's `custom_reviews`: a large avatar beside the star row
+ * and name at the top, then the review text. Styling:
+ * `04-components/home-blocks.scss` (`.s-testimonials` / `.testimonial-card`).
  */
 export function TestimonialsCarousel({ items, title, description }: TestimonialsCarouselProps) {
   const { t } = useTranslation();
@@ -96,7 +99,7 @@ export function TestimonialsCarousel({ items, title, description }: Testimonials
       <ScrollCarousel
         heading={
           <>
-            <h2 className="s-testimonials__title">{title}</h2>
+            <h2 className="section-title">{title}</h2>
             {description && <p className="s-testimonials__desc">{description}</p>}
           </>
         }

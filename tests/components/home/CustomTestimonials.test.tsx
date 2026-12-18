@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, fireEvent } from '@testing-library/react';
 import { CustomTestimonials } from '../../../app/components/home/CustomTestimonials';
+import { CustomReviews } from '../../../app/components/home/CustomReviews';
 import { configureSlider, resetSlider, sliderApi } from '../../stubs/salla-slider';
 
 // Only the module under test, not the whole barrel and everything it re-exports.
@@ -90,6 +91,29 @@ describe('CustomTestimonials', () => {
     const { getByLabelText } = render(<CustomTestimonials data={{ items }} />);
     fireEvent.click(getByLabelText('Next'));
     expect(sliderApi.slideNext).toHaveBeenCalled();
+  });
+
+  it('renders custom_reviews with the same testimonial card markup', () => {
+    configureSlider({ total: 3, perView: 1, beginning: false, end: false });
+    const first = render(<CustomTestimonials data={{ items, title: 'مجرب وموثوق' }} />);
+    const firstCard = first.container.querySelector('.testimonial-card')!.outerHTML;
+    first.unmount();
+
+    configureSlider({ total: 3, perView: 1, beginning: false, end: false });
+    const { container } = render(
+      <CustomReviews
+        data={{
+          title: 'مجرب وموثوق',
+          reviews: items.map(({ avatar, name, text, stars }) => ({
+            profile_img: avatar,
+            name,
+            text,
+            stars,
+          })),
+        }}
+      />
+    );
+    expect(container.querySelector('.testimonial-card')!.outerHTML).toBe(firstCard);
   });
 
   it('uses the block title/description when provided', () => {

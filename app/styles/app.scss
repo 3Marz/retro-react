@@ -67,6 +67,7 @@
 
 @import './03-elements/form';
 @import './03-elements/buttons';
+@import './03-elements/titles';
 // Master's `neo-button`: every Salla button is a bordered pill. After
 // `buttons.scss` so the theme's own `.btn`/icon rules can still override it.
 @import './03-elements/neo-button';

@@ -1,5 +1,7 @@
 /*
-  Block Title
+  Block Title (layout); the heading typography is `.section-title` in
+  `03-elements/titles.scss`. Engine blocks that still render
+  `.s-block__title h2` without the class inherit the same rule.
 */
 .s-block {
   &__title {
@@ -10,7 +12,8 @@
     }
 
     h2 {
-      @apply text-lg font-bold relative leading-[1.2];
+      @extend .section-title;
+      @apply relative;
     }
 
     p {
@@ -347,16 +350,12 @@
 */
 .s-block--featured-products {
   .tabs {
-    @apply flex items-center justify-center gap-2 mb-6 lg:mb-12 px-4 h-[76px] overflow-x-auto whitespace-nowrap;
-    /* break out of the centered `.container` to span the whole viewport
-       (`.app-inner` clips the ~scrollbar overhang from `100vw`) */
-    width: 100vw;
+    @apply flex items-center justify-center gap-2 mb-6 px-4 h-[76px] overflow-x-auto whitespace-nowrap;
     margin-inline: calc(50% - 50vw);
-    background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
   }
 
   .tab-trigger {
-    @apply inline-flex items-center justify-center rounded-full px-5 h-11 shrink-0 text-sm font-semibold leading-none text-gray-700 bg-transparent transition-colors;
+    @apply inline-flex items-center justify-center rounded-full px-5 h-11 shrink-0 text-sm font-semibold leading-none text-primary border border-primary bg-transparent transition-colors;
 
     .s-button-text {
       @apply leading-[1.6];
@@ -378,7 +377,7 @@
   .featured-products__header {
     @apply mb-6 flex flex-wrap items-center justify-between gap-4 lg:mb-8;
 
-    .s-block__title {
+    .section-title {
       margin: 0;
     }
   }
@@ -420,7 +419,7 @@
 
   /* Featured product + products: the sections side by side, each with its
      featured product beside three list cards. */
-  .featured-products__column .s-block__title {
+  .featured-products__column .section-title {
     @apply mb-4;
   }
 
@@ -941,7 +940,7 @@
     @apply relative overflow-hidden;
 
     &__title {
-      @apply font-bold text-base sm:text-lg sm:mb-4 relative z-1 min-h-[28px];
+      @apply sm:mb-4 relative z-1 min-h-[28px];
     }
   }
 
@@ -1238,13 +1237,11 @@
 }
 
 /*
-  Custom testimonials — full-width gray band around a row of whole cards.
-  Markup: app/components/home/CustomTestimonials.tsx
+  Custom testimonials — a row of whole cards; the two blocks share the
+  component and the card styles below.
+  Markup: app/components/home/CustomTestimonials.tsx,
+  app/components/home/CustomReviews.tsx
 */
-.s-block--custom-testimonials {
-  @apply bg-gray-50 py-10 lg:py-16 overflow-hidden;
-}
-
 /*
   `salla-reviews` (the engine "testimonials" block, also rendered at the bottom
   of the product page) always paints its heading + an empty slider even with no
@@ -1255,18 +1252,21 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
 }
 
 .s-testimonials {
-  &__title {
-    @apply text-xl font-bold text-gray-900 lg:text-2xl;
-  }
-
   &__desc {
     @apply mt-1 text-sm text-gray-500;
   }
+
+  /* White circles like Twig's testimonial slider nav. */
+  .scroll-carousel__nav button {
+    @apply border-gray-100 bg-white shadow-sm;
+  }
 }
 
-/* Three whole cards on desktop, and any fewer share the row between them. */
+/* Three whole cards on desktop, any fewer sharing the row between them. Twig's
+   `custom_reviews` card: avatar beside the stars + name at the top, then the
+   review text. Shared by CustomTestimonials and CustomReviews. */
 .testimonial-card {
-  @apply m-0 flex flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-5 lg:p-7;
+  @apply m-0 flex h-full min-h-80 flex-col gap-6 rounded-3xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6;
   flex: 1 0 calc(100% - 2.5rem);
   scroll-snap-align: start;
 
@@ -1279,18 +1279,26 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   }
 
   &__head {
-    @apply flex items-center justify-between gap-3;
+    @apply flex items-start gap-4 sm:gap-6;
   }
 
-  &__quote {
-    @apply h-5 w-auto shrink-0 text-primary lg:h-6;
+  &__avatar {
+    @apply h-20 w-20 shrink-0 rounded-full bg-gray-100 object-cover md:h-24 md:w-24;
+
+    &.is-initial {
+      @apply inline-flex items-center justify-center text-2xl font-bold text-primary;
+    }
+  }
+
+  &__meta {
+    @apply flex min-w-0 flex-col gap-1.5;
   }
 
   &__stars {
-    @apply inline-flex shrink-0 gap-0.5;
+    @apply inline-flex gap-0.5;
 
     svg {
-      @apply h-4 w-4 fill-current text-gray-200 lg:h-[18px] lg:w-[18px];
+      @apply h-5 w-5 fill-current text-gray-200 md:h-6 md:w-6;
 
       &.is-on {
         @apply text-amber-400;
@@ -1298,24 +1306,12 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
     }
   }
 
-  &__text {
-    @apply m-0 flex-1 text-base leading-7 text-gray-800 line-clamp-5;
-  }
-
-  &__person {
-    @apply flex items-center gap-3 rtl:text-right ltr:text-left;
-  }
-
   &__name {
-    @apply min-w-0 truncate text-sm font-bold text-gray-900;
+    @apply truncate text-base font-medium text-gray-900 sm:text-lg;
   }
 
-  &__avatar {
-    @apply h-11 w-11 shrink-0 rounded-full bg-gray-100 object-cover;
-
-    &.is-initial {
-      @apply inline-flex items-center justify-center font-bold text-primary;
-    }
+  &__text {
+    @apply m-0 flex-1 text-base leading-8 text-text-color opacity-80 line-clamp-5;
   }
 }
 
@@ -1413,10 +1409,10 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
         @apply cursor-default opacity-35;
       }
 
-      /* The chevrons are drawn for RTL, where prev sits on the right and
-         points right; in LTR both point the other way. */
+      /* Matches the SDK `SallaSlider`'s keyboard-arrow glyph at 22px. The
+         chevrons are drawn for RTL (prev points right); in LTR both mirror. */
       svg {
-        @apply h-5 w-5 ltr:-scale-x-100;
+        @apply h-[22px] w-[22px] ltr:-scale-x-100;
       }
     }
   }
@@ -1462,10 +1458,6 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
 
   &__head {
     @apply flex items-center justify-between gap-4;
-  }
-
-  &__title {
-    @apply text-lg font-bold text-gray-900 lg:text-2xl;
   }
 
   /* Phones show two cards and a peek of the third; tablets three; desktop four whole. */
@@ -1741,10 +1733,6 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   /* The band: light gray unless the merchant picks a color (`background_color`). */
   @apply bg-gray-50 py-10 lg:py-16;
 
-  &__title {
-    @apply text-xl font-bold text-gray-900 lg:text-2xl;
-  }
-
   &__desc {
     @apply mt-1 text-sm text-gray-500;
   }
@@ -1898,7 +1886,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
 /* `product-slider-retro` — the coloured band's title/count/arrows follow the
    merchant's `text_color` through `--slider-text-color`. */
 .s-block--product-slider-retro {
-  .s-products-carousel__title,
+  .section-title,
   .s-block__display-all,
   .scroll-carousel__count {
     color: var(--slider-text-color, inherit);

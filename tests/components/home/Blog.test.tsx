@@ -167,7 +167,7 @@ describe('Blog', () => {
         }}
       />
     );
-    expect(container.querySelector('.s-blog__title')?.textContent).toBe('المدونة');
+    expect(container.querySelector('.section-title')?.textContent).toBe('المدونة');
     expect(container.querySelector('.s-blog__desc')?.textContent).toBe('تصفح أحدث مقالات المدونة');
   });
 
@@ -181,7 +181,7 @@ describe('Blog', () => {
 
   it('falls back to the translated heading when the block has no title saved', () => {
     const { container } = renderBlog(<Blog data={{ posts: ['-/a-1673272609'] }} />);
-    expect(container.querySelector('.s-blog__title')?.textContent).toBe('Blog');
+    expect(container.querySelector('.section-title')?.textContent).toBe('Blog');
     expect(container.querySelector('.s-blog__desc')).toBeNull();
   });
 

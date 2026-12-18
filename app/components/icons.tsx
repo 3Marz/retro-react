@@ -67,6 +67,37 @@ export const ArrowLeftIcon = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
+/**
+ * Filled chevrons matching the SDK `SallaSlider`'s own nav arrows (IcoMoon
+ * `keyboard_arrow_right` / `keyboard_arrow_left`, 32×32), for the theme's
+ * scroll carousel so both sliders use the same icon glyph.
+ */
+export const SliderArrowRightIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 32 32"
+    width="32"
+    height="32"
+    fill="currentColor"
+    {...props}
+  >
+    <path d="M11.438 22.479l6.125-6.125-6.125-6.125 1.875-1.875 8 8-8 8z" />
+  </svg>
+);
+
+export const SliderArrowLeftIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 32 32"
+    width="32"
+    height="32"
+    fill="currentColor"
+    {...props}
+  >
+    <path d="M20.563 22.104l-1.875 1.875-8-8 8-8 1.875 1.875-6.125 6.125z" />
+  </svg>
+);
+
 export const StarIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg {...base} {...props}>
     <path

@@ -40,7 +40,7 @@ export function LatestProducts({ data }: LatestProductsProps) {
   return (
     <>
       <div className="s-block__title">
-        <h2>{data.title || t('blocks.home.latest_products', 'Latest Products')}</h2>
+        <h2 className="section-title">{data.title || t('blocks.home.latest_products', 'Latest Products')}</h2>
       </div>
       <SallaProductsList<Product>
         loader={loader}

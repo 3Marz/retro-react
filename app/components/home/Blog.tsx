@@ -132,7 +132,7 @@ export const Blog = memo(function Blog({ data }: BlogProps) {
           heading={
             (title || description) && (
               <>
-                {title && <h2 className="s-blog__title">{title}</h2>}
+                {title && <h2 className="section-title">{title}</h2>}
                 {description && <p className="s-blog__desc">{description}</p>}
               </>
             )

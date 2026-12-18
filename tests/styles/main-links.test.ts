@@ -50,6 +50,19 @@ function declarations(selector: string): Record<string, string> {
   return decls;
 }
 
+describe('section titles', () => {
+  it('uses one shared typography class at weight 900', () => {
+    const title = declarations('.section-title');
+    expect(title['font-weight']).toBe('900');
+    expect(title.color).toBe('inherit');
+  });
+
+  it('lets engine `.s-block__title h2` headings share the same rule', () => {
+    const title = declarations('.s-block__title h2');
+    expect(title['font-weight']).toBe('900');
+  });
+});
+
 describe('main-links block', () => {
   it('lays every link out as a square photo card', () => {
     const card = baseDeclarations('.s-block--main-links .slide--cat-entry');

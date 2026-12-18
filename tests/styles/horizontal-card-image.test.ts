@@ -89,6 +89,24 @@ describe('horizontal product card', () => {
   });
 });
 
+describe('product add-to-cart with quick buy', () => {
+  it('stacks the fast-checkout button under add-to-cart on larger screens', () => {
+    const main = allDeclarations('.product-form .s-add-product-button-main');
+    expect(main['flex-direction']).toBe('column');
+
+    const add = allDeclarations(
+      '.product-form .s-add-product-button-main:not(.w-full) > salla-button'
+    );
+    expect(add.width).toBe('100%');
+
+    const buyNow = allDeclarations(
+      '.product-form .s-add-product-button-main .s-add-product-button-mini-checkout'
+    );
+    expect(buyNow.width).toBe('100%');
+    expect(buyNow.flex).toBe('none');
+  });
+});
+
 describe('vertical product card image ratio', () => {
   const fixed =
     '[class*=product-card-img--]:not(.product-card-img--auto) .s-product-card-vertical .s-product-card-image';

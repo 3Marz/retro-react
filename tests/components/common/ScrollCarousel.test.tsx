@@ -60,6 +60,19 @@ describe('ScrollCarousel on the SDK SallaSlider', () => {
     expect(container.querySelector('[slot="items"]')?.children).toHaveLength(3);
   });
 
+  it("uses the SDK SallaSlider's keyboard-arrow glyphs", async () => {
+    configureSlider({ total: 8, perView: 4, beginning: false, end: false });
+    const { getByLabelText } = carousel(8);
+
+    await waitFor(() => expect(disabled(getByLabelText('Previous'))).toBe(false));
+    expect(getByLabelText('Previous').querySelector('path')?.getAttribute('d')).toContain(
+      'M11.438 22.479'
+    );
+    expect(getByLabelText('Next').querySelector('path')?.getAttribute('d')).toContain(
+      'M20.563 22.104'
+    );
+  });
+
   it('steps one slide with the arrows', async () => {
     configureSlider({ total: 8, perView: 4, beginning: false, end: false });
     const { getByLabelText } = carousel(8);

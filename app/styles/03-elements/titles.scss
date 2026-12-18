@@ -1,0 +1,10 @@
+/*
+  Section titles — one shared typography class for every block/section heading
+  (home blocks, carousels, blog, testimonials). Change size or weight here once;
+  the context classes (`s-block__title`, `s-block--categories__title`, …) only
+  handle layout/spacing.
+*/
+.section-title {
+  @apply text-xl font-black leading-tight lg:text-2xl;
+  color: inherit;
+}

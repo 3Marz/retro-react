@@ -10,7 +10,7 @@ import {
 } from 'react';
 import type { ReactElement, ReactNode } from 'react';
 import { SallaSliderCore as SallaSlider } from '@salla.sa/twilight-components-react/slider';
-import { ArrowLeftIcon, ArrowRightIcon } from '../icons';
+import { SliderArrowLeftIcon, SliderArrowRightIcon } from '../icons';
 import { useMotionAllowed } from '../../hooks/useMotionAllowed';
 import { CarouselDots } from './CarouselDots';
 
@@ -201,7 +201,7 @@ export function ScrollCarousel({
         disabled={rail.atStart}
         onClick={() => sliderRef.current?.slidePrev?.()}
       >
-        <ArrowRightIcon aria-hidden="true" />
+        <SliderArrowRightIcon aria-hidden="true" />
       </button>
       <button
         type="button"
@@ -209,7 +209,7 @@ export function ScrollCarousel({
         disabled={rail.atEnd}
         onClick={() => sliderRef.current?.slideNext?.()}
       >
-        <ArrowLeftIcon aria-hidden="true" />
+        <SliderArrowLeftIcon aria-hidden="true" />
       </button>
     </div>
   );

@@ -132,7 +132,7 @@ describe('FeaturedProducts', () => {
       />
     );
     expect(getAllByText('Old A').length).toBeGreaterThan(0);
-    expect(container.querySelector('h2.s-block__title')?.textContent).toBe('Legacy heading');
+    expect(container.querySelector('h2.section-title')?.textContent).toBe('Legacy heading');
     expect(listMock).toHaveBeenCalledWith(
       expect.objectContaining({ source: 'selected', sourceValue: [1, 2] })
     );
@@ -151,7 +151,7 @@ describe('FeaturedProducts', () => {
     expect(
       getAllByTestId('product-card').some((el) => el.getAttribute('data-layout') === 'special')
     ).toBe(true);
-    expect(container.querySelector('h2.s-block__title')?.textContent).toBe('Old deal');
+    expect(container.querySelector('h2.section-title')?.textContent).toBe('Old deal');
   });
 
   it('keeps the legacy main_product title even without a product', () => {
@@ -160,7 +160,7 @@ describe('FeaturedProducts', () => {
         data={{ title: 'Fallback', main_product: { title: 'Only title' }, items: [tab()] }}
       />
     );
-    expect(container.querySelector('h2.s-block__title')?.textContent).toBe('Only title');
+    expect(container.querySelector('h2.section-title')?.textContent).toBe('Only title');
   });
 
   it('skips a tab whose source needs a value that is missing', () => {
@@ -259,7 +259,7 @@ describe('FeaturedProducts', () => {
       (el) => el.getAttribute('data-layout') === 'special'
     );
     expect(special?.textContent).toBe('Hero');
-    expect(container.querySelector('h2.s-block__title')?.textContent).toBe('Deal');
+    expect(container.querySelector('h2.section-title')?.textContent).toBe('Deal');
   });
 
   it('fetches an unhydrated special product by id for products_with_special_product', () => {
@@ -289,7 +289,7 @@ describe('single-layout blocks', () => {
       (el) => el.getAttribute('data-layout') === 'special'
     );
     expect(special?.textContent).toBe('Hero');
-    expect(container.querySelector('h2.s-block__title')?.textContent).toBe('Deal');
+    expect(container.querySelector('h2.section-title')?.textContent).toBe('Deal');
   });
 
   it('FeaturedProductsWithSpecialProduct loads the active tab special product without a show_method', () => {
@@ -370,7 +370,7 @@ describe('single-layout blocks', () => {
     expect(
       getAllByTestId('product-card').some((el) => el.getAttribute('data-layout') === 'special')
     ).toBe(false);
-    expect(container.querySelector('h2.s-block__title')).toBeNull();
+    expect(container.querySelector('h2.section-title')).toBeNull();
   });
 });
 

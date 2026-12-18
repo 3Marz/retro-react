@@ -73,7 +73,7 @@ export function FixedProducts({ data }: FixedProductsProps) {
       {title && (
         <div className="s-block__title">
           <div className="right-side">
-            <h2>{title}</h2>
+            <h2 className="section-title">{title}</h2>
           </div>
           {displayAllUrl && (
             <Link to={displayAllUrl} className="s-block__display-all">

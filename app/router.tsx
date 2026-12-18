@@ -127,8 +127,11 @@ registerHomeComponentConfig({
     className: 's-block s-block--blog s-block--full-bg',
     height: 'clamp(480px, 45vw, 660px)',
   },
+  // The two testimonial blocks share one card/carousel and the same band,
+  // height and mount behaviour (they differ only in their manifest fields).
   'custom-testimonials': {
-    className: 's-block s-block--custom-testimonials s-block--full-bg',
+    height: 'clamp(520px, 44vw, 640px)',
+    renderOnMount: true,
   },
   // Lazy placements (blocks 4+): reserve the loaded blocks' height and show the
   // same SliderSkeleton the SSR path shows (sized in home-blocks.scss), not the
@@ -252,7 +255,7 @@ registerHomeComponentConfig({
     placeholder: <ProductsSliderSkeleton />,
   },
   custom_reviews: {
-    height: 'clamp(440px, 40vw, 560px)',
+    height: 'clamp(520px, 44vw, 640px)',
     renderOnMount: true,
   },
 });
