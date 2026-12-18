@@ -2,7 +2,7 @@
   "enabled": true,
   "settings": {
     "product_card_layout": "vertical",
-    "product_card_img_ratio": "square",
+    "product_card_img_ratio": "landscape",
     "header_layout": "default",
     "enable_more_menu": true,
     "header_show_store_info": false,

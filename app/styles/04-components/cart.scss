@@ -41,22 +41,79 @@
   }
 }
 
+/* Cart item thumbnail — a bit larger than before (7rem wide) and driven by the
+   store's `product_card_img_ratio` option, the same `product-card-img--*`
+   class ThemeLayout puts on `.app-inner` for the product cards. `auto` keeps
+   the photo's own shape; the rest use the fixed ratios. */
+.cart-item__media {
+  width: 7rem;
+  height: auto;
+  aspect-ratio: 1 / 1;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.product-card-img--landscape .cart-item__media {
+  aspect-ratio: 4 / 3;
+}
+
+.product-card-img--portrait .cart-item__media {
+  aspect-ratio: 3 / 4;
+}
+
+.product-card-img--auto .cart-item__media {
+  aspect-ratio: auto;
+
+  img {
+    height: auto;
+  }
+}
+
 /* A cart item's options, in the panel or plain (ProductOptionsPanel,
-   options-panel.scss), line up with the item's name: image 96px + 16px gap. */
+   options-panel.scss), line up with the item's name: image 112px + 16px gap. */
 .cart-item .options-panel,
 .cart-item .options-plain {
-  @apply lg:ms-[112px];
+  @apply lg:ms-[128px];
 }
 
 /*
-  Sidebar cards (engine): the Order Summary box (`… transition-height`) and the
-  free-shipping progress box (`#free-shipping`) — flat and gray instead of the
-  default white drop-shadow card.
+  Cart sidebar (engine `CartSummary`) — the old Twig frame: `bg-base-50`, a
+  `border-base-200` border, `rounded-2xl` and `shadow-md`. Scoped to the cart
+  page container (`.cart-page`), not the header's `<salla-cart-summary>`.
+  `CartSummary` has no class prop, so its cards are the direct
+  `.shadow-default` children that follow `.main-content`.
 */
-#cart-gifting,
-.cart .shadow-default.transition-height,
-.cart #free-shipping {
-  @apply bg-gray-100 shadow-none rounded;
+.cart-page .main-content + .sticky {
+  > .shadow-default,
+  > #cart-gifting {
+    @apply bg-base-50 border border-base-200 rounded-2xl shadow-md;
+  }
+
+
+  /* Summary box: Twig's p-4 with a base-size heading. Free shipping keeps its
+     p-5 xs:p-7 and gifting its xs:p-2. */
+  > .shadow-default.transition-height {
+
+    > h2 {
+      @apply text-base;
+    }
+
+    span.text-gray-500 {
+      @apply text-text-color opacity-70;
+    }
+
+    // .cart-submit-wrap {
+    //   @apply py-3;
+    // }
+
+    form.border-t {
+      border-color: var(--base-200);
+    }
+  }
 }
 
 #cart-gifting .s-gifting-widget .s-list-tile-item{

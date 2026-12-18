@@ -321,17 +321,23 @@ export function CartItem({ item, isFirst = false, onMutated }: CartItemProps) {
 
   return (
     <form ref={formRef} onChange={handleChange} id={`item-${item.id}`}>
-      <section className="cart-item relative border-b border-gray-200 pb-6 mb-6">
+      <section
+        className={`cart-item relative pb-6 ${
+          isFirst ? '' : 'border-t border-base-200 pt-6'
+        }`}
+      >
         <input type="hidden" name="id" value={item.id} />
 
         <div className="md:flex rtl:space-x-reverse md:space-x-12 items-start justify-between mb-4 last:mb-0">
           <div className="flex flex-1 rtl:space-x-reverse space-x-4">
-            <Link to={item.url} className="relative overflow-hidden shrink-0">
+            <Link
+              to={item.url}
+              className="cart-item__media relative block overflow-hidden shrink-0 rounded-lg"
+            >
               <Image
                 src={item.product_image}
                 alt={item.product_name}
-                className="flex-none w-24 h-20 object-center object-cover"
-                aspectRatio="6/5"
+                className="h-full w-full object-center object-cover"
                 priority={isFirst}
               />
 
@@ -351,7 +357,7 @@ export function CartItem({ item, isFirst = false, onMutated }: CartItemProps) {
             <p className="flex-none font-bold">
               {/* label shows on mobile only — desktop has the column heading */}
               <span className="md:hidden">{t('blocks.cart.item_total', 'Total')}: </span>
-              <span className="inline-block item-total">{cartItemTotalLabel(item, format, t)}</span>
+              <span className="inline-block item-total md:w-16 md:whitespace-nowrap">{cartItemTotalLabel(item, format, t)}</span>
             </p>
 
             <button
