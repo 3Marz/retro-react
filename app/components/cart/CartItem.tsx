@@ -345,7 +345,7 @@ export function CartItem({ item, isFirst = false, onMutated }: CartItemProps) {
             <CartItemInfo item={item} />
           </div>
 
-          <div className="cart-item__controls mt-5 md:mt-0 flex gap-6 md:gap-8 justify-between items-center md:items-start">
+          <div className="cart-item__controls mt-5 md:mt-0 flex gap-6 md:gap-8 justify-between items-center">
             <CartItemQuantity item={item} disabled={deleting} onChange={changeQuantity} />
 
             <p className="flex-none font-bold">
