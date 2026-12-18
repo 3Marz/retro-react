@@ -87,6 +87,32 @@ describe('horizontal product card', () => {
     expect(content['min-width']).toMatch(/^0(px)?$/);
     expect(content.flex).toBe('1 1 0%');
   });
+
+  it.each([
+    ['landscape', /^4\s*\/\s*3$/],
+    ['portrait', /^3\s*\/\s*4$/],
+    ['square', /^1\s*\/\s*1$/],
+  ])('follows the %s product image ratio option', (mode, ratio) => {
+    const image = allDeclarations(
+      `.product-card-img--${mode} .s-product-card-horizontal.s-product-card-entry .s-product-card-image`
+    );
+    expect(image['aspect-ratio']).toMatch(ratio);
+  });
+
+  it('lets auto keep the photo shape instead of collapsing the tile', () => {
+    const auto =
+      '.product-card-img--auto .s-product-card-horizontal.s-product-card-entry .s-product-card-image';
+    expect(allDeclarations(auto)['aspect-ratio']).toBe('auto');
+    expect(allDeclarations(`${auto} [style*=aspect-ratio]`).position).toBe('static');
+    expect(allDeclarations(`${auto} img`).height).toBe('auto');
+  });
+
+  it('removes the hidden wishlist wrapper from the footer instead of leaving its slot', () => {
+    const wrapper = allDeclarations(
+      '.s-product-card .s-button-wrap:has(.s-product-card-wishlist-btn)'
+    );
+    expect(wrapper.display).toBe('none');
+  });
 });
 
 describe('product add-to-cart with quick buy', () => {

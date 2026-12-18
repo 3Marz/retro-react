@@ -180,8 +180,11 @@
 .s-product-card {
   /* Master's card has add-to-cart + quick view, no wishlist. `ProductCard.tsx`
      also hides these from a mount effect (for horizontal/full-image footers);
-     the CSS rule removes the image-corner copy from the first paint. */
-  .s-product-card-wishlist-btn {
+     the CSS rule removes the image-corner copy from the first paint. The
+     engine's `SallaButton` wraps the action in `.s-button-wrap`; hide that
+     wrapper too, or it keeps its 40px footer slot after the button is hidden. */
+  .s-product-card-wishlist-btn,
+  .s-button-wrap:has(.s-product-card-wishlist-btn) {
     display: none;
   }
 
@@ -1019,6 +1022,41 @@ salla-gifting {
     .s-product-card-content-footer .product-card-quick-view .s-button-icon {
       @apply w-8 h-8;
     }
+  }
+}
+
+/* Horizontal cards follow the store's `product_card_img_ratio`, the same
+   `product-card-img--*` class ThemeLayout puts on `.app-inner` for the vertical
+   cards. Fixed ratios crop with `object-cover`; `auto` lets the photo keep its
+   own shape inside the fixed-width column. */
+.product-card-img--landscape .s-product-card-horizontal.s-product-card-entry .s-product-card-image {
+  aspect-ratio: 4 / 3;
+}
+
+.product-card-img--portrait .s-product-card-horizontal.s-product-card-entry .s-product-card-image {
+  aspect-ratio: 3 / 4;
+}
+
+.product-card-img--square .s-product-card-horizontal.s-product-card-entry .s-product-card-image {
+  aspect-ratio: 1 / 1;
+}
+
+.product-card-img--auto .s-product-card-horizontal.s-product-card-entry .s-product-card-image {
+  aspect-ratio: auto;
+
+  > a {
+    height: auto;
+  }
+
+  [style*='aspect-ratio'] {
+    position: static;
+    inset: auto;
+    height: auto;
+  }
+
+  picture,
+  img {
+    height: auto;
   }
 }
 
