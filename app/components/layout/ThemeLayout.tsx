@@ -14,6 +14,7 @@ import { ImportantLinksSheet } from './ImportantLinksSheet';
 import { MobileAccountSheet } from './MobileAccountSheet';
 import { MobileBottomBar } from './MobileBottomBar';
 import { MobilePageTitleBar } from './MobilePageTitleBar';
+import { setupStoreReviewSliders } from '../../lib/storeReviewsSlider';
 import { fillComponentTranslations, type ComponentLang } from '../../lib/componentTranslations';
 
 /**
@@ -161,6 +162,10 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
     if (typeof lang?.subscribe !== 'function' || typeof lang.add !== 'function') return;
     return lang.subscribe(() => fillComponentTranslations(lang, themeTranslations));
   }, []);
+
+  // Every `<salla-reviews>` on every page gets the testimonial cards' 1 / 2 / 3
+  // whole-card slider instead of the SDK's centered partial-slide preset.
+  useEffect(() => setupStoreReviewSliders(), []);
 
   const imgRatio = productImageRatio(theme?.settings?.product_card_img_ratio);
   const squarePhotos = squarePhotosCover(theme?.settings?.squar_photo_bg_image_size)

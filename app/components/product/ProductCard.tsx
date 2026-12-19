@@ -20,10 +20,11 @@ type ProductCardProps = ComponentProps<typeof EngineProductCard>;
  *    `.s-product-card-content-footer` instead.
  *  - sets `loader-position="center"` on the add-to-cart button (grid + list),
  *    and keeps it `fill="outline"` like the Twig card.
- *  - portals the Twig promotion badge and out-of-stock ribbon onto the card
- *    shell (not the image tile), so neither is clipped by the image's rounded
- *    corners. The engine only renders an out-of-stock badge for `withQuantity`
- *    cards, which this theme does not use.
+ *  - portals the Twig promotion badge onto the card shell (onto the side image
+ *    tile for horizontal cards, so it stays centred on that image's top) and the
+ *    out-of-stock ribbon onto the card shell (not the image tile), so the ribbon
+ *    isn't clipped by the image's rounded corners. The engine only renders an
+ *    out-of-stock badge for `withQuantity` cards, which this theme does not use.
  *  - portals a full star row below the title, replacing the engine's compact
  *    star + number next to the price.
  * A product with no photo shows the theme's placeholder, as the Twig card does
@@ -38,6 +39,9 @@ export function ProductCard(props: ProductCardProps) {
   const [footerEl, setFooterEl] = useState<HTMLElement | null>(null);
   const [cardEl, setCardEl] = useState<HTMLElement | null>(null);
   const [mainEl, setMainEl] = useState<HTMLElement | null>(null);
+  // Vertical/special cards keep the badge on the card shell (top centre = the
+  // image top); a horizontal card's image is a side tile, so anchor it there.
+  const [promotionEl, setPromotionEl] = useState<HTMLElement | null>(null);
   const { product, isPlaceholder } = useMemo(
     () => withImageFallback(props.product),
     [props.product]
@@ -85,13 +89,18 @@ export function ProductCard(props: ProductCardProps) {
       setFooterEl(card.querySelector<HTMLElement>('.s-product-card-content-footer'));
       setCardEl(card);
       setMainEl(card.querySelector<HTMLElement>('.s-product-card-content-main'));
+      setPromotionEl(
+        card.classList.contains('s-product-card-horizontal')
+          ? card.querySelector<HTMLElement>('.s-product-card-image')
+          : card
+      );
     };
 
     sync();
     const observer = new MutationObserver(sync);
     observer.observe(root, { childList: true, subtree: true });
     return () => observer.disconnect();
-  }, [ratingStars]);
+  }, [ratingStars, props.layout]);
 
   return (
     <div
@@ -108,15 +117,15 @@ export function ProductCard(props: ProductCardProps) {
             <SallaRatingStars
               value={ratingStars}
               reviews={ratingCount}
-              size="small"
+              size="mini"
               suppressHydrationWarning
             />
           </div>,
           mainEl
         )}
-      {cardEl &&
+      {promotionEl &&
         promotionLabel &&
-        createPortal(<span className="product-card-promotion">{promotionLabel}</span>, cardEl)}
+        createPortal(<span className="product-card-promotion">{promotionLabel}</span>, promotionEl)}
       {cardEl &&
         props.product.is_out_of_stock &&
         createPortal(

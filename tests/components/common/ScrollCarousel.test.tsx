@@ -115,18 +115,6 @@ describe('ScrollCarousel on the SDK SallaSlider', () => {
     expect(container.querySelector('.scroll-carousel__count')).toBeNull();
   });
 
-  it('pages the phone dots through the slider', async () => {
-    configureSlider({ total: 8, perView: 4, active: 0 });
-    const { container } = carousel(8);
-
-    await waitFor(() =>
-      expect(container.querySelectorAll('.carousel-dots__dot')).toHaveLength(2)
-    );
-    fireEvent.click(container.querySelectorAll('.carousel-dots__dot')[1]);
-
-    expect(sliderApi.slideTo).toHaveBeenCalledWith(4);
-  });
-
   it('puts the arrows on the title line when there is a heading', async () => {
     configureSlider({ total: 8, perView: 4 });
     const { container, getByText } = carousel(8, <h2>Title</h2>);
@@ -147,7 +135,16 @@ describe('ScrollCarousel on the SDK SallaSlider', () => {
     expect(container.querySelector('.scroll-carousel__head')).toBeNull();
   });
 
-  it('can hide its own arrows and dots', () => {
+  it('renders no carousel dots; phones swipe the row', async () => {
+    configureSlider({ total: 8, perView: 4, active: 0 });
+    const { container } = carousel(8);
+
+    await waitFor(() => expect(container.querySelector('.scroll-carousel__nav')).toBeTruthy());
+    expect(container.querySelector('.carousel-dots')).toBeNull();
+    expect(container.querySelector('.carousel-dots__dot')).toBeNull();
+  });
+
+  it('can hide its own arrows', () => {
     configureSlider({ total: 8, perView: 4 });
     const { container, queryByLabelText } = render(
       <ScrollCarousel prevLabel="Previous" nextLabel="Next" showControls={false}>

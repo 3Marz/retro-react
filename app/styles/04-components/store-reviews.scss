@@ -1,0 +1,383 @@
+/* =========================================================================
+   Store reviews — the global `<salla-reviews>` web component.
+
+   Used by `brutal_testimonials`, the engine's testimonial blocks and the
+   store-reviews strip under category pages. All styles are global on the SDK's
+   `.s-reviews-*` classes (never scoped to one block) so every page shows the
+   same testimonial cards as the theme's shared `TestimonialsCarousel`
+   (`.testimonial-card`, `home-blocks.scss`).
+
+   The sliders themselves are reconfigured globally in
+   `app/lib/storeReviewsSlider.ts` to show 1 / 2 / 3 whole cards per view
+   (below 640, from 640, from 1024) — matching the testimonial cards' basis.
+   ========================================================================= */
+
+salla-reviews {
+  display: block;
+}
+
+salla-reviews .s-reviews-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 1rem;
+  width: 100%;
+  overflow: visible;
+
+  @media (min-width: 768px) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  @media (min-width: 1024px) {
+    row-gap: 1.5rem;
+  }
+}
+
+.s-reviews-container {
+  /* Flatten the SDK header wrapper and the slider shell into the container
+     grid: heading + "display all" + arrows share row one, the card strip is
+     row two. */
+  .s-reviews-header-wrapper,
+  .s-reviews-testimonials-slider,
+  .s-reviews-testimonials-slider > .s-slider-wrapper {
+    display: contents !important;
+  }
+
+  .s-reviews-header {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    min-width: 0;
+    color: inherit;
+    @apply text-xl font-black leading-tight lg:text-2xl;
+  }
+
+  .s-reviews-display-all {
+    grid-column: 2;
+    grid-row: 1;
+    @apply inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-bold opacity-80 transition-opacity hover:opacity-100;
+    color: inherit;
+    text-decoration: none;
+
+    .s-reviews-display-all-icon {
+      @apply inline-flex h-3.5 w-3.5 items-center justify-center;
+
+      svg {
+        @apply block h-3.5 w-3.5;
+      }
+    }
+  }
+
+  .s-reviews-testimonials-slider {
+    /* Arrows live in the heading row from `md`, like the theme's carousel nav;
+       phones navigate by swiping (and the SDK's autoplay keeps moving). */
+    .s-slider-block__title {
+      display: none !important;
+      grid-column: 3;
+      grid-row: 1;
+      width: auto !important;
+      max-width: none !important;
+      min-width: 0;
+      margin: 0 !important;
+      padding: 0 !important;
+      align-items: center;
+      justify-content: flex-end;
+
+      @media (min-width: 768px) {
+        display: flex !important;
+      }
+    }
+
+    .s-slider-block__title-right {
+      display: none !important;
+    }
+
+    .s-slider-block__title-left {
+      display: flex !important;
+      align-items: center;
+      justify-content: flex-end;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .s-slider-block__title-nav {
+      display: flex !important;
+      position: static !important;
+      inset: auto !important;
+      transform: none !important;
+      width: auto !important;
+      max-width: none !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      z-index: auto !important;
+      pointer-events: auto !important;
+
+      > :not([hidden]) ~ :not([hidden]) {
+        margin-inline: 0 !important;
+      }
+    }
+
+    /* Same circular arrows as `.scroll-carousel__nav button`. */
+    .s-slider-nav-arrow {
+      @apply relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-300 bg-transparent p-0 text-gray-800 transition-colors;
+      margin: 0 !important;
+      border-color: #d1d5db !important;
+      background-color: transparent !important;
+      color: #1f2937 !important;
+      box-shadow: none !important;
+
+      .s-slider-button-icon {
+        @apply inline-flex items-center justify-center;
+      }
+
+      svg {
+        width: 22px;
+        height: 22px;
+        fill: currentColor !important;
+      }
+
+      &:not(.swiper-button-disabled):not(:disabled):not(.swiper-button-lock):hover {
+        border-color: var(--color-primary) !important;
+        background-color: var(--color-primary) !important;
+        color: var(--color-primary-reverse) !important;
+        opacity: 1;
+
+        svg {
+          fill: currentColor !important;
+        }
+      }
+
+      &:focus-visible {
+        @apply outline outline-2 outline-offset-2 outline-primary;
+      }
+
+      &.swiper-button-disabled,
+      &:disabled {
+        @apply pointer-events-none cursor-default opacity-35;
+      }
+
+      &.swiper-button-lock {
+        display: none !important;
+      }
+    }
+
+    .swiper {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0.25rem 0 !important; /* room for the cards' shadow */
+      overflow: hidden !important;
+    }
+
+    .swiper-wrapper {
+      align-items: stretch;
+    }
+
+    .swiper-slide {
+      display: flex;
+      height: auto;
+      padding: 0 !important;
+      overflow: visible !important;
+    }
+
+    .swiper-slide .s-reviews-testimonial {
+      @apply relative m-0 flex w-full flex-col rounded-3xl border border-solid border-base-200 bg-white p-4 shadow-sm sm:p-6;
+      align-self: stretch;
+      height: auto !important;
+      min-height: 20rem;
+      border-radius: 1.5rem !important;
+      opacity: 1 !important;
+      color: inherit;
+
+      .s-reviews-testimonial__inner {
+        display: grid !important;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+          'avatar meta'
+          'text text';
+        align-items: start;
+        justify-items: stretch;
+        text-align: start !important;
+        column-gap: 1rem;
+        row-gap: 0;
+        width: 100%;
+        flex: 1 1 auto;
+
+        @media (min-width: 640px) {
+          column-gap: 1.5rem;
+        }
+      }
+
+      .s-reviews-testimonial__avatar {
+        grid-area: avatar;
+        @apply block h-20 w-20 shrink-0 overflow-hidden rounded-full bg-gray-100;
+        margin: 0 !important;
+
+        img {
+          @apply block h-full w-full object-cover;
+        }
+
+        @media (min-width: 768px) {
+          @apply h-24 w-24;
+        }
+      }
+
+      /* Flatten the SDK's text wrapper so the review body sits below the whole
+         head row (avatar + stars/name), as in `.testimonial-card`. */
+      .s-reviews-testimonial__text {
+        display: contents !important;
+      }
+
+      /* Stars above the name, like `.testimonial-card__meta`; DOM order is the
+         reverse, hence column-reverse. */
+      .s-reviews-testimonial__name_wrapper {
+        grid-area: meta;
+        display: flex !important;
+        flex-direction: column-reverse !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 0.375rem;
+        min-width: 0;
+        margin: 0 !important;
+      }
+
+      .s-reviews-testimonial__rating {
+        display: flex !important;
+        align-items: center;
+        justify-content: flex-start;
+        margin: 0 !important;
+        min-height: 0;
+
+        salla-rating-stars {
+          @apply inline-flex leading-none;
+        }
+
+        .s-rating-stars-wrapper {
+          @apply gap-0.5;
+          min-height: 0;
+          width: auto;
+        }
+
+        .s-rating-stars-btn-star {
+          @apply inline-flex items-center p-0;
+          line-height: 0;
+          fill: #e5e7eb;
+
+          svg {
+            @apply block h-5 w-5;
+          }
+
+          &.s-rating-stars-selected {
+            fill: #fbbf24;
+          }
+
+          @media (min-width: 768px) {
+            svg {
+              @apply h-6 w-6;
+            }
+          }
+        }
+      }
+
+      .s-reviews-testimonial__info {
+        margin: 0 !important;
+        max-width: 100%;
+        min-width: 0;
+
+        h2 {
+          @apply m-0 truncate text-base font-medium text-gray-900 sm:text-lg;
+        }
+      }
+
+      .s-reviews-testimonial__text p {
+        grid-area: text;
+        @apply w-full text-base leading-8 text-text-color opacity-80 line-clamp-5;
+        margin: 1.5rem 0 0;
+        overflow-wrap: anywhere;
+
+        &:empty {
+          display: none !important;
+        }
+      }
+
+      /* The theme's testimonial cards carry no quote mark. */
+      .s-reviews-testimonial__icon {
+        display: none !important;
+      }
+    }
+  }
+}
+
+/* Phones: match the compact `.testimonial-card` (CustomTestimonials /
+   CustomReviews) and keep the cards off the screen edge. The outer page
+   `.container` already supplies 10px, so the extra 6px makes 16px total. */
+@media (max-width: 767.98px) {
+  salla-reviews .s-reviews-container {
+    padding-inline: 0.375rem;
+    column-gap: 0.5rem;
+    row-gap: 0.75rem;
+  }
+
+  .s-reviews-container {
+    .s-reviews-header {
+      font-size: 1.125rem;
+      line-height: 1.25;
+    }
+
+    .s-reviews-display-all {
+      gap: 0.375rem;
+      font-size: 0.75rem;
+      line-height: 1rem;
+
+      .s-reviews-display-all-icon {
+        width: 0.75rem;
+        height: 0.75rem;
+
+        svg {
+          width: 0.75rem;
+          height: 0.75rem;
+        }
+      }
+    }
+
+    .s-reviews-testimonials-slider .swiper-slide .s-reviews-testimonial {
+      padding: 0.75rem;
+      min-height: 0;
+      border-radius: 1rem !important;
+
+      .s-reviews-testimonial__inner {
+        column-gap: 0.75rem;
+      }
+
+      .s-reviews-testimonial__avatar {
+        width: 3.5rem;
+        height: 3.5rem;
+      }
+
+      .s-reviews-testimonial__name_wrapper {
+        gap: 0.25rem;
+      }
+
+      .s-reviews-testimonial__rating .s-rating-stars-btn-star svg {
+        width: 1rem;
+        height: 1rem;
+      }
+
+      .s-reviews-testimonial__info h2 {
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+      }
+
+      .s-reviews-testimonial__text p {
+        @apply text-sm leading-6 line-clamp-4;
+        margin: 1rem 0 0;
+      }
+    }
+  }
+}

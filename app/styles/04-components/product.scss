@@ -1411,9 +1411,11 @@ salla-gifting {
   @apply justify-start gap-3 mb-0;
 }
 
-/* Promotion badge — portaled onto the card shell (above the image tile) so it
-   isn't clipped by the tile's rounded corners. The engine's own badge inside
-   the image stays hidden for the cards we handle. */
+/* Promotion badge — vertical/special cards portal it onto the card shell
+   (above the full-width image tile); horizontal cards portal it onto the side
+   image tile (`ProductCard.tsx`), so this absolute top-centre anchor lands on
+   the image's top either way. The engine's own badge inside the image stays
+   hidden for the cards we handle. */
 [data-theme-product-card] .s-product-card-image .s-product-card-promotion-title {
   display: none;
 }
@@ -1427,16 +1429,40 @@ salla-gifting {
   @include promotion-chip;
   @apply pointer-events-none text-center max-w-[calc(100%-1rem)];
 
-  /* Position is the card's own: top-centre, unchanged. */
+  /* Position is the anchor's own (card shell, or the horizontal card's image
+     tile): top-centre, unchanged. */
   @media (min-width: 768px) {
     top: 0.375rem; /* the `p-4` image inset */
   }
 }
 
 /* Full star row portaled below the title (kept out of the price row, where it
-   is squeezed on half-width mobile cards). */
+   is squeezed on half-width mobile cards). The SDK's small size is 16px stars
+   in a 28px-tall row; master's card row is much quieter. */
 .product-card-rating {
   @apply mt-0 flex items-center;
+  line-height: 0;
+
+  .s-rating-stars-wrapper {
+    @apply gap-0;
+    min-height: 0;
+    line-height: 1rem;
+  }
+
+  .s-rating-stars-btn-star {
+    padding-inline: 0;
+
+    svg {
+      width: 0.75rem;
+      height: 0.75rem;
+    }
+  }
+
+  .s-rating-stars-reviews {
+    margin-inline-start: 0.25rem;
+    font-size: 0.6875rem;
+    line-height: 1rem;
+  }
 }
 
 /* Out-of-stock ribbon — Twig's diagonal corner band. Rendered by
@@ -1500,6 +1526,13 @@ salla-gifting {
     @apply h-8 px-3 text-[11px];
   }
 
+  /* Half-width cards and horizontal side-image tiles are tight on phones:
+     scale the promotion pill down so its label fits instead of being cut at
+     the first word. */
+  .product-card-promotion {
+    @apply px-1.5 py-1 text-[0.5rem];
+  }
+
   .s-product-card .s-product-card-content-footer > .s-button-wrap:has(> .product-card-quick-view) {
     @apply w-8 h-8;
   }
@@ -1523,5 +1556,17 @@ salla-gifting {
 
   .product-card-rating {
     @apply mt-0;
+
+    /* Half-width cards: one step smaller again. */
+    .s-rating-stars-btn-star svg {
+      width: 0.625rem;
+      height: 0.625rem;
+    }
+
+    .s-rating-stars-reviews {
+      margin-inline-start: 0.1875rem;
+      font-size: 0.625rem;
+      line-height: 0.875rem;
+    }
   }
 }

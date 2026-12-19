@@ -47,6 +47,24 @@ function declarations(root: Root, selector: string): Record<string, string> {
   return decls;
 }
 
+function declarationsInMedia(
+  root: Root,
+  selector: string,
+  media: string
+): Record<string, string> {
+  const decls: Record<string, string> = {};
+  root.walkAtRules('media', (atRule) => {
+    if (atRule.params !== media) return;
+    atRule.walkRules((rule) => {
+      if (!rule.selectors.includes(selector)) return;
+      rule.walkDecls((decl) => {
+        decls[decl.prop] = decl.value;
+      });
+    });
+  });
+  return decls;
+}
+
 describe('promotion chip', () => {
   it('paints the product-page and quick-view chip with the brand colour', async () => {
     const root = await compile('slider.scss');
@@ -88,5 +106,16 @@ describe('promotion chip', () => {
     const badge = declarations(root, '.s-product-card-promotion-title');
 
     expect(badge.display).toBe('none');
+  });
+
+  it('scales the product-card badge down on small screens so its label fits', async () => {
+    const root = await compile('product.scss');
+    const chip = declarationsInMedia(root, '.product-card-promotion', '(max-width: 767.98px)');
+
+    expect(chip['font-size']).toBe('0.5rem');
+    expect(chip['padding-left']).toBe('0.375rem');
+    expect(chip['padding-right']).toBe('0.375rem');
+    expect(chip['padding-top']).toBe('0.25rem');
+    expect(chip['padding-bottom']).toBe('0.25rem');
   });
 });

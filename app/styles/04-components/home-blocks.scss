@@ -154,6 +154,56 @@
   }
 }
 
+/* Banners (Retro) — `banners_brutal` (`Banners.tsx`). The SDK `carousel-slider`
+   offsets the swiper -10px and pads the right/left by 3rem for arrow controls
+   this block hides; on phones (RTL/LTR) that gutter shrinks and off-centres the
+   banner. Cancel it so the slides' own `px-[0.625rem]` is the only gutter and
+   the banner spans the wrapper edge to edge. Pagination is moved under the
+   strip instead of floating over the image. */
+.s-block--banners_brutal {
+  .swiper {
+    display: block !important;
+    margin-inline: -0.625rem !important;
+    padding-inline: 0 !important;
+  }
+
+  .swiper-pagination-bullets.swiper-pagination-horizontal {
+    position: static !important;
+    inset: auto !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0.75rem 0 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    z-index: auto;
+  }
+
+  .swiper-pagination-bullet {
+    width: 0.5rem !important;
+    height: 0.5rem !important;
+    margin: 0 !important;
+    border-radius: 9999px !important;
+    background-color: #d1d5db !important;
+    opacity: 1 !important;
+    transition:
+      width 0.25s ease,
+      background-color 0.25s ease;
+  }
+
+  .swiper-pagination-bullet-active {
+    width: 1.5rem !important;
+    background-color: var(--color-primary) !important;
+  }
+
+  .swiper-pagination-lock {
+    display: none !important;
+  }
+}
+
 /* Square Banner Block */
 .banner-entry {
   @apply h-[200px] min-h-[200px] bg-gray-100 text-white text-center p-3 xs:p-4 rounded overflow-hidden relative !bg-cover !bg-no-repeat !bg-center;
@@ -713,7 +763,7 @@
     }
   }
 
-  /* A 24px target around each bar, like `.carousel-dots`. */
+  /* A 24px target around each bar. */
   &__dot {
     @apply flex h-6 min-w-6 items-center justify-center px-[3px] py-0;
 
@@ -1245,7 +1295,8 @@
 /*
   `salla-reviews` (the engine "testimonials" block, also rendered at the bottom
   of the product page) always paints its heading + an empty slider even with no
-  reviews. Collapse it while it has no real slides so it leaves no gap.
+  reviews. Collapse it while it has no real slides so it leaves no gap. Its
+  shared card skin lives globally in `04-components/store-reviews.scss`.
 */
 salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   display: none;
@@ -1266,7 +1317,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
    `custom_reviews` card: avatar beside the stars + name at the top, then the
    review text. Shared by CustomTestimonials and CustomReviews. */
 .testimonial-card {
-  @apply m-0 flex h-full min-h-80 flex-col gap-6 rounded-3xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6;
+  @apply m-0 flex h-full min-h-80 flex-col gap-6 rounded-3xl border border-solid border-base-200 bg-white p-4 shadow-sm sm:p-6;
   flex: 1 0 calc(100% - 2.5rem);
   scroll-snap-align: start;
 
@@ -1422,34 +1473,81 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   }
 }
 
-/*
-  Dot navigation (app/components/common/CarouselDots.tsx): phones only. Below `md`
-  the rows swap their arrows for it. Each dot is a 24px target around a small pill.
-*/
-.carousel-dots {
-  @apply mt-3 flex flex-wrap items-center justify-center md:hidden;
-
-  &__dot {
-    @apply flex h-6 w-6 shrink-0 items-center justify-center p-0;
-
-    &::before {
-      @apply block h-1.5 w-1.5 rounded-full bg-gray-300;
-      content: '';
-      transition:
-        width 0.2s ease,
-        background-color 0.2s ease;
-    }
-
-    &.is-active::before {
-      @apply w-[18px] bg-primary;
-    }
-  }
-}
-
 @media (max-width: 767px) {
   .scroll-carousel__nav,
   .scroll-carousel__foot {
     display: none;
+  }
+}
+
+/* Phones: the testimonial cards and their block controls step down a size
+   (shared by CustomTestimonials and CustomReviews), and the slider gets a real
+   gutter from the screen edge instead of running full-bleed. */
+@media (max-width: 767.98px) {
+  .s-testimonials.container {
+    padding-inline: 1rem;
+  }
+
+  .s-testimonials {
+    .scroll-carousel__head {
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+    }
+
+    .scroll-carousel__heading .section-title {
+      font-size: 1.125rem;
+      line-height: 1.25;
+    }
+
+    &__desc {
+      margin-top: 0.125rem;
+      font-size: 0.75rem;
+      line-height: 1rem;
+    }
+
+    .scroll-carousel {
+      salla-slider {
+        margin-inline: 0;
+      }
+
+      .swiper {
+        padding-inline: 0;
+      }
+    }
+
+    .testimonial-card {
+      @apply gap-4 p-3;
+      min-height: 0;
+      border-radius: 1rem;
+
+      &__head {
+        @apply gap-3;
+      }
+
+      &__avatar {
+        @apply h-14 w-14;
+
+        &.is-initial {
+          @apply text-lg;
+        }
+      }
+
+      &__meta {
+        @apply gap-1;
+      }
+
+      &__stars svg {
+        @apply h-4 w-4;
+      }
+
+      &__name {
+        @apply text-sm leading-5;
+      }
+
+      &__text {
+        @apply text-sm leading-6 line-clamp-4;
+      }
+    }
   }
 }
 

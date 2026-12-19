@@ -10,11 +10,13 @@ import { QUICK_VIEW_EVENT, type QuickViewDetail } from '../../../app/lib/quickVi
 vi.mock('@salla.sa/twilight-theme-engine/product', () => ({
   ProductCard: ({
     product,
+    layout = 'vertical',
   }: {
     product: { id: number | string; name: string; image?: { url?: string } };
+    layout?: string;
   }) => (
     <div
-      className="s-product-card s-product-card-vertical"
+      className={`s-product-card ${layout === 'horizontal' ? 's-product-card-horizontal' : 's-product-card-vertical'}`}
       data-testid="engine-card"
       data-image={product.image?.url}
     >
@@ -134,6 +136,45 @@ describe('ProductCard', () => {
     );
 
     expect(() => unmount()).not.toThrow();
+  });
+
+  it('keeps the promotion badge on the card shell for vertical cards', async () => {
+    const promo = { id: 43, name: 'Promo', promotion_title: '20% off' } as never;
+    const { getByTestId } = render(<ProductCard product={promo} />);
+    const card = getByTestId('engine-card');
+
+    await waitFor(() =>
+      expect(card.querySelector(':scope > .product-card-promotion')?.textContent).toBe('20% off')
+    );
+    expect(card.querySelector('.s-product-card-image .product-card-promotion')).toBeNull();
+  });
+
+  it('anchors the promotion badge to the image tile on horizontal cards', async () => {
+    const promo = { id: 43, name: 'Promo', promotion_title: '20% off' } as never;
+    const { getByTestId } = render(<ProductCard product={promo} layout="horizontal" />);
+    const card = getByTestId('engine-card');
+    const image = card.querySelector('.s-product-card-image')!;
+
+    await waitFor(() =>
+      expect(image.querySelector(':scope > .product-card-promotion')?.textContent).toBe('20% off')
+    );
+    expect(card.querySelector(':scope > .product-card-promotion')).toBeNull();
+  });
+
+  it('moves the promotion badge onto the image when the layout switches to horizontal', async () => {
+    const promo = { id: 43, name: 'Promo', promotion_title: '20% off' } as never;
+    const { getByTestId, rerender } = render(<ProductCard product={promo} layout="vertical" />);
+    const card = getByTestId('engine-card');
+    await waitFor(() =>
+      expect(card.querySelector(':scope > .product-card-promotion')).toBeTruthy()
+    );
+
+    rerender(<ProductCard product={promo} layout="horizontal" />);
+    const image = card.querySelector('.s-product-card-image')!;
+    await waitFor(() =>
+      expect(image.querySelector(':scope > .product-card-promotion')?.textContent).toBe('20% off')
+    );
+    expect(card.querySelector(':scope > .product-card-promotion')).toBeNull();
   });
 
   it('keeps the quick-view button when the engine layout changes', async () => {

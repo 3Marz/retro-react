@@ -12,7 +12,6 @@ import type { ReactElement, ReactNode } from 'react';
 import { SallaSliderCore as SallaSlider } from '@salla.sa/twilight-components-react/slider';
 import { SliderArrowLeftIcon, SliderArrowRightIcon } from '../icons';
 import { useMotionAllowed } from '../../hooks/useMotionAllowed';
-import { CarouselDots } from './CarouselDots';
 
 export interface ScrollCarouselProps {
   children: ReactNode;
@@ -24,7 +23,7 @@ export interface ScrollCarouselProps {
   nextLabel: string;
   /** Scroll forward one slide on a timer, back to the start at the end. Off by default. */
   autoPlay?: boolean;
-  /** Show the count, arrows and phone dots. Off for blocks whose settings hide them. */
+  /** Show the prev/next arrows. Off for blocks whose settings hide them. */
   showControls?: boolean;
   /** Extra Swiper parameters, merged over the shared ones. */
   sliderConfig?: Record<string, unknown>;
@@ -37,7 +36,6 @@ export function slidesPerPage(width: number, gap: number, step: number): number 
 
 /** The parts of the SDK slider element this component drives. */
 interface SliderSwiper {
-  activeIndex?: number;
   isBeginning?: boolean;
   isEnd?: boolean;
   slides?: unknown[];
@@ -57,7 +55,6 @@ interface RailState {
   ready: boolean;
   atStart: boolean;
   atEnd: boolean;
-  active: number;
   perPage: number;
   total: number;
 }
@@ -79,10 +76,11 @@ const SLIDER_CONFIG = {
 
 /**
  * Horizontal row of whole slides, driven by the SDK's `SallaSlider` (Swiper)
- * instead of a hand-rolled scroll track. The theme keeps its own heading row,
- * "1–4 of 8" count, arrows and phone dots; they drive the slider through its
- * element API, so every block using this component (products, blog,
- * testimonials, photos-with-text, …) gets the same slider behaviour.
+ * instead of a hand-rolled scroll track. The theme keeps its own heading row
+ * and arrows; they drive the slider through its element API, so every block
+ * using this component (products, blog, testimonials, photos-with-text, …)
+ * gets the same slider behaviour. Phones hide the arrows and navigate by
+ * swiping the row.
  *
  * Each child becomes a `.swiper-slide`; its own flex-basis (set per block in
  * `04-components/home-blocks.scss`) is the slide width, and the shared
@@ -116,7 +114,6 @@ export function ScrollCarousel({
     ready: false,
     atStart: true,
     atEnd: false,
-    active: 0,
     perPage: 1,
     total,
   });
@@ -138,7 +135,6 @@ export function ScrollCarousel({
         ready: true,
         atStart: Boolean(swiper.isBeginning),
         atEnd: Boolean(swiper.isEnd),
-        active: swiper.activeIndex ?? 0,
         perPage,
         total: count,
       });
@@ -164,8 +160,6 @@ export function ScrollCarousel({
 
   const fits = rail.ready && rail.total <= rail.perPage;
   const showNav = showControls && total > 1 && !fits;
-  const pages = rail.ready ? Math.max(1, Math.ceil(rail.total / rail.perPage)) : 1;
-  const activePage = Math.min(pages - 1, Math.floor(rail.active / rail.perPage));
 
   // Autoplay drives the slider; hover, focus and a hidden tab hold it.
   const hovered = useRef(false);
@@ -185,16 +179,6 @@ export function ScrollCarousel({
 
   const nav = showNav && (
     <div className={`scroll-carousel__nav${rail.ready ? '' : ' invisible'}`}>
-      {/* Count hidden for now; the arrows alone read cleaner.
-      {rail.ready && (
-        <span className="scroll-carousel__count">
-          {rail.active + 1 === Math.min(rail.total, rail.active + rail.perPage)
-            ? rail.active + 1
-            : `${rail.active + 1}–${Math.min(rail.total, rail.active + rail.perPage)}`}{' '}
-          {t('blocks.home.count_of', 'of')} {rail.total}
-        </span>
-      )}
-      */}
       <button
         type="button"
         aria-label={prevLabel}
@@ -255,14 +239,6 @@ export function ScrollCarousel({
       >
         <div slot="items">{slides}</div>
       </SallaSlider>
-
-      {showControls && rail.ready && pages > 1 && (
-        <CarouselDots
-          pages={pages}
-          page={activePage}
-          onSelect={(page) => sliderRef.current?.slideTo?.(page * rail.perPage)}
-        />
-      )}
 
       {!heading && nav && <div className="scroll-carousel__foot">{nav}</div>}
     </div>

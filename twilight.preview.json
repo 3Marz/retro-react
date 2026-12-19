@@ -2,7 +2,7 @@
   "enabled": true,
   "settings": {
     "product_card_layout": "vertical",
-    "product_card_img_ratio": "landscape",
+    "product_card_img_ratio": "portrait",
     "header_layout": "default",
     "enable_more_menu": true,
     "header_show_store_info": false,
@@ -1469,7 +1469,7 @@
         "key": "629fff08-7693-483d-a2df-bf90f991efcc",
         "title": "آراء العملاء",
         "limit": 5,
-        "hide_names": true,
+        "hide_names": false,
         "display_all_url": true,
         "order_by": "highest"
       }
