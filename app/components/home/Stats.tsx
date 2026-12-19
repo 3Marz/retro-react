@@ -89,11 +89,11 @@ export const Stats = memo(function Stats({ data }: StatsProps) {
 
   return (
     <div className="container">
-      <div className="flex gap-8 flex-wrap justify-center">
+      <div className="flex gap-4 sm:gap-8 flex-wrap justify-center">
         {stats.map((stat, index) => (
           <div
             key={`${index}-${stat.title ?? ''}`}
-            className="pb-4 pt-5 px-7 border border-base-200 shadow-md rounded-neo w-40 sm:w-52 md:w-60 flex flex-col items-center text-center bg-base-50"
+            className="pb-4 pt-5 px-7 border border-base-200 shadow-md rounded-neo w-36 sm:w-52 md:w-60 flex flex-col items-center text-center bg-base-50"
           >
             {stat.icon && <i className={`${stat.icon} mb-1 md:mb-2 text-2xl md:text-3xl`} />}
             <StatCount value={stat.number ?? 0} more={!!stat.more_then} />
