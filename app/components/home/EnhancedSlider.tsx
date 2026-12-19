@@ -32,6 +32,9 @@ export interface SliderBanner {
   title?: string;
   subtitle?: string;
   description?: string;
+  /** twilight.json `slides.ns_alrabt`: the slide CTA label. */
+  ns_alrabt?: string;
+  /** Legacy/current React field name; still accepted as a fallback. */
   btnname?: string;
   show_button?: boolean;
   direction?: string[];
@@ -218,7 +221,12 @@ export function SlideVideo({ url, poster }: { url?: string; poster?: string }) {
   );
 }
 
+function slideButtonText(slide: SliderBanner): string {
+  return slide.ns_alrabt?.trim() || slide.btnname?.trim() || '';
+}
+
 function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean }) {
+  const button = slideButtonText(slide);
   return (
     <div className="flex-center home-slider__content container relative h-full pb-12 sm:pb-4">
       <div className="flex h-full w-full items-end justify-center sm:h-4/5 sm:w-4/5 sm:items-center sm:ltr:justify-end sm:rtl:justify-start">
@@ -243,7 +251,7 @@ function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean })
             </p>
           )}
           {/* A button text shows the button; legacy `slider_banner` data can still switch it off. */}
-          {slide.btnname?.trim() && slide.show_button !== false && (
+          {button && slide.show_button !== false && (
             <Link
               to={slide.url || slide.link || '#'}
               className="home-slider__cta mt-auto w-fit"
@@ -251,7 +259,7 @@ function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean })
               // adapters forward it; BaseLinkProps just doesn't declare it.
               {...(poster && { tabIndex: -1 })}
             >
-              {slide.btnname}
+              {button}
             </Link>
           )}
         </div>

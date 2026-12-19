@@ -136,7 +136,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
   const { store, theme } = useTwilight();
   const { t } = useTranslation();
   const isDefaultLayout = theme?.settings?.header_layout === 'default';
-  const stickyEnabled = theme?.settings?.header_is_sticky !== false;
+  const stickyEnabled = theme?.settings?.header_is_sticky === true;
   const settings = theme?.settings as Record<string, unknown> | undefined;
   const headerBg = settingString(settings?.header_bg_color) || '#000000';
   // Foreground is derived from the merchant's background, replacing the old

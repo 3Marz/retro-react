@@ -1,11 +1,11 @@
 {
   "type": "react",
   "name": {
-    "ar": "retro-react",
-    "en": "retro-react"
+    "ar": "ريترو",
+    "en": "Retro"
   },
-  "repository": "https://github.com/SallaApp/theme-raed-react",
-  "author_email": "support@salla.sa",
+  "repository": "https://github.com/3Marz/retro",
+  "author_email": "omar490v@gmail.com",
   "features": [
     "mega-menu",
     "fonts",
@@ -26,6 +26,12 @@
   ],
   "groups": [
     {
+      "id": "general",
+      "icon": "sicon-home",
+      "type": "main",
+      "label": "خيارات الثيم العامة"
+    },
+    {
       "id": "header",
       "icon": "sicon-add_row_before",
       "type": "header",
@@ -36,6 +42,12 @@
       "icon": "sicon-add_row_after",
       "type": "footer",
       "label": "Footer"
+    },
+    {
+      "id": "product-page",
+      "icon": "sicon-clothes-hanger",
+      "type": "page",
+      "label": "خيارات صفحة المنتج"
     }
   ],
   "settings": [
@@ -66,6 +78,9 @@
           "value": "horizontal",
           "key": "product-card-layout-horizontal"
         }
+      ],
+      "groups": [
+        "general"
       ]
     },
     {
@@ -105,12 +120,18 @@
           "value": "auto",
           "key": "product-card-img-ratio-auto"
         }
+      ],
+      "groups": [
+        "general"
       ]
     },
     {
       "type": "static",
       "id": "static-line0",
-      "format": "line"
+      "format": "line",
+      "groups": [
+        "header"
+      ]
     },
     {
       "type": "static",
@@ -133,9 +154,9 @@
       "required": true,
       "selected": [
         {
-          "label": "المبسّط (Lite)",
-          "value": "lite",
-          "key": "header-layout-lite"
+          "label": "الافتراضي (Default)",
+          "value": "default",
+          "key": "header-layout-default"
         }
       ],
       "options": [
@@ -274,6 +295,20 @@
       ]
     },
     {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "الوضع الداكن للرأس",
+      "description": "فعل هذا الخيار اذا كان 'لون رأس الصفحة' لون داكن لجعل لون الخط متناسق مع الخلفية",
+      "id": "header_is_dark",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": false,
+      "groups": [
+        "header"
+      ]
+    },
+    {
       "id": "header_is_sticky",
       "label": "تثبت القائمة الرئيسية أعلى الصفحة عند التمرير لأسفل",
       "description": "يُنصح بالغاء تفعيلها في حالة وجود عناصر كثيرة في القائمة المنسدلة",
@@ -318,21 +353,24 @@
     {
       "type": "static",
       "id": "static-line1",
-      "format": "line"
+      "format": "line",
+      "groups": [
+        "general"
+      ]
     },
     {
       "id": "squar_photo_bg_image_size",
       "type": "items",
       "format": "dropdown-list",
-      "label": "طريقة عرض الصور في قسم قائمة عناصر ",
+      "label": "طريقة عرض الصور في قسم قائمة عناصر",
       "description": null,
       "labelHTML": null,
       "icon": "sicon-list",
       "selected": [
         {
-          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
-          "value": "contain",
-          "key": "f4adec13-6e4c-654b-b978-b2807935ced9"
+          "label": "تغطية الصورة كامل المساحة مع المحافظة على أبعاد الصورة (Cover)",
+          "value": "cover",
+          "key": "e9c8ea8f-c5c6-234e-935-3bce269afde4"
         }
       ],
       "options": [
@@ -348,7 +386,10 @@
         }
       ],
       "source": "Manual",
-      "required": true
+      "required": true,
+      "groups": [
+        "general"
+      ]
     },
     {
       "type": "boolean",
@@ -359,13 +400,19 @@
       "format": "switch",
       "required": false,
       "value": false,
-      "selected": false
+      "selected": false,
+      "groups": [
+        "general"
+      ]
     },
     {
       "type": "boolean",
       "id": "is_more_button_enabled",
       "label": "عرض (زر الكل) في الصفحة الرئيسية",
-      "format": "switch"
+      "format": "switch",
+      "groups": [
+        "general"
+      ]
     },
     {
       "id": "begin_title",
@@ -472,7 +519,10 @@
     {
       "type": "static",
       "id": "static-line3",
-      "format": "line"
+      "format": "line",
+      "groups": [
+        "footer"
+      ]
     },
     {
       "type": "static",
@@ -561,14 +611,20 @@
     {
       "type": "static",
       "id": "static-line5",
-      "format": "line"
+      "format": "line",
+      "groups": [
+        "product-page"
+      ]
     },
     {
       "type": "static",
       "format": "title",
       "id": "static-label6",
       "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> خيارات صفحة المنتج</h6></div>",
-      "variant": "h6"
+      "variant": "h6",
+      "groups": [
+        "product-page"
+      ]
     },
     {
       "type": "boolean",
@@ -579,7 +635,10 @@
       "format": "switch",
       "required": false,
       "value": true,
-      "selected": true
+      "selected": true,
+      "groups": [
+        "product-page"
+      ]
     },
     {
       "type": "boolean",
@@ -590,7 +649,10 @@
       "format": "switch",
       "required": false,
       "value": true,
-      "selected": true
+      "selected": true,
+      "groups": [
+        "product-page"
+      ]
     },
     {
       "type": "boolean",
@@ -601,7 +663,10 @@
       "format": "switch",
       "required": false,
       "value": true,
-      "selected": true
+      "selected": true,
+      "groups": [
+        "general"
+      ]
     },
     {
       "type": "boolean",
@@ -612,7 +677,10 @@
       "format": "switch",
       "required": false,
       "value": true,
-      "selected": true
+      "selected": true,
+      "groups": [
+        "general"
+      ]
     },
     {
       "type": "boolean",
@@ -623,7 +691,10 @@
       "format": "switch",
       "required": false,
       "value": true,
-      "selected": true
+      "selected": true,
+      "groups": [
+        "product-page"
+      ]
     },
     {
       "type": "boolean",
@@ -634,7 +705,10 @@
       "format": "switch",
       "required": false,
       "value": true,
-      "selected": true
+      "selected": true,
+      "groups": [
+        "product-page"
+      ]
     },
     {
       "type": "boolean",
@@ -645,7 +719,10 @@
       "format": "switch",
       "required": false,
       "value": true,
-      "selected": true
+      "selected": true,
+      "groups": [
+        "product-page"
+      ]
     },
     {
       "id": "slider_background_size",
@@ -675,7 +752,10 @@
         }
       ],
       "source": "Manual",
-      "required": true
+      "required": true,
+      "groups": [
+        "product-page"
+      ]
     },
     {
       "type": "boolean",
@@ -686,7 +766,10 @@
       "format": "switch",
       "required": false,
       "value": false,
-      "selected": false
+      "selected": false,
+      "groups": [
+        "product-page"
+      ]
     }
   ],
   "components": [
@@ -698,14 +781,14 @@
       },
       "icon": "sicon-image-carousel",
       "path": "home.enhanced-slider",
-      "image": "https://cdn.salla.network/images/themes/raed/preview-images/images-slider-enhancement.png?v=1.1",
+      "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/image_slider.png",
       "is_default": true,
       "fields": [
         {
           "type": "static",
           "format": "description",
           "id": "static-desc",
-          "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/images-slider-enhancement.png?v=1.1'></div>"
+          "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/image_slider.png'></div>"
         },
         {
           "type": "static",
@@ -815,7 +898,7 @@
               "icon": "sicon-type-square",
               "label": "نص الزر (اختياري)",
               "multilanguage": true,
-              "id": "slides.btnname",
+              "id": "slides.ns_alrabt",
               "value": null,
               "required": false,
               "format": "text",
@@ -1120,14 +1203,14 @@
       },
       "icon": "sicon-layout-grid-rearrange",
       "path": "home.main-links",
-      "image": "https://cdn.salla.network/images/themes/raed/main-links-with-bg.jpg?v=1.1",
+      "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/main_links.png",
       "is_default": true,
       "fields": [
         {
           "type": "static",
           "format": "description",
           "id": "with-bg",
-          "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/main-links-with-bg.jpg?v=1.1'></div>",
+          "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://cdn.salla.network/images/themes/raed/main-links-with-bg.jpg?v=1.1'></div>",
           "conditions": [
             {
               "id": "merge_with_top_component",
@@ -1923,13 +2006,13 @@
       },
       "icon": "sicon-list-play",
       "path": "home.slider-products-with-header",
-      "image": "https://cdn.salla.network/images/themes/raed/preview-images/slider-products-with-bg.png?v=1.1",
+      "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/products_with_header.png",
       "fields": [
         {
           "type": "static",
           "format": "description",
           "id": "with-bg",
-          "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/slider-products-with-bg.png?v=1.1'></div>"
+          "value": "<div style='padding-top:10px;margin-bottom:30px;border:1px solid #ebebeb;border-radius:5px;text-align:center;overflow:hidden'><h6 style='margin-bottom:10px'>معاينة العنصر</h6><img class='w-full' src='https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/products_with_header.png'></div>"
         },
         {
           "type": "string",
@@ -2253,13 +2336,13 @@
       },
       "icon": "sicon-award-ribbon",
       "path": "home.brands",
-      "image": "https://cdn.salla.network/images/themes/raed/preview-images/brands.png?v=1.1",
+      "image": "https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/brands.png",
       "fields": [
         {
           "type": "static",
           "format": "description",
           "id": "with-bg",
-          "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/brands.png?v=1.1'></div>"
+          "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://raw.githubusercontent.com/3Marz/retro-images/refs/heads/master/brands.png'></div>"
         },
         {
           "type": "string",
@@ -2273,7 +2356,10 @@
           "placeholder": "أدخل العنوان هنا...",
           "minLength": 0,
           "maxLength": 200,
-          "value": "تصفح من خلال العلامات التجارية"
+          "value": {
+            "ar": "تصفح من خلال العلامات التجارية",
+            "en": "Browse All Brands"
+          }
         },
         {
           "type": "items",
@@ -3970,7 +4056,7 @@
       ]
     }
   ],
-  "support_url": "https://salla.com/",
+  "support_url": "https://3marz.github.io/retro-docs/",
   "description": {
     "ar": "مجموعة كبيرة من المزايا لدعم تجارتك وتقديم تجربة تسوق مثيرة لعملائك",
     "en": "A wide range of features to support your business and provide an exciting shopping experience for your customers"

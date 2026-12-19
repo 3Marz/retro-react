@@ -24,8 +24,8 @@ export interface SquareBannerProps {
  *
  * Tiles 2 and 3 (zero-based) span both columns, on top of the 2-column phone
  * grid / 4-column desktop grid. The image fills each tile as a CSS background;
- * `squar_photo_bg_image_size` picks `cover` or `contain` (the React theme's
- * default is `contain`, as in the existing square-photos block).
+ * `squar_photo_bg_image_size` picks `cover` or `contain` (defaults to `cover`,
+ * as in the Twig `square-banner-brutal` block).
  *
  * A CSS background has no alt text, so the title (or the store name) labels the
  * link for assistive tech.
@@ -35,7 +35,7 @@ export const SquareBanner = memo(function SquareBanner({ data }: SquareBannerPro
   const { banners = [] } = data;
   const settings = theme?.settings as Record<string, unknown> | undefined;
   const backgroundSize =
-    settingString(settings?.squar_photo_bg_image_size) === 'cover' ? 'cover' : 'contain';
+    settingString(settings?.squar_photo_bg_image_size) === 'contain' ? 'contain' : 'cover';
 
   if (!banners.length) return null;
 

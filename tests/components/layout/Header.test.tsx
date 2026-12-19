@@ -302,7 +302,23 @@ describe('Header', () => {
       toJSON: () => ({}),
     }) as DOMRect;
 
-  it('pins the bar on scroll by default (header_is_sticky unset)', () => {
+  it('does not pin the bar when header_is_sticky is unset (default false)', () => {
+    let top = 40;
+    const rect = vi
+      .spyOn(Element.prototype, 'getBoundingClientRect')
+      .mockImplementation(() => domRect(top));
+    const { container } = render(<Header />);
+    expect(container.querySelector('.site-header__bar.is-scrolled')).toBeNull();
+
+    Object.defineProperty(window, 'scrollY', { value: 10, configurable: true });
+    top = 0;
+    fireEvent.scroll(window);
+    expect(container.querySelector('.site-header__bar.is-scrolled')).toBeNull();
+    rect.mockRestore();
+  });
+
+  it('pins the bar on scroll when header_is_sticky is enabled', () => {
+    state.theme = { settings: { header_is_sticky: true } };
     let top = 40;
     const rect = vi
       .spyOn(Element.prototype, 'getBoundingClientRect')
@@ -330,7 +346,7 @@ describe('Header', () => {
     const rect = vi
       .spyOn(Element.prototype, 'getBoundingClientRect')
       .mockImplementation(() => domRect(top));
-    state.theme = { settings: { header_layout: 'default' } };
+    state.theme = { settings: { header_layout: 'default', header_is_sticky: true } };
     document.documentElement.style.setProperty('--app-safe-area-top', '62px');
     Object.defineProperty(window, 'scrollY', { value: 100, configurable: true });
 

@@ -146,6 +146,30 @@ describe('EnhancedSlider', () => {
     expect(cta?.getAttribute('href')).toBe('/offers');
   });
 
+  it('reads the CTA label from the manifest ns_alrabt field', () => {
+    const { container } = render(
+      <EnhancedSlider
+        data={{ slides: [{ ...mockSlides[0], ns_alrabt: 'Shop now', url: '/offers' }] }}
+      />
+    );
+    const cta = container.querySelector('.home-slider__cta');
+    expect(cta?.textContent).toBe('Shop now');
+    expect(cta?.getAttribute('href')).toBe('/offers');
+  });
+
+  it('prefers ns_alrabt over btnname when both are present', () => {
+    const { container } = render(
+      <EnhancedSlider
+        data={{
+          slides: [
+            { ...mockSlides[0], ns_alrabt: 'From manifest', btnname: 'Legacy', url: '/offers' },
+          ],
+        }}
+      />
+    );
+    expect(container.querySelector('.home-slider__cta')?.textContent).toBe('From manifest');
+  });
+
   it('omits the merchant button when its text is only spaces', () => {
     const { container } = render(
       <EnhancedSlider data={{ slides: [{ ...mockSlides[0], btnname: '   ', url: '/offers' }] }} />
