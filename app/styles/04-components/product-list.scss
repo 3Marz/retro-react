@@ -4,7 +4,7 @@
   Markup: app/components/product/ProductListPage.tsx
 */
 .s-catalog-toolbar {
-  @apply mb-6 flex min-h-[3.25rem] flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-full border border-gray-200 bg-white px-3;
+  @apply mb-6 flex min-h-[3.25rem] flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-full border border-base-200 bg-base-50 px-3;
 
   &__group {
     @apply flex items-center;
@@ -12,7 +12,7 @@
 
   /* pushes the options group to the far end when there is no filter group */
   &__options {
-    @apply ms-auto divide-x rtl:divide-x-reverse divide-gray-200;
+    @apply ms-auto divide-x rtl:divide-x-reverse divide-base-200;
   }
 
   &__filters {

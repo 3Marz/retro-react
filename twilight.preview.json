@@ -1471,7 +1471,7 @@
         "limit": 5,
         "hide_names": false,
         "display_all_url": true,
-        "order_by": "highest"
+        "order_by": "newest"
       }
     },
     {

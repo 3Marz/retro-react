@@ -459,7 +459,7 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
         )}
       </div>
 
-      <div className="store-footer__bottom container flex flex-col md:flex-row items-center justify-between gap-6 md:gap-0 py-4 text-center">
+      <div className="store-footer__bottom container flex flex-col md:flex-row items-center justify-between gap-6 py-4 text-center">
         {settings?.lang_button_bottom !== false && <FooterLocalization />}
 
         <SallaPayments />
