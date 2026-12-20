@@ -46,8 +46,8 @@ describe('global quantity stepper', () => {
     expect(button.width).toBe('2.5rem');
     expect(button['background-color']).toBe('transparent');
     expect(button['border-width']).toBe('0px');
-    expect(button.color).toBe('var(--base-200)');
-    expect(button.fill).toBe('var(--base-200)');
+    expect(button.color).toBe('var(--text-color)');
+    expect(button.fill).toBe('var(--text-color)');
 
     const hover = declarations(
       root,

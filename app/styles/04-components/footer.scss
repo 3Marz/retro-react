@@ -145,11 +145,12 @@
 
   /* --- language / currency trigger -------------------------------------- */
   &__localization {
-    @apply inline-flex items-center gap-1.5 rounded-md border border-base-300 bg-gray-200/30 px-3.5 py-2 text-sm font-medium text-base-100 transition-colors;
+    @apply inline-flex items-center gap-1.5 rounded-md border border-base-200 px-3.5 py-2 text-sm font-medium text-base-100 transition-colors;
+    background-color: color-mix(in srgb, var(--base-200) 30%, transparent);
     opacity: 1;
 
     &:hover {
-      @apply bg-gray-200/50;
+      background-color: color-mix(in srgb, var(--base-200) 50%, transparent);
       opacity: 1;
     }
   }
@@ -173,7 +174,7 @@ body.footer-is-light .store-footer {
   }
 
   .store-footer__localization {
-    @apply border-base-300;
+    @apply border-base-200;
   }
 }
 
@@ -201,7 +202,7 @@ body.footer-is-dark .store-footer__localization {
 /* The account sheet is always light, whatever the footer skin: its own cards
    carry the surfaces. Put back the light colours master's light footer uses. */
 .store-footer--sheet .copyright-text {
-  @apply text-gray-700;
+  @apply text-text-color;
 }
 
 /* The page footer hides its social row below `lg` (master moves it under the
@@ -212,5 +213,5 @@ body.footer-is-dark .store-footer__localization {
 }
 
 body.footer-is-dark .store-footer--sheet .store-footer__localization {
-  @apply border-base-300;
+  @apply border-base-200;
 }

@@ -24,7 +24,7 @@
 
 						.swal2-success-line-tip,
 						.swal2-success-line-long {
-							@apply bg-white;
+							@apply bg-base-50;
 						}
 					}
 				}
@@ -42,7 +42,7 @@
 				}
 
 				&-timer-progress-bar {
-					background: #ddd;
+					background: var(--base-200);
 				}
 			}
 
@@ -59,7 +59,7 @@
 
 				.swal2-x-mark-line-right,
 				.swal2-x-mark-line-left {
-					@apply bg-white;
+					@apply bg-base-50;
 				}
 			}
 

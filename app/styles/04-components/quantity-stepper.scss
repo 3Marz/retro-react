@@ -17,7 +17,7 @@
   .s-quantity-input-button {
     /* Plain React renders real `<button>`s (the cart's `CartQuantity`), so
        reset the browser/SDK fill and border explicitly. */
-    @apply m-0 inline-flex w-10 shrink-0 cursor-pointer items-center justify-center rounded-none border-0 bg-transparent p-0 fill-base-200 text-base-200 transition-colors duration-300;
+    @apply m-0 inline-flex w-10 shrink-0 cursor-pointer items-center justify-center rounded-none border-0 bg-transparent p-0 fill-text-color text-text-color transition-colors duration-300;
 
     svg {
       @apply mx-auto h-5 w-5;

@@ -18,9 +18,9 @@
      store's primary colour (same rationale as the cart-count badge). */
   --rev-accent: #fbbf24;
   --rev-accent-d: #d8a116;
-  --rev-line: #f0f0f0;
-  --rev-muted: #9ca3af;
-  --rev-ink: #1f2937;
+  --rev-line: var(--base-200);
+  --rev-muted: var(--text-color);
+  --rev-ink: var(--text-color);
 
   /* ---- section heading + comment form (full-width band) ---------------- */
   .s-comments-title {
@@ -29,7 +29,7 @@
   }
 
   .s-comment-form-input {
-    @apply w-full rounded border border-gray-200 px-4 py-3 text-sm;
+    @apply w-full rounded border border-base-200 px-4 py-3 text-sm;
 
     &:focus {
       @apply outline-none;
@@ -120,7 +120,7 @@
       height: 60%;
       width: 1px;
       transform: translateY(-50%);
-      @apply bg-gray-200;
+      @apply bg-base-200;
     }
 
     .s-reviews-summary-recommendation-percentage {
@@ -140,7 +140,7 @@
   .s-reviews-summary-row-rate {
     @apply inline-flex shrink-0 items-center justify-end gap-1 text-xs;
     min-width: 2.4ch;
-    color: #6b7280;
+    color: var(--text-color);
 
     span {
       @apply inline-flex h-3 w-3;
@@ -173,7 +173,7 @@
     .s-progress-bar-wrapper {
       height: 7px;
       border-radius: 9999px;
-      background: #ededed;
+      background: var(--base-100);
       overflow: hidden;
     }
 
@@ -214,7 +214,7 @@
   }
 
   .s-comments-sort-input {
-    @apply rounded-full border border-gray-200 bg-white py-1.5 pe-8 ps-3.5 text-xs;
+    @apply rounded-full border border-base-200 bg-base-50 py-1.5 pe-8 ps-3.5 text-xs;
   }
 
   .s-translate-all-wrap {
@@ -289,7 +289,7 @@
     inset-block-start: 1.25rem;
     inset-inline-end: 0;
     gap: 0.3rem;
-    background: #f4f4f5;
+    background: var(--base-100);
   }
 
   .s-comments-item salla-rating-stars {
@@ -320,7 +320,7 @@
      doesn't reserve a blank line */
   .s-comments-item-content-container p {
     @apply mb-0 text-sm leading-7;
-    color: #4b5563;
+    color: var(--text-color);
 
     &:empty {
       @apply hidden;

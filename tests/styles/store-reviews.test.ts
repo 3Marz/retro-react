@@ -92,7 +92,7 @@ describe('global store reviews (SallaReviews) styling', () => {
     expect(card['border-width']).toBe('1px');
     expect(card['border-style']).toBe('solid');
     expect(card['border-color']).toBe('var(--base-200)');
-    expect(card['background-color']).toContain('rgb(255 255 255');
+    expect(card['background-color']).toBe('var(--base-50)');
     expect(card.padding).toBe('1rem');
     expect(card['min-height']).toBe('20rem');
     expect(card.opacity).toBe('1');
@@ -140,7 +140,9 @@ describe('global store reviews (SallaReviews) styling', () => {
     const star =
       `${CARD} .s-reviews-testimonial__rating .s-rating-stars-btn-star`;
     expect(declarations(root, star).padding).toBe('0px');
-    expect(declarations(root, star).fill).toBe('#e5e7eb');
+    expect(declarations(root, star).fill).toBe(
+      'color-mix(in srgb, var(--text-color) 20%, transparent)'
+    );
     expect(declarations(root, `${star}.s-rating-stars-selected`).fill).toBe('#fbbf24');
     expect(declarations(root, `${star} svg`).width).toBe('1.25rem');
     expect(declarations(root, `${star} svg`, '(min-width: 768px)').width).toBe('1.5rem');

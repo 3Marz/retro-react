@@ -23,14 +23,14 @@
     @apply flex items-center gap-1 px-3;
 
     button {
-      @apply inline-flex h-8 w-8 items-center justify-center rounded text-gray-400 transition-colors hover:text-gray-700;
+      @apply inline-flex h-8 w-8 items-center justify-center rounded text-text-color transition-colors hover:text-text-color;
 
       svg {
         @apply h-[18px] w-[18px];
       }
 
       &[aria-pressed='true'] {
-        @apply bg-gray-100 text-gray-900;
+        @apply bg-base-100 text-text-color;
       }
     }
   }
@@ -39,11 +39,11 @@
     /* raw `cursor: pointer` — the `.cursor-pointer` utility also sets
        `pointer-events: none` on every child (common.scss), which would stop the
        overlaid <select> from opening. */
-    @apply relative flex items-center gap-1.5 whitespace-nowrap px-4 text-sm text-gray-700;
+    @apply relative flex items-center gap-1.5 whitespace-nowrap px-4 text-sm text-text-color;
     cursor: pointer;
 
     svg {
-      @apply h-4 w-4 shrink-0 text-gray-400;
+      @apply h-4 w-4 shrink-0 text-text-color;
     }
 
     select {
@@ -54,15 +54,15 @@
   }
 
   &__filters-toggle {
-    @apply h-9 items-center gap-2 rounded-full px-3 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100;
+    @apply h-9 items-center gap-2 rounded-full px-3 text-sm font-medium text-text-color transition-colors hover:bg-base-100;
 
     svg {
-      @apply h-[18px] w-[18px] text-gray-400;
+      @apply h-[18px] w-[18px] text-text-color;
     }
   }
 
   &__filters-trigger {
-    @apply inline-flex h-9 w-9 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-gray-100;
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-full text-text-color transition-colors hover:bg-base-100;
 
     svg {
       @apply h-5 w-5;
@@ -71,18 +71,107 @@
 }
 
 /*
-  Filter widgets — the engine gives each `.s-filters-widget-container` 1.25rem of
-  top + bottom padding *and* a 1.25rem bottom margin, so the collapsed accordion
-  sections sit far apart. Tighten to a compact divided list.
+  Filters sidebar / bottom sheet (`salla-filters` and `salla-filters-widget`).
+  Each widget is a theme card: spaced, bordered, rounded, with theme text and
+  form controls.
 */
-#filters-menu,
-#filters-menu-mobile {
-  .s-filters-widget-container {
-    @apply border-b border-gray-100 py-3.5;
-    margin-bottom: 0;
+body salla-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 
-    &:last-child {
-      @apply border-b-0;
+  > .s-filters-widget-container {
+    @apply border border-base-200 bg-base-50 text-text-color;
+    border-radius: var(--br, 1.25rem);
+    margin-bottom: 0;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 4px 15px rgb(1 1 1 / 6%);
+
+    .s-filters-widget-title {
+      color: var(--text-color);
+    }
+
+    .s-filters-widget-arrow,
+    .s-filters-widget-active-arrow {
+      color: var(--text-color);
+    }
+
+    .s-filters-widget-plusminus {
+      &::before,
+      &::after {
+        background-color: var(--text-color);
+      }
+
+      &.s-filters-widget-plusminus-active::after {
+        background-color: var(--color-primary);
+      }
+    }
+
+    .s-filters-label {
+      color: var(--text-color);
+
+      &:hover .s-filters-option-name {
+        color: var(--color-primary);
+      }
+    }
+
+    .s-filters-option-name {
+      color: var(--text-color);
+    }
+
+    .s-filters-checkbox {
+      border-color: var(--base-200);
+    }
+
+    .s-filters-radio {
+      border-color: var(--base-200);
+      background-color: var(--base-50) !important;
+    }
+
+    .s-filters-widget-search-input {
+      border-color: var(--base-200);
+      background-color: var(--base-50);
+      color: var(--text-color);
+
+      &::placeholder {
+        color: var(--text-color);
+        opacity: 0.6;
+      }
+
+      &:focus {
+        border-color: var(--color-primary);
+        outline: none;
+      }
+    }
+
+    .s-filters-widget-empty-state {
+      color: var(--text-color);
+      opacity: 0.65;
+    }
+
+    .s-filters-widget-more {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .s-price-range-bar {
+      background-color: var(--base-200);
+    }
+
+    .s-price-range-number-input {
+      border-color: var(--base-200);
+      background-color: var(--base-50);
+      color: var(--text-color);
+
+      &:focus {
+        border-color: var(--color-primary);
+      }
+    }
+
+    .s-price-range-gray-text,
+    .s-price-range-currency {
+      color: var(--text-color);
+      opacity: 0.65;
     }
   }
 }
@@ -106,7 +195,7 @@
    margin, so in its own place the layout is unchanged. */
 @media (max-width: 767px) {
   .s-catalog-toolbar-sticky {
-    @apply sticky z-20 -mx-2.5 -mt-2 mb-4 bg-white px-2.5;
+    @apply sticky z-20 -mx-2.5 -mt-2 mb-4 bg-base-50 px-2.5;
     top: calc(var(--app-safe-area-top, 0px) + 3rem);
     transition:
       transform 0.25s ease,

@@ -124,11 +124,11 @@ salla-reviews .s-reviews-container {
 
     /* Same circular arrows as `.scroll-carousel__nav button`. */
     .s-slider-nav-arrow {
-      @apply relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-300 bg-transparent p-0 text-gray-800 transition-colors;
+      @apply relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-base-200 bg-transparent p-0 text-text-color transition-colors;
       margin: 0 !important;
-      border-color: #d1d5db !important;
+      border-color: var(--base-200) !important;
       background-color: transparent !important;
-      color: #1f2937 !important;
+      color: var(--text-color) !important;
       box-shadow: none !important;
 
       .s-slider-button-icon {
@@ -187,7 +187,7 @@ salla-reviews .s-reviews-container {
     }
 
     .swiper-slide .s-reviews-testimonial {
-      @apply relative m-0 flex w-full flex-col rounded-3xl border border-solid border-base-200 bg-white p-4 shadow-sm sm:p-6;
+      @apply relative m-0 flex w-full flex-col rounded-3xl border border-solid border-base-200 bg-base-50 p-4 shadow-sm sm:p-6;
       align-self: stretch;
       height: auto !important;
       min-height: 20rem;
@@ -216,7 +216,7 @@ salla-reviews .s-reviews-container {
 
       .s-reviews-testimonial__avatar {
         grid-area: avatar;
-        @apply block h-20 w-20 shrink-0 overflow-hidden rounded-full bg-gray-100;
+        @apply block h-20 w-20 shrink-0 overflow-hidden rounded-full bg-base-100;
         margin: 0 !important;
 
         img {
@@ -267,7 +267,7 @@ salla-reviews .s-reviews-container {
         .s-rating-stars-btn-star {
           @apply inline-flex items-center p-0;
           line-height: 0;
-          fill: #e5e7eb;
+          fill: color-mix(in srgb, var(--text-color) 20%, transparent);
 
           svg {
             @apply block h-5 w-5;
@@ -291,7 +291,7 @@ salla-reviews .s-reviews-container {
         min-width: 0;
 
         h2 {
-          @apply m-0 truncate text-base font-medium text-gray-900 sm:text-lg;
+          @apply m-0 truncate text-base font-medium text-text-color sm:text-lg;
         }
       }
 

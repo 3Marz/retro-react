@@ -90,7 +90,7 @@ describe('footer skin (master)', () => {
       'var(--base-100)'
     );
     expect(declarations(root, 'body.footer-is-light .store-footer .store-footer__localization')['border-color']).toBe(
-      'var(--base-300)'
+      'var(--base-200)'
     );
   });
 

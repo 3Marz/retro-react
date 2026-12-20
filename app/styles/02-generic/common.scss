@@ -153,9 +153,9 @@ body {
     border-radius: 50%;
     border: 2px solid;
     border-top-color: var(--color-primary);
-    border-bottom-color: #eee;
+    border-bottom-color: var(--base-200);
     border-left-color: var(--color-primary);
-    border-right-color: #eee;
+    border-right-color: var(--base-200);
     animation: loader 1s ease-in-out infinite;
 
     .btn--danger & {
@@ -282,7 +282,7 @@ salla-localization-modal {
      `#{!important}` overrides for the same "beat a rule from outside this
      theme" situation. */
   .s-search-modal .s-modal-body {
-    background-color: #fff;
+    background-color: var(--base-50);
     margin: 0;
     max-width: 100%;
     transform: none;
@@ -309,7 +309,7 @@ salla-localization-modal {
 
 // grid trigger
 .grid-trigger {
-  @apply cursor-pointer mx-1 text-xl w-10 h-10 rounded flex items-center justify-center text-gray-400;
+  @apply cursor-pointer mx-1 text-xl w-10 h-10 rounded flex items-center justify-center text-text-color;
 }
 
 // center classes
@@ -340,20 +340,31 @@ salla-localization-modal {
   [dir='rtl'] & {
     @apply bg-gradient-to-l;
   }
+}
 
-  @media (max-width: 1024px) {
-    &.profile-header {
-      background-image: none;
+// Dots Background (old theme's profile-header pattern)
+@mixin dots-bg {
+  --s: 51px; /* control the size */
+  --c1: var(--base-200);
+  --c2: var(--base-100);
 
-      .breadcrumbs {
-        a,
-        span,
-        .arrow {
-          @apply text-gray-600;
-        }
-      }
-    }
-  }
+  --_l: #0000 43.75%, var(--c1) 0 56.25%, #0000 0;
+  --_s: calc(var(--s) / -4) calc(var(--s) / -4) / calc(var(--s) * 2) calc(var(--s) * 2);
+  background:
+    linear-gradient(-45deg, var(--_l)) var(--_s),
+    linear-gradient(45deg, var(--_l)) var(--_s),
+    conic-gradient(var(--c2) 75%, var(--c1) 0) 0 0 / var(--s) var(--s);
+}
+
+.dots-bg {
+  @include dots-bg;
+}
+
+/* CustomerLayout still renders `profile-header gradient-bg`; the old theme
+   used the dotted base pattern here instead of the primary gradient. */
+.profile-header,
+.profile-header.gradient-bg {
+  @include dots-bg;
 }
 
 // Small badge
@@ -383,7 +394,7 @@ salla-localization-modal {
   top: 0.5rem;
   svg {
     max-width: 18px;
-    fill: rgba(107, 114, 128, var(--tw-text-opacity));
+    fill: var(--text-color);
   }
 }
 
@@ -459,7 +470,7 @@ salla-localization-modal {
 // salla app install banner
 .s-app-install-banner {
   @apply hidden flex-row items-center fixed left-0 right-0 w-[95%] my-4 mx-auto z-[999] rounded p-3 gap-2 drop-shadow-md;
-  background-color: color-mix(in srgb, var(--color-primary) 15%, white);
+  background-color: color-mix(in srgb, var(--color-primary) 15%, var(--base-50));
   &[open='false'] {
     @apply hidden;
   }

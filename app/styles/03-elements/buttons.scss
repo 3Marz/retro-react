@@ -38,7 +38,7 @@ salla-button {
   /* One button shape across the theme: master made every Salla button a pill,
      and the product-card add-to-cart is an outlined pill. `.btn` follows it —
      full radius plus a border every variant overrides with its own colour. */
-  @apply transition duration-300 flex-1 inline-flex justify-center items-center px-6 pb-2.5 pt-2 text-sm font-bold rounded-full border border-solid border-gray-200 hover:opacity-80 whitespace-nowrap;
+  @apply transition duration-300 flex-1 inline-flex justify-center items-center px-6 pb-2.5 pt-2 text-sm font-bold rounded-full border border-solid border-base-200 hover:opacity-80 whitespace-nowrap;
 
   .loader {
     width: 0;
@@ -82,7 +82,7 @@ salla-button {
 
   &--quantity {
     /* A bare stepper control, not a CTA: no pill frame. */
-    @apply text-gray-400 w-11 hover:text-primary transition-colors duration-300 border-0;
+    @apply text-text-color w-11 hover:text-primary transition-colors duration-300 border-0;
   }
 
   &__text {
@@ -134,13 +134,23 @@ salla-button {
   }
 
   &--rounded-gray {
-    @apply inline-flex grow-0 justify-center w-full rounded-md px-3.5 py-2 items-center transition-colors bg-gray-200/30 hover:bg-gray-200/50 text-sm font-medium whitespace-nowrap border border-base-300;
+    @apply inline-flex grow-0 justify-center w-full rounded-md px-3.5 py-2 items-center transition-colors text-sm font-medium whitespace-nowrap border border-base-200;
+    background-color: color-mix(in srgb, var(--base-200) 30%, transparent);
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--base-200) 50%, transparent);
+    }
   }
 
   &--circle-gray {
     /* Icon-only chip: stays a borderless circle (the add-to-cart border is for
        CTAs, not icon controls). */
-    @apply inline-flex justify-center items-center rounded-full border-0 px-3 py-3 h-9 w-9 transition-colors bg-gray-200/30 hover:bg-gray-200/50 text-sm font-medium;
+    @apply inline-flex justify-center items-center rounded-full border-0 px-3 py-3 h-9 w-9 transition-colors text-sm font-medium;
+    background-color: color-mix(in srgb, var(--base-200) 30%, transparent);
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--base-200) 50%, transparent);
+    }
   }
 
   &--icon {
@@ -171,12 +181,12 @@ salla-button {
 
   &--collapse {
     /* The note / file-upload tabs: master's bordered pill. */
-    @apply w-full bg-gray-100 border border-base-300 py-2.5 rtl:xs:pr-7 ltr:xs:pl-7 rtl:xs:pl-5 ltr:xs:pr-5 rounded-full flex items-center text-gray-700 justify-center text-sm;
+    @apply w-full bg-base-100 border border-base-200 py-2.5 rtl:xs:pr-7 ltr:xs:pl-7 rtl:xs:pl-5 ltr:xs:pr-5 rounded-full flex items-center text-text-color justify-center text-sm;
   }
 
   /* Disabled state */
   &.btn:disabled {
-    @apply text-gray-300 bg-transparent hover:bg-transparent shadow-sm border border-gray-200 cursor-default;
+    @apply text-text-color bg-transparent hover:bg-transparent shadow-sm border border-base-200 cursor-default;
   }
 
   &:disabled {
@@ -199,7 +209,7 @@ salla-button {
   }
 
   &--outline {
-    @apply text-gray-400 bg-white hover:bg-primary hover:text-white hover:border-primary shadow-sm border border-gray-200;
+    @apply text-text-color bg-base-50 hover:bg-primary hover:text-white hover:border-primary shadow-sm border border-base-200;
 
     &.light {
       @apply bg-transparent text-white border-white;

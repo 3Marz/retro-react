@@ -41,7 +41,7 @@
 
 /* Light needs a visible edge: its own fill is too close to white. */
 .s-button-btn.s-button-light {
-  @apply border-base-300;
+  @apply border-base-200;
 }
 
 .s-button-btn.s-button-gray {
@@ -55,7 +55,7 @@
 /* Outline fills (`fill="outline"`): one neutral rule plus the colour the
    button picked. The colour rule comes last, so it wins. */
 .s-button-btn.s-button-outline {
-  @apply border-gray-200;
+  @apply border-base-200;
 }
 
 .s-button-btn.s-button-primary-outline {

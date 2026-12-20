@@ -37,7 +37,7 @@
  * compact card/footer rows).
  */
 @mixin icon-button($size: 2.5rem) {
-  @apply inline-flex shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 transition-colors;
+  @apply inline-flex shrink-0 items-center justify-center rounded-full border border-base-200 bg-base-50 text-text-color transition-colors;
   width: $size;
   height: $size;
 

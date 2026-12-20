@@ -12,11 +12,159 @@
    #main-content ID alone (wraps every page). */
 body:has(.profile-header) {
   #main-content {
-    @apply bg-gray-50;
+    @apply bg-base-100 mt-2 md:mt-0;
   }
 
   .store-footer {
     @apply mt-0;
+  }
+
+  /* CustomerLayout's account sidebar is a card on desktop (old Twig:
+     `lg:border lg:border-base-200 lg:bg-white`). */
+  .sidebar {
+    @screen lg {
+      @apply border border-base-200 bg-base-50 text-text-color;
+    }
+
+    .avatar-wrap {
+      @apply bg-base-100;
+    }
+
+    .avatar-placeholder .sicon-user {
+      @apply text-text-color;
+    }
+
+    .s-user-menu-inline {
+      .s-user-menu-dropdown-item a {
+        color: var(--text-color);
+
+        &:hover {
+          background-color: var(--base-100);
+        }
+      }
+    }
+  }
+
+  /* Engine-rendered account cards and components still carry generic utility
+     surfaces (`bg-white`, `border-gray-*`); align them to the theme tokens. */
+  .main-content {
+    color: var(--text-color);
+
+    .bg-white {
+      background-color: var(--base-50);
+    }
+
+    .border-gray-100,
+    .border-gray-200,
+    .border-gray-300 {
+      border-color: var(--base-200);
+    }
+
+    .bg-white.rounded-md,
+    .bg-white.rounded,
+    .s-user-settings-wrapper,
+    .s-notifications-item,
+    .s-wishlist-actions-menu {
+      border: 1px solid var(--base-200);
+      background-color: var(--base-50);
+      color: var(--text-color);
+    }
+
+    .s-user-settings-wrapper {
+      border-radius: 0.375rem;
+      overflow: hidden;
+    }
+
+    .s-user-settings-section {
+      border-color: var(--base-200);
+      background-color: var(--base-50);
+      color: var(--text-color);
+    }
+
+    .s-user-settings-section-title,
+    .s-user-settings-section-subtitle,
+    .s-user-profile-field-label,
+    .s-notifications-item-content h4,
+    .s-notifications-item-content p,
+    .s-notifications-item-content-trailing,
+    .s-wallet-mobile-title,
+    .s-wallet-table-tbody-tr-td,
+    .s-wallet-table-tbody-tr-td-content {
+      color: var(--text-color);
+    }
+
+    .form-input {
+      border-color: var(--base-200);
+      background-color: var(--base-50);
+      color: var(--text-color);
+    }
+
+    .s-notifications-item > .s-notifications-item-icon {
+      border-color: var(--base-200);
+      background-color: var(--base-50);
+    }
+
+    .s-wallet-balance-card {
+      border: 1px solid var(--base-200);
+      background-color: var(--base-50);
+    }
+
+    .s-orders-table-head,
+    .s-wallet-table-head {
+      background-color: transparent;
+      color: var(--text-color);
+    }
+
+    .s-orders-table-tbody-tr,
+    .s-wallet-table-tbody-tr {
+      border-color: transparent;
+      outline: 1px solid var(--base-200);
+      background-color: var(--base-50);
+      color: var(--text-color);
+    }
+
+    table.min-w-full.rounded-md.overflow-hidden {
+      border: 1px solid var(--base-200);
+      background-color: var(--base-50);
+    }
+
+    .s-wishlist-actions-item {
+      color: var(--text-color);
+
+      &:hover {
+        background-color: var(--base-100);
+      }
+    }
+  }
+}
+
+/* Desktop: `.s-orders-table-tbody-tr` becomes a table-row, where Chrome does
+   not clip a row's background to its border-radius. Move the surface and its
+   outline to the cells so the rounded corners stay clean. */
+@media (min-width: 768px) {
+  body:has(.profile-header) .main-content {
+    .s-orders-table-tbody-tr {
+      border-width: 0;
+      background-color: transparent;
+      outline: 0;
+    }
+
+    .s-orders-table-tbody-tr-td {
+      border-block: 1px solid var(--base-200);
+      background-color: var(--base-50);
+    }
+
+    .s-orders-table-tbody-tr-td:first-child {
+      border-inline-start: 1px solid var(--base-200);
+      border-start-start-radius: var(--s-radius, 0.375rem);
+      border-end-start-radius: var(--s-radius, 0.375rem);
+    }
+
+    .s-orders-table-tbody-tr-td:last-child {
+      border-inline-end: 1px solid var(--base-200);
+      border-start-end-radius: var(--s-radius, 0.375rem);
+      border-end-end-radius: var(--s-radius, 0.375rem);
+    }
   }
 }
 
@@ -85,8 +233,8 @@ body:has(.profile-header) {
        in product.scss target that utility in a compound selector, and Tailwind's
        `@apply` carries such rules over onto anything else applying the same
        utility, silently zeroing this pill's radius/padding. Plain CSS avoids it. */
-    @apply rounded-full border border-gray-200 px-4 py-2 text-sm text-gray-600 transition-colors hover:border-gray-300 hover:text-gray-900;
-    background-color: white;
+    @apply rounded-full border border-base-200 px-4 py-2 text-sm text-text-color transition-colors hover:border-base-200 hover:text-text-color;
+    background-color: var(--base-50);
 
     &-active {
       @apply border-primary text-white hover:border-primary hover:text-white;
@@ -103,7 +251,7 @@ body:has(.profile-header) {
 
 /* tags */
 .tag {
-  @apply px-3 pt-0.5 pb-1 inline-block text-sm rounded border border-gray-200;
+  @apply px-3 pt-0.5 pb-1 inline-block text-sm rounded border border-base-200;
 
   &--primary {
     @apply text-primary border-primary;
@@ -119,16 +267,12 @@ body:has(.profile-header) {
       @apply mt-2.5;
     }
 
-    a {
-      @apply text-primary-reverse hover:opacity-80;
-    }
-
-    span {
-      @apply text-primary-reverse opacity-80;
-    }
-
+    .s-breadcrumb-item,
+    .s-breadcrumb-arrow svg,
+    a,
+    span,
     .arrow {
-      @apply text-primary-reverse opacity-70;
+      @apply fill-text-color opacity-100 text-text-color drop-shadow-xl;
     }
   }
 }
@@ -151,14 +295,14 @@ body:has(.profile-header) {
     }
     .filepond--drop-label {
       min-height: 120px !important;
-      @apply bg-white cursor-pointer border-dashed rounded border border-gray-200;
+      @apply bg-base-50 cursor-pointer border-dashed rounded border border-base-200;
     }
     .profile-filepond-placholder{
       @apply flex flex-col justify-center items-center;
       &-icon {
         @apply mb-1;
         i {
-          color: #7c8082;
+          color: var(--text-color);
           @apply text-xl;
         }
       }
@@ -181,7 +325,7 @@ body.thank-you #main-content:not(:has(salla-thank-you-page)) {
 }
 
 .thankyou-block{
-  @apply duration-500 hover:shadow-default flex-1 bg-white p-8 rounded mb-6 md:mb-8 flex flex-col items-center justify-center;
+  @apply duration-500 hover:shadow-default flex-1 bg-base-50 p-8 rounded mb-6 md:mb-8 flex flex-col items-center justify-center;
 
   &.sent{
     @apply text-green-500 font-bold;
@@ -227,7 +371,7 @@ body.thank-you #main-content:not(:has(salla-thank-you-page)) {
    selection mode that puts a checkbox on each card. Markup: theme-engine's
    account/wishlist/WishlistShare.tsx. */
 .s-wishlist-actions-menu {
-  @apply border border-gray-100;
+  @apply border border-base-200;
 }
 
 /* The bar is `justify-end`, so the Share button sits at the row's end, but the

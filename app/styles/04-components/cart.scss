@@ -29,7 +29,7 @@
 
   /* spinner shown in place of the trash icon while the row is being removed */
   &__delete-spinner {
-    @apply inline-block h-5 w-5 animate-spin rounded-full border-2 border-gray-200 border-t-gray-500;
+    @apply inline-block h-5 w-5 animate-spin rounded-full border-2 border-base-200 border-t-primary;
   }
 
   /* per-item product options render inside the flat row — drop the wrapper's
@@ -127,7 +127,7 @@ salla-list-tile.s-gifting-widget .s-list-tile-item-content::before{
 /* Free-shipping progress track (engine default `bg-border-color`) — darken it so
    it reads against the now-gray card behind it. The fill stays `bg-primary`. */
 .cart #free-shipping-bar {
-  @apply bg-gray-200;
+  @apply bg-base-200;
 }
 
 /* Coupon field — match the 16px button roundness (`.s-button-btn`), not the

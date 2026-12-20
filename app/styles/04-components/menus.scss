@@ -42,7 +42,7 @@
       li a:hover,
       .has-children:hover > a{
         color: var(--color-primary);
-        @apply bg-gray-200/20;
+        background-color: color-mix(in srgb, var(--base-200) 20%, transparent);
       }
 
       > a:after{
@@ -64,7 +64,7 @@
     }
 
     .sub-menu {
-      @apply z-20 transition opacity-0 invisible pointer-events-none absolute bg-white -translate-y-3 shadow-default rounded-b border-t border-gray-300/30 max-h-[400px] overflow-y-auto;
+      @apply z-20 transition opacity-0 invisible pointer-events-none absolute bg-base-50 -translate-y-3 shadow-default rounded-b border-t border-base-200 max-h-[400px] overflow-y-auto;
 
       .sub-menu {
         top: -1px;
@@ -77,7 +77,7 @@
       }
 
       .s-product-card-entry{
-        @apply border border-gray-100;
+        @apply border border-base-200;
       }
 
       .btn {
@@ -183,8 +183,8 @@
   }
 
   .mobile-menu.mobile-menu--light {
-    color: #000;
-    background: #ffffff;
+    color: var(--text-color);
+    background: var(--base-50);
   }
 
   .mobile-menu {
@@ -219,7 +219,7 @@
 	  }
 
 	  img{
-		@apply w-12 h-12 object-cover bg-[#f5f7f9] pointer-events-none;
+		@apply w-12 h-12 object-cover bg-base-50 pointer-events-none;
 	  }
 
       a span{
@@ -243,7 +243,7 @@
 
       &:after {
         width: 100%;
-        border-color: var(--infinte-color);
+        border-color: var(--base-200);
       }
     }
   }

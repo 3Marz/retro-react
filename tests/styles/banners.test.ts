@@ -74,7 +74,7 @@ describe('banners_brutal', () => {
     expect(bullet.height).toBe('0.5rem');
     expect(bullet.margin).toBe('0');
     expect(bullet['border-radius']).toBe('9999px');
-    expect(bullet['background-color']).toBe('#d1d5db');
+    expect(bullet['background-color']).toBe('var(--base-200)');
     expect(bullet.opacity).toBe('1');
 
     const active = declarations(

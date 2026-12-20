@@ -149,7 +149,7 @@
 
   &--fixed {
     img {
-      @apply w-full object-cover rounded border-none block bg-gray-100;
+      @apply w-full object-cover rounded border-none block bg-base-100;
     }
   }
 }
@@ -187,7 +187,7 @@
     height: 0.5rem !important;
     margin: 0 !important;
     border-radius: 9999px !important;
-    background-color: #d1d5db !important;
+    background-color: var(--base-200) !important;
     opacity: 1 !important;
     transition:
       width 0.25s ease,
@@ -206,7 +206,7 @@
 
 /* Square Banner Block */
 .banner-entry {
-  @apply h-[200px] min-h-[200px] bg-gray-100 text-white text-center p-3 xs:p-4 rounded overflow-hidden relative !bg-cover !bg-no-repeat !bg-center;
+  @apply h-[200px] min-h-[200px] bg-base-100 text-white text-center p-3 xs:p-4 rounded overflow-hidden relative !bg-cover !bg-no-repeat !bg-center;
 
   article {
     @apply flex flex-col items-center justify-center h-full p-2.5
@@ -220,7 +220,7 @@
     @apply flex flex-col justify-center xs:px-1;
 
     &.text-with-border {
-      @apply xs:border border-dashed border-gray-200 rounded;
+      @apply xs:border border-dashed border-base-200 rounded;
 
       span {
         @apply line-clamp-2;
@@ -288,7 +288,7 @@
 
 /* Full banner block */
 .full-banner-entry {
-  @apply row-span-2 bg-stone-200 transition-opacity hover:opacity-95 bg-center bg-cover text-white text-center p-5 overflow-hidden relative bg-fixed;
+  @apply row-span-2 bg-base-100 transition-opacity hover:opacity-95 bg-center bg-cover text-white text-center p-5 overflow-hidden relative bg-fixed;
   aspect-ratio: 12 / 5;
   min-height: 320px;
 
@@ -309,7 +309,7 @@
   }
 
   &::before {
-    background: #fff;
+    background: var(--base-50);
     right: auto;
     transform: rotate(220deg) translateY(-40%) translateX(0);
 
@@ -354,7 +354,7 @@
   }
 
   .tab-trigger {
-    @apply text-gray-800;
+    @apply text-text-color;
 
     &.is-active button {
       @apply text-primary-reverse bg-primary-dark border-primary-dark;
@@ -376,7 +376,7 @@
   }
 
   .tab-trigger {
-    @apply text-gray-800 font-bold leading-7;
+    @apply text-text-color font-bold leading-7;
 
     &.is-active button {
       @apply text-primary-dark border-primary-dark;
@@ -437,7 +437,7 @@
     background-color: transparent;
 
     .tab-trigger {
-      @apply h-9 border border-gray-200 px-4;
+      @apply h-9 border border-base-200 px-4;
     }
 
     .tab-trigger:hover,
@@ -575,7 +575,7 @@
     height: 100%;
     overflow: hidden;
     border-radius: 0.75rem;
-    background-color: white;
+    background-color: var(--base-50);
 
     .s-product-card-image {
       flex: 1 1 auto;
@@ -633,7 +633,7 @@
 
 /* slider with bg block */
 .s-block--slider-with-bg {
-  @apply bg-gray-100 pb-8 sm:pb-16 mt-8 sm:mt-16 first-of-type:mt-0;
+  @apply bg-base-100 pb-8 sm:pb-16 mt-8 sm:mt-16 first-of-type:mt-0;
 
   .slider-bg {
     @apply transition-opacity bg-center bg-cover text-white relative;
@@ -666,7 +666,7 @@
   Main Links Block
 */
 .slide--cat-entry {
-  @apply bg-white rounded h-36 p-3 text-center flex flex-col items-center justify-center transition duration-500 hover:shadow-default hover:text-gray-500 border border-gray-100;
+  @apply bg-base-50 rounded h-36 p-3 text-center flex flex-col items-center justify-center transition duration-500 hover:shadow-default hover:text-text-color border border-base-200;
 
   i {
     @apply inline-block text-primary text-icon-lg mb-4;
@@ -681,7 +681,7 @@
   offers slider
 */
 .slide--offer-entry {
-  @apply bg-white rounded h-36 text-center flex flex-col items-center justify-between text-gray-600 transition duration-500 hover:shadow-default border border-gray-200;
+  @apply bg-base-50 rounded h-36 text-center flex flex-col items-center justify-between text-text-color transition duration-500 hover:shadow-default border border-base-200;
 }
 
 /*
@@ -821,7 +821,7 @@
 }
 
 .s-photos-slider__slide {
-  @apply relative block shrink-0 rounded-2xl overflow-hidden bg-gray-100;
+  @apply relative block shrink-0 rounded-2xl overflow-hidden bg-base-100;
   flex: 0 0 var(--stage-w);
   aspect-ratio: var(--stage-ratio);
   scroll-snap-align: center;
@@ -996,7 +996,7 @@
 
   &--features {
     &__item {
-      @apply cursor-pointer bg-white transition-shadow duration-500 shadow-[0_4px_16px_rgba(43,45,52,0.06)] hover:shadow-[0_6px_20px_rgba(43,45,52,0.1)] rounded flex-grow flex flex-col items-center px-4 py-8 md:px-8 text-center;
+      @apply cursor-pointer bg-base-50 transition-shadow duration-500 shadow-[0_4px_16px_rgba(43,45,52,0.06)] hover:shadow-[0_6px_20px_rgba(43,45,52,0.1)] rounded flex-grow flex flex-col items-center px-4 py-8 md:px-8 text-center;
 
       &:first-child {
         @apply col-span-2 md:col-span-1;
@@ -1011,11 +1011,11 @@
       }
 
       h2 {
-        @apply font-bold text-sm text-gray-800 mb-1;
+        @apply font-bold text-sm text-text-color mb-1;
       }
 
       p {
-        @apply text-sm text-gray-500;
+        @apply text-sm text-text-color;
       }
 
       &:hover {
@@ -1125,7 +1125,7 @@
 
 .s-block--brands {
   @extend .s-block--full-bg;
-  @apply bg-gray-100 pt-8 sm:pt-12 pb-8 sm:pb-20;
+  @apply bg-base-100 pt-8 sm:pt-12 pb-8 sm:pb-20;
 }
 
 /* Shared by the enhanced slider and the photos slider with text: the slide
@@ -1135,7 +1135,7 @@
   /* CTA pill under the title / subtitle — `EnhancedSlider.tsx` and
      `PhotosSliderWithText.tsx` only render it when the slide has a `btnname`. */
   .home-slider__cta {
-    @apply mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 py-1.5 text-sm font-medium text-gray-900 shadow-sm transition-transform hover:scale-[1.03] hover:no-underline sm:mt-8 sm:min-h-[44px] sm:px-6 sm:text-base;
+    @apply mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-base-50 px-5 py-1.5 text-sm font-medium text-text-color shadow-sm transition-transform hover:scale-[1.03] hover:no-underline sm:mt-8 sm:min-h-[44px] sm:px-6 sm:text-base;
   }
 
   /* A slide's background video (EnhancedSlider `SlideVideo`): covers the slide
@@ -1304,12 +1304,12 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
 
 .s-testimonials {
   &__desc {
-    @apply mt-1 text-sm text-gray-500;
+    @apply mt-1 text-sm text-text-color;
   }
 
   /* White circles like Twig's testimonial slider nav. */
   .scroll-carousel__nav button {
-    @apply border-gray-100 bg-white shadow-sm;
+    @apply border-base-200 bg-base-50 shadow-sm;
   }
 }
 
@@ -1317,7 +1317,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
    `custom_reviews` card: avatar beside the stars + name at the top, then the
    review text. Shared by CustomTestimonials and CustomReviews. */
 .testimonial-card {
-  @apply m-0 flex h-full min-h-80 flex-col gap-6 rounded-3xl border border-solid border-base-200 bg-white p-4 shadow-sm sm:p-6;
+  @apply m-0 flex h-full min-h-80 flex-col gap-6 rounded-3xl border border-solid border-base-200 bg-base-50 p-4 shadow-sm sm:p-6;
   flex: 1 0 calc(100% - 2.5rem);
   scroll-snap-align: start;
 
@@ -1334,7 +1334,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   }
 
   &__avatar {
-    @apply h-20 w-20 shrink-0 rounded-full bg-gray-100 object-cover md:h-24 md:w-24;
+    @apply h-20 w-20 shrink-0 rounded-full bg-base-100 object-cover md:h-24 md:w-24;
 
     &.is-initial {
       @apply inline-flex items-center justify-center text-2xl font-bold text-primary;
@@ -1349,16 +1349,16 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
     @apply inline-flex gap-0.5;
 
     svg {
-      @apply h-5 w-5 fill-current text-gray-200 md:h-6 md:w-6;
+      @apply h-5 w-5 fill-current text-text-color opacity-20 md:h-6 md:w-6;
 
       &.is-on {
-        @apply text-amber-400;
+        @apply text-amber-400 opacity-100;
       }
     }
   }
 
   &__name {
-    @apply truncate text-base font-medium text-gray-900 sm:text-lg;
+    @apply truncate text-base font-medium text-text-color sm:text-lg;
   }
 
   &__text {
@@ -1445,7 +1445,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
     @apply flex shrink-0 items-center gap-2;
 
     button {
-      @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 text-gray-800 transition-colors;
+      @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-base-200 text-text-color transition-colors;
 
       &:hover:not(:disabled) {
         @apply border-primary bg-primary text-primary-reverse;
@@ -1469,7 +1469,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   }
 
   &__count {
-    @apply me-2 whitespace-nowrap text-sm text-gray-500 tabular-nums;
+    @apply me-2 whitespace-nowrap text-sm text-text-color tabular-nums;
   }
 }
 
@@ -1625,7 +1625,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
      `bg-primary-d opacity-45` overlay and `*:drop-shadow` content. */
   .slide--cat-entry {
     --text-color: var(--base-100);
-    @apply relative aspect-square h-auto w-full flex flex-col items-center justify-center overflow-hidden rounded-neo border border-base-200 bg-white p-0 text-center shadow-sm hover:shadow-sm;
+    @apply relative aspect-square h-auto w-full flex flex-col items-center justify-center overflow-hidden rounded-neo border border-base-200 bg-base-50 p-0 text-center shadow-sm hover:shadow-sm;
 
     /* Primary wash between the photo and the name. */
     &::before {
@@ -1812,7 +1812,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   }
 
   &__cta {
-    @apply mt-3 inline-flex items-center justify-center rounded-full bg-white px-6 py-2.5 text-sm font-bold text-gray-900 shadow-lg transition-transform hover:scale-[1.03] hover:no-underline;
+    @apply mt-3 inline-flex items-center justify-center rounded-full bg-base-50 px-6 py-2.5 text-sm font-bold text-text-color shadow-lg transition-transform hover:scale-[1.03] hover:no-underline;
   }
 }
 /*
@@ -1829,15 +1829,15 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
 
 .s-blog {
   /* The band: light gray unless the merchant picks a color (`background_color`). */
-  @apply bg-gray-50 py-10 lg:py-16;
+  @apply bg-base-50 py-10 lg:py-16;
 
   &__desc {
-    @apply mt-1 text-sm text-gray-500;
+    @apply mt-1 text-sm text-text-color;
   }
 }
 
 .s-blog-card {
-  @apply flex shrink-0 flex-col rounded-2xl bg-white p-4 shadow-sm lg:p-6;
+  @apply flex shrink-0 flex-col rounded-2xl bg-base-50 p-4 shadow-sm lg:p-6;
   flex: 1 0 85%;
   scroll-snap-align: start;
 
@@ -1854,7 +1854,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   }
 
   &__image {
-    @apply block overflow-hidden rounded-xl bg-gray-100;
+    @apply block overflow-hidden rounded-xl bg-base-100;
     aspect-ratio: 16 / 7.2;
 
     img {
@@ -1867,7 +1867,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   }
 
   &__meta {
-    @apply mt-4 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-gray-500 lg:mt-5;
+    @apply mt-4 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-text-color lg:mt-5;
 
     span {
       @apply inline-flex items-center gap-1.5;
@@ -1879,7 +1879,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   }
 
   &__title {
-    @apply mt-2 text-base font-bold leading-snug text-gray-900 line-clamp-1 lg:text-lg;
+    @apply mt-2 text-base font-bold leading-snug text-text-color line-clamp-1 lg:text-lg;
 
     a:hover {
       @apply text-primary no-underline;
@@ -1887,7 +1887,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   }
 
   &__excerpt {
-    @apply mt-2 text-sm leading-relaxed text-gray-500 line-clamp-2 lg:mt-3 lg:text-base;
+    @apply mt-2 text-sm leading-relaxed text-text-color line-clamp-2 lg:mt-3 lg:text-base;
   }
 }
 
@@ -1960,7 +1960,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   @apply relative;
 
   &__label {
-    @apply cursor-pointer border-b border-base-300 pb-2 flex justify-between items-center gap-4 text-base font-bold;
+    @apply cursor-pointer border-b border-base-200 pb-2 flex justify-between items-center gap-4 text-base font-bold;
     list-style: none;
 
     &::-webkit-details-marker {

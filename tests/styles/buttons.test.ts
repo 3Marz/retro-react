@@ -58,11 +58,11 @@ describe('shared button system', () => {
     expect(base['border-radius']).toBe('9999px');
     expect(base['border-width']).toBe('1px');
     expect(base['border-style']).toBe('solid');
-    expect(base['border-color']).toContain('rgb(229 231 235');
+    expect(base['border-color']).toBe('var(--base-200)');
     expect(declarations(root, '.btn--quantity')['border-width']).toBe('0px');
     expect(declarations(root, '.btn--circle-gray')['border-width']).toBe('0px');
     expect(declarations(root, '.btn--collapse')['border-radius']).toBe('9999px');
-    expect(declarations(root, '.btn--collapse')['border-color']).toBe('var(--base-300)');
+    expect(declarations(root, '.btn--collapse')['border-color']).toBe('var(--base-200)');
   });
 
   it('shapes every Salla button as a bordered pill (master neo-button)', async () => {
@@ -79,7 +79,7 @@ describe('shared button system', () => {
       'var(--color-primary)'
     );
     expect(declarations(root, '.s-button-btn.s-button-light')['border-color']).toBe(
-      'var(--base-300)'
+      'var(--base-200)'
     );
     // Outline fills follow their colour.
     expect(declarations(root, '.s-button-btn.s-button-primary-outline')['border-color']).toBe(
@@ -227,7 +227,7 @@ describe('shared button system', () => {
       expect(decls.width).toBe('2rem');
       expect(decls.height).toBe('2rem');
       expect(decls['border-radius']).toBe('9999px');
-      expect(decls['background-color']).toContain('rgb(255 255 255');
+      expect(decls['background-color']).toContain('var(--base-50)');
     }
 
     const social = declarations(footer, '.store-footer .s-social-link a');

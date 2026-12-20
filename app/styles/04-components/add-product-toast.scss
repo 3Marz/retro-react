@@ -1,5 +1,5 @@
 .s-add-product-toast {
-  @apply fixed z-[9999] flex flex-col gap-4 bg-white shadow-default overflow-hidden w-screen p-5;
+  @apply fixed z-[9999] flex flex-col gap-4 bg-base-50 shadow-default overflow-hidden w-screen p-5;
   top: 0;
   left: 0;
   right: 0;
@@ -38,7 +38,7 @@
   }
 
   &__progress {
-    @apply h-2 w-full bg-gray-100;
+    @apply h-2 w-full bg-base-100;
   }
 
   &__progress-bar {
@@ -59,23 +59,23 @@
   }
 
   &__title {
-    @apply text-sm font-bold text-gray-800;
+    @apply text-sm font-bold text-text-color;
   }
 
   &__close {
     @apply flex-shrink-0 w-6 h-6 flex items-center justify-center cursor-pointer border-0 bg-transparent p-0;
 
     i {
-      @apply text-lg text-gray-400 transition-colors;
+      @apply text-lg text-text-color transition-colors;
     }
 
     &:hover i {
-      @apply text-gray-600;
+      @apply text-text-color;
     }
   }
 
   &__divider {
-    @apply h-px bg-gray-200;
+    @apply h-px bg-base-200;
   }
 
   &__body {
@@ -83,7 +83,7 @@
   }
 
   &__image {
-    @apply flex-shrink-0 w-20 h-20 rounded object-contain overflow-hidden bg-gray-50 border border-gray-100;
+    @apply flex-shrink-0 w-20 h-20 rounded object-contain overflow-hidden bg-base-100 border border-base-200;
 
     img {
       @apply w-full h-full object-contain;
@@ -99,7 +99,7 @@
   }
 
   &__name {
-    @apply text-sm font-semibold text-gray-800 leading-snug no-underline block transition-colors;
+    @apply text-sm font-semibold text-text-color leading-snug no-underline block transition-colors;
 
     &:hover {
       @apply text-primary;
@@ -110,7 +110,7 @@
     @apply flex flex-col gap-0.5 mt-1;
 
     span {
-      @apply text-xs text-gray-500 leading-relaxed;
+      @apply text-xs text-text-color leading-relaxed;
 
       @media (min-width: 768px) {
         @apply text-sm;
@@ -131,7 +131,7 @@
   }
 
   &__price {
-    @apply flex-shrink-0 flex flex-col items-end gap-1 text-sm font-bold text-gray-800;
+    @apply flex-shrink-0 flex flex-col items-end gap-1 text-sm font-bold text-text-color;
 
     @media (min-width: 768px) {
       @apply text-base;
@@ -143,7 +143,7 @@
   }
 
   &__price-original {
-    @apply text-xs text-gray-500 line-through font-normal;
+    @apply text-xs text-text-color line-through font-normal;
 
     @media (min-width: 768px) {
       @apply text-sm;
@@ -174,10 +174,10 @@
     }
 
     &--outline {
-      @apply border border-gray-200 text-gray-800 bg-transparent no-underline;
+      @apply border border-base-200 text-text-color bg-transparent no-underline;
 
       &:hover {
-        @apply bg-gray-50;
+        @apply bg-base-50;
       }
     }
   }

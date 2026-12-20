@@ -72,7 +72,7 @@ salla-slider{
         @apply absolute inset-x-0 bottom-4 z-[3] mx-auto flex w-max items-center justify-center gap-1.5;
         padding: 5px 12px;
         border-radius: 9999px;
-        background: rgba(255, 255, 255, 0.6);
+        background: color-mix(in srgb, var(--base-50) 60%, transparent);
         backdrop-filter: blur(4px);
       }
 
@@ -86,7 +86,7 @@ salla-slider{
       }
 
       .swiper-pagination-bullet-active{
-        @apply w-5 bg-gray-900;
+        @apply w-5 bg-text-color;
       }
     }
   }
@@ -152,7 +152,7 @@ salla-slider{
       @apply hidden lg:flex max-w-[88%] top-[65%] #{!important};
 
       button{ 
-        @apply border-gray-100 shadow-gray-300 #{!important};
+        @apply border-base-200 shadow-base-200 #{!important};
       }
     }
   }
@@ -181,7 +181,7 @@ salla-slider{
   .swiper-pagination-bullet {
     width: 20px;
     @apply rounded;
-    background: #fff;
+    background: var(--base-50);
     opacity: 0.3;
 
     &-active {
