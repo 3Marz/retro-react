@@ -51,6 +51,11 @@
               "ns_alrabt": "تسوق منتجات الشعر",
               "description": "مع شامبو ريترو غذي وقوي شعرك بأفضل انواع الشامبو الطبيعي"
             },
+            "en": {
+              "title": "Your hair is our responsibility",
+              "ns_alrabt": "Shop hair care products",
+              "description": "With Retro shampoo, nourish and strengthen your hair with the finest natural shampoos"
+            },
             "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/شعر/c1074648913",
             "image": "https://cdn.salla.sa/form-builder/ViBJca5mHr0JEpVBMUNcc0G9nxdE0hHcVxacMZnU.png",
             "title": "شعرك مسؤليتنا",
@@ -64,6 +69,11 @@
               "title": "نظافة ونظارة وانتعاش.",
               "ns_alrabt": "",
               "description": "مع منتجات ريترو يمكنك استعادة نظارة بشرتك والمحافضة عليها لأطول فترة ممكنة"
+            },
+            "en": {
+              "title": "Cleanliness, clarity, and freshness.",
+              "ns_alrabt": "",
+              "description": "With Retro products, you can restore your skin's radiance and keep it looking fresh for as long as possible"
             },
             "url": "#",
             "image": "https://cdn.salla.sa/form-builder/71es7P75l8ipHNh9TcKQIz0xVic9uqnFSxXdaGhC.png",
@@ -84,6 +94,9 @@
       "fields": {
         "ar": {
           "moving_text": "تخفيضات تصل إلى 85% على جميع منتجات الشامبو"
+        },
+        "en": {
+          "moving_text": "Discounts up to 85% on all shampoo products"
         },
         "key": "478a5c1b-8ab0-4869-b3c1-d5d9d5e5a90c",
         "bg_color": "#7a0000",
@@ -125,6 +138,11 @@
           "link_title": "منتجات العناية بالشعر",
           "main_title": "غذي شعرك"
         },
+        "en": {
+          "main_title": "Nourish your hair",
+          "sub_text": "A touch of elegance from the past... innovative effectiveness for today! Retro offers you a hair care collection inspired by the most beautiful eras of elegance, specially designed to restore your hair's beauty every day.",
+          "link_title": "Hair care products"
+        },
         "key": "803d7adf-315e-471b-8d43-c7cb22d6c867",
         "image": "https://cdn.salla.sa/form-builder/voc4ngZ4k2tVbzjHu6IaMG7jEcRYluGDRw7cglCh.png",
         "pic_dir": "right",
@@ -146,6 +164,11 @@
           "sub_text": "بفخر نقدم لكم خط العناية بالبشرة الرجالي الجديد حصرياً في \"ريترو\". تصاميمنا المستوحاة من العصر الكلاسيكي تمنحك شعوراً بالقوة والأناقة، تعيدك إلى زمن الرجال الأصيل. منتجاتنا مصنوعة من مكونات طبيعية قوية تحافظ على نضارة بشرتك وتحميها من عوامل الحياة اليومية. من جل الحلاقة إلى مرطبات الوجه ذات الرائحة البارزة، كل قطعة في \"ريترو\" هي إكسسوار ضروري للرجل العصري الذي يقدر الجودة والبساطة.",
           "link_title": "منتجات العناية بالجسم",
           "main_title": "انعش بشرتك"
+        },
+        "en": {
+          "main_title": "Refresh your skin",
+          "sub_text": "We proudly present our new men's skin care line, exclusively at Retro. Our designs inspired by the classic era give you a sense of strength and elegance, taking you back to the time of authentic men. Our products are made from strong natural ingredients that keep your skin fresh and protect it from the stresses of daily life. From shaving gel to distinctively scented face moisturizers, every piece at Retro is an essential accessory for the modern man who values quality and simplicity.",
+          "link_title": "Body care products"
         },
         "key": "803d7adf-315e-471b-8d43-c7cb22d6c867",
         "image": "https://cdn.salla.sa/form-builder/jZomndOMBj6iJaxafW4lSkJ1fwWBEsiGzelAwAy6.png",
@@ -254,6 +277,9 @@
         "ar": {
           "title": "تسوق حسب الأقسام"
         },
+        "en": {
+          "title": "Shop by category"
+        },
         "key": "4db147de-aef1-4d88-b601-1d552cafc841",
         "categories": [
           {
@@ -339,6 +365,9 @@
             "ar": {
               "title": "خصومات الجمعة السوداء"
             },
+            "en": {
+              "title": "Black Friday discounts"
+            },
             "product": [
               1396143412
             ],
@@ -347,6 +376,9 @@
           {
             "ar": {
               "title": "عرض الاسبوع"
+            },
+            "en": {
+              "title": "Offer of the week"
             },
             "product": [
               1118882172
@@ -367,6 +399,11 @@
         "ar": {
           "text": "نصنع أفضل منتجات الرجال عطرًا في العالم. إنها نباتية ١٠٠٪، وخالية من المواد الكيميائية الضارة، ومصنوعة في المملكة العربية السعودية.",
           "title": "",
+          "button_title": ""
+        },
+        "en": {
+          "title": "",
+          "text": "We make the world's finest men's fragrance products. They are 100% plant-based, free from harmful chemicals, and made in the Kingdom of Saudi Arabia.",
           "button_title": ""
         },
         "key": "a899e36e-fa56-4cef-8eb8-3a011d5679ae",
@@ -393,6 +430,10 @@
               "title": "منتجات متخصصة مصممة للرجل الحديث",
               "sub_title": "نقدم مجموعة مختارة بعناية من المستحضرات والمستلزمات المصممة خصيصًا لاحتياجات البشرة واللعية الرجالية، من عناية باللحية إلى حلاقة مثالية وحماية من عوامل الحياة اليومية."
             },
+            "en": {
+              "title": "Specialized products designed for the modern man",
+              "sub_title": "We offer a carefully curated selection of preparations and essentials designed specifically for men's skin and beard care needs, from beard care to a perfect shave and protection from the stresses of daily life."
+            },
             "icon": "sicon-man-fancy",
             "title": "منتجات متخصصة مصممة للرجل الحديث",
             "sub_title": "نقدم مجموعة مختارة بعناية من المستحضرات والمستلزمات المصممة خصيصًا لاحتياجات البشرة واللعية الرجالية، من عناية باللحية إلى حلاقة مثالية وحماية من عوامل الحياة اليومية."
@@ -401,6 +442,10 @@
             "ar": {
               "title": "جودة عالية من مصادر طبيعية وموثوقة",
               "sub_title": "نؤمن بالشفافية والفعالية. لذلك، جميع منتجاتنا مصنوعة من مكونات طبيعية وفعالة، خالية من المواد الضارة، لضمان أفضل النتائج لعملائنا الذين لا يتنازلون عن الجودة."
+            },
+            "en": {
+              "title": "High quality from natural, trusted sources",
+              "sub_title": "We believe in transparency and effectiveness. That is why all our products are made from natural, effective ingredients, free from harmful substances, to ensure the best results for customers who never compromise on quality."
             },
             "icon": "sicon-macro",
             "title": "جودة عالية من مصادر طبيعية وموثوقة",
@@ -411,6 +456,10 @@
               "title": "تجربة تسوق سهلة ومباشرة",
               "sub_title": "صممنا متجرنا الإلكتروني ليكون سهل الاستخدام وواضحًا. تجد ما تبحث عنه بسرعة، مع توصيف دقيق لكل منتج لمساعدتك على اتخاذ أفضل خيار لعروضك اليومية."
             },
+            "en": {
+              "title": "An easy, straightforward shopping experience",
+              "sub_title": "We designed our online store to be easy to use and clear. You can quickly find what you are looking for, with accurate details for each product to help you make the best choice for your everyday needs."
+            },
             "icon": "sicon-cart2",
             "title": "تجربة تسوق سهلة ومباشرة",
             "sub_title": "صممنا متجرنا الإلكتروني ليكون سهل الاستخدام وواضحًا. تجد ما تبحث عنه بسرعة، مع توصيف دقيق لكل منتج لمساعدتك على اتخاذ أفضل خيار لعروضك اليومية."
@@ -419,6 +468,10 @@
             "ar": {
               "title": "نصائح خبراء ونادي مجتمعي خاص",
               "sub_title": "نحن أكثر من مجرد متجر عادي بل مصدر للمعرفة. نقدم نصائح خبراء في العناية الشخصية، وندعوك للانضمام إلى مجتمعنا الخاص حيث تتبادل الخبرات مع رجال آخرين يهتمون بأناقتهم وصحتهم."
+            },
+            "en": {
+              "title": "Expert advice and a private community club",
+              "sub_title": "We are more than just an ordinary store; we are a source of knowledge. We offer expert personal care advice and invite you to join our private community where you can share experiences with other men who care about their elegance and health."
             },
             "icon": "sicon-chat-person-alt",
             "title": "نصائح خبراء ونادي مجتمعي خاص",
@@ -438,6 +491,12 @@
       "fields": {
         "key": "6dd2d7e3-107c-45f9-b542-9b04ac1e2450",
         "title": "",
+        "ar": {
+          "title": ""
+        },
+        "en": {
+          "title": ""
+        },
         "bg_color": "#101b49",
         "products": [
           {
@@ -1158,6 +1217,9 @@
             "ar": {
               "title": "تصفَّح منتجات الشعر"
             },
+            "en": {
+              "title": "Browse hair products"
+            },
             "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/-/c1074648913",
             "image": "https://cdn.salla.sa/form-builder/yS9op64JtKTWns1F8E0g3CL2e7pfNk1aDyFM2mry.png",
             "title": "تصفَّح منتجات الشعر"
@@ -1165,6 +1227,9 @@
           {
             "ar": {
               "title": "تصفَّح منتجات الوجه"
+            },
+            "en": {
+              "title": "Browse face products"
             },
             "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/-/c440556197",
             "image": "https://cdn.salla.sa/form-builder/oNu3YYvGG7Dfux4TyCvXzG49ROmt8YjJM4CxZy5j.jpg",
@@ -1174,6 +1239,9 @@
             "ar": {
               "title": "تصفَّح الإكسسوارات"
             },
+            "en": {
+              "title": "Browse accessories"
+            },
             "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/-/c1543226679",
             "image": "https://cdn.salla.sa/form-builder/JywzhO2ebZFiTho6l346IugUKwJkOwvKT6OWA62M.png",
             "title": "تصفَّح الإكسسوارات"
@@ -1181,6 +1249,9 @@
           {
             "ar": {
               "title": "تصفَّح التخفيضات"
+            },
+            "en": {
+              "title": "Browse discounts"
             },
             "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/offers",
             "image": "https://cdn.salla.sa/form-builder/ZJeY5Bim5eR4093KmNt756AdM0W31so42ikzVe8C.jpg",
@@ -1190,6 +1261,9 @@
             "ar": {
               "title": "تصفَّح المجموعات"
             },
+            "en": {
+              "title": "Browse collections"
+            },
             "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/-/c332572576",
             "image": "https://cdn.salla.sa/form-builder/gdBAa4CXIkcvYwyaHKazRpotSvUBV9aawCwu2mkc.png",
             "title": "تصفَّح المجموعات"
@@ -1197,6 +1271,9 @@
           {
             "ar": {
               "title": "تصفَّح الكونديشنر"
+            },
+            "en": {
+              "title": "Browse conditioners"
             },
             "url": "https://demostore.salla.sa/dev-472w6k6vsbh7n9al/-/c1009878837",
             "image": "https://cdn.salla.sa/form-builder/GKJUdu0NqgMRoX0GQ6EoGlvz9sJiAcE7VaV1chrx.png",
@@ -1234,6 +1311,9 @@
             "ar": {
               "title": "مبيعات"
             },
+            "en": {
+              "title": "Sales"
+            },
             "icon": "sicon-cart2",
             "number": 1000,
             "more_then": true,
@@ -1242,6 +1322,9 @@
           {
             "ar": {
               "title": "عميل سعيد"
+            },
+            "en": {
+              "title": "Happy customers"
             },
             "icon": "sicon-cool",
             "number": 900,
@@ -1252,6 +1335,9 @@
             "ar": {
               "title": "منتج رهيب"
             },
+            "en": {
+              "title": "Amazing products"
+            },
             "icon": "sicon-packed-box",
             "number": 100,
             "more_then": true,
@@ -1260,6 +1346,9 @@
           {
             "ar": {
               "title": "شهادات عالمية"
+            },
+            "en": {
+              "title": "International certifications"
             },
             "icon": "sicon-gold-badge",
             "number": 20,
@@ -1318,6 +1407,9 @@
       "fields": {
         "ar": {
           "title": "الأقسام"
+        },
+        "en": {
+          "title": "Categories"
         },
         "key": "2b1b130b-5b37-422a-9683-e0fd367460c0",
         "show_cats": true,
@@ -1412,12 +1504,19 @@
         "ar": {
           "title": "مجرب ومثوق"
         },
+        "en": {
+          "title": "Tried and trusted"
+        },
         "key": "462fdaad-3120-48dc-a94b-8d41df9f3abe",
         "reviews": [
           {
             "ar": {
               "name": "محمد السعد",
               "text": "أخيرًا وجدت متجرًا يفهم احتياجات الرجل حقًا! المنتجات في 'ريترو' غيرت روتيني اليومي. جل الحلاقة خاصتهم ممتاز والبشرة لم تعد جافة بعد الآن. شكرًا على الجودة والاهتمام بالتفاصيل"
+            },
+            "en": {
+              "name": "Mohammed Al-Saad",
+              "text": "I finally found a store that truly understands men's needs! Retro's products have changed my daily routine. Their shaving gel is excellent, and my skin is no longer dry. Thank you for the quality and attention to detail."
             },
             "stars": 5,
             "profile_img": "https://cdn.salla.sa/form-builder/RDGDBJqvRkSZu9yMY8ooCD6JI39XvouGqTOvSgk1.png",
@@ -1429,6 +1528,10 @@
               "name": "خالد الفضلي",
               "text": "التغليف والتوصيل كانا في غاية الاحترافية! لم أتوقع أن تكون تجربة التسوق عبر الإنترنت ممتعة بهذا الشكل. المنتجات وصلت سليمة وبوقت قياسي، والرائحة? تذكرك بأزمنة الأناقة الحقيقية. أنصح الجميع به"
             },
+            "en": {
+              "name": "Khalid Al-Fadhli",
+              "text": "The packaging and delivery were extremely professional! I didn't expect online shopping to be this enjoyable. The products arrived intact and in record time, and the scent reminds you of the true eras of elegance. I recommend it to everyone."
+            },
             "stars": 5,
             "profile_img": "https://cdn.salla.sa/form-builder/J8yGH9Cwo1lS6xARpgyORImb7q6YrZqAGn1cMbUl.png",
             "name": "خالد الفضلي",
@@ -1439,6 +1542,10 @@
               "name": "فيصل ناصر",
               "text": "كنت أبحث عن منتجات طبيعية ولطيفة على البشرة، و'ريترو' كان الخيار الأمثل. مرطب الوجه خفيف ولا يلمع، ويوفر حماية ممتازة طوال اليوم. أصبح إكسيري السري للثقة بالنفس"
             },
+            "en": {
+              "name": "Faisal Nasser",
+              "text": "I was looking for natural, skin-friendly products, and Retro was the perfect choice. The face moisturizer is light, non-shiny, and provides excellent protection all day long. It has become my secret elixir for self-confidence."
+            },
             "stars": 4,
             "profile_img": "https://cdn.salla.sa/form-builder/nU7PVxRYP2xnxlprdqAiUuCqdyQW800wGglaucJD.png",
             "name": "فيصل ناصر",
@@ -1448,6 +1555,10 @@
             "ar": {
               "name": "تركي الحربي",
               "text": "ليس مجرد منتج، إنها تجربة. من لحظة فتح العلبة حتى الاستخدام، تشعر أنك تحصل على قيمة مقابل ما تدفعه. الدعم الفني كان ردودهم سريعة وساعدوني في اختيار المنتج المثالي لشعري. 10/10"
+            },
+            "en": {
+              "name": "Turki Al-Harbi",
+              "text": "It's not just a product; it's an experience. From the moment you open the box until you use it, you feel you're getting value for your money. Customer support was quick to respond and helped me choose the ideal product for my hair. 10/10"
             },
             "stars": 5,
             "profile_img": "https://cdn.salla.sa/form-builder/tovI9bFepfsT49ydPrS3qNYTPgcEQduRg9h98BOw.png",
@@ -1463,56 +1574,14 @@
       }
     },
     {
-      "id": "b-6531b6235c32",
-      "path": "brutal_testimonials",
-      "fields": {
-        "key": "629fff08-7693-483d-a2df-bf90f991efcc",
-        "title": "آراء العملاء",
-        "limit": 5,
-        "hide_names": false,
-        "display_all_url": true,
-        "order_by": "newest"
-      }
-    },
-    {
-      "id": "b-f7891f3632fc",
-      "path": "custom-testimonials",
-      "fields": {
-        "key": "541cc423-90c7-4230-8a33-a0342cfde4ad",
-        "items": [
-          {
-            "name": "ندى الحسيني",
-            "avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_female.png",
-            "stars": 5,
-            "text": "وصلتني اليوم  وطلعت جميلة متحمسة أجربها ❤️"
-          },
-          {
-            "name": "خالد الأحمد",
-            "avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
-            "stars": 5,
-            "text": "اشتريت من هنا لعيالي وصراحة شئ لا يعلى عليه 👏"
-          },
-          {
-            "name": "خالد المسعودي",
-            "avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
-            "stars": 5,
-            "text": "رهيبين يفكون أزمة. 👌"
-          },
-          {
-            "name": "عبدالعزيز اليامي",
-            "avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
-            "stars": 5,
-            "text": "أحب هذا المتجر وتعاملهم الراقي مع العملاء ❤️"
-          }
-        ]
-      }
-    },
-    {
       "id": "b-3e5dc134b400",
       "path": "questions",
       "fields": {
         "ar": {
           "title": "نجواب على كل تساؤلاتك"
+        },
+        "en": {
+          "title": "Answers to all your questions"
         },
         "key": "d6a9fe9f-9fdf-46ac-8663-ceaca83e40af",
         "questions": [
@@ -1520,6 +1589,10 @@
             "ar": {
               "answer": "نقبل مجموعة متنوعة من طرق الدفع لتوفير الراحة لكم،Mada, Visa, Mastercard, و Apple Pay. كما يمكنك الدفع نقداً عند الاستلام داخل مدينة الرياض.",
               "question": "ما هي طرق الدفع المتاحة على موقعكم؟"
+            },
+            "en": {
+              "question": "What payment methods are available on your website?",
+              "answer": "We accept a variety of payment methods for your convenience: Mada, Visa, Mastercard, and Apple Pay. You can also pay cash on delivery within Riyadh."
             },
             "answer": "نقبل مجموعة متنوعة من طرق الدفع لتوفير الراحة لكم،Mada, Visa, Mastercard, و Apple Pay. كما يمكنك الدفع نقداً عند الاستلام داخل مدينة الرياض.",
             "question": "ما هي طرق الدفع المتاحة على موقعكم؟"
@@ -1529,6 +1602,10 @@
               "answer": "التكلفة: نقدم شحنًا مجانيًا لجميع الطلبات التي تزيد عن 200 ريال. للطلبات الأقل، تبلغ رسوم الشحن 25 ريالاً.\n\n    المدة: مدة التوصيل من 2 إلى 5 أيام عمل داخل المملكة العربية السعودية.",
               "question": "كم تبلغ تكلفة الشحن، وماهي مدة التوصيل؟"
             },
+            "en": {
+              "question": "How much is shipping, and how long does delivery take?",
+              "answer": "Cost: We offer free shipping on all orders over 200 SAR. For smaller orders, shipping fees are 25 SAR.\n\n    Duration: Delivery takes 2 to 5 business days within Saudi Arabia."
+            },
             "answer": "التكلفة: نقدم شحنًا مجانيًا لجميع الطلبات التي تزيد عن 200 ريال. للطلبات الأقل، تبلغ رسوم الشحن 25 ريالاً.\n\n    المدة: مدة التوصيل من 2 إلى 5 أيام عمل داخل المملكة العربية السعودية.",
             "question": "كم تبلغ تكلفة الشحن، وماهي مدة التوصيل؟"
           },
@@ -1536,6 +1613,10 @@
             "ar": {
               "answer": "نضمن رضاكم التام عن كل منتج. يمكنكم إرجاع أو استبدال أي منتج غير مفتوح خلال 14 يومًا من تاريخ الاستلام، شريطة أن يكون بحالته الأصلية ومع الفاتورة.",
               "question": "ما هي سياسة الإرجاع والاستبدال؟"
+            },
+            "en": {
+              "question": "What is your return and exchange policy?",
+              "answer": "We guarantee your complete satisfaction with every product. You can return or exchange any unopened product within 14 days of receipt, provided it is in its original condition and accompanied by the invoice."
             },
             "answer": "نضمن رضاكم التام عن كل منتج. يمكنكم إرجاع أو استبدال أي منتج غير مفتوح خلال 14 يومًا من تاريخ الاستلام، شريطة أن يكون بحالته الأصلية ومع الفاتورة.",
             "question": "ما هي سياسة الإرجاع والاستبدال؟"
@@ -1545,6 +1626,10 @@
               "answer": "يمكنك الاطلاع على الوصف التفصيلي لكل منتج والذي يتضمن مكوناته ونوع البشرة المناسبة له. إذا كنت لا تزال غير متأكد، فلا تتردد في التواصل معنا عبر الدعم الفني على الواتساب، وسيسعد فريقنا بمساعدتك في اختيار المنتج الأمثل.",
               "question": "كيف أتأكد من أن المنتج مناسب لنوع بشرتي؟"
             },
+            "en": {
+              "question": "How can I make sure the product suits my skin type?",
+              "answer": "You can check the detailed description of each product, which includes its ingredients and the skin type it suits. If you are still unsure, feel free to contact our support team on WhatsApp, and our team will be happy to help you choose the ideal product."
+            },
             "answer": "يمكنك الاطلاع على الوصف التفصيلي لكل منتج والذي يتضمن مكوناته ونوع البشرة المناسبة له. إذا كنت لا تزال غير متأكد، فلا تتردد في التواصل معنا عبر الدعم الفني على الواتساب، وسيسعد فريقنا بمساعدتك في اختيار المنتج الأمثل.",
             "question": "كيف أتأكد من أن المنتج مناسب لنوع بشرتي؟"
           },
@@ -1553,6 +1638,10 @@
               "answer": "نعم، هذا هو أساسنا. نحن نحرص على اختيار منتجات مصنوعة من مكونات طبيعية وفعالة، وخالية من المواد الضارة مثل البارابين والكبريتات، لضمان أفضل عناية ممكنة لبشرتك.",
               "question": "هل منتجاتكم مصنوعة من مكونات طبيعية وآمنة؟"
             },
+            "en": {
+              "question": "Are your products made from natural and safe ingredients?",
+              "answer": "Yes, that is our foundation. We carefully select products made from natural, effective ingredients, free from harmful substances such as parabens and sulfates, to ensure the best possible care for your skin."
+            },
             "answer": "نعم، هذا هو أساسنا. نحن نحرص على اختيار منتجات مصنوعة من مكونات طبيعية وفعالة، وخالية من المواد الضارة مثل البارابين والكبريتات، لضمان أفضل عناية ممكنة لبشرتك.",
             "question": "هل منتجاتكم مصنوعة من مكونات طبيعية وآمنة؟"
           },
@@ -1560,6 +1649,10 @@
             "ar": {
               "answer": "بعد تأكيد طلبك وتغليفه، سنرسل لك رسالة على بريدك الإلكتروني أو جوالك تحتوي على رقم الشحنة ورابط لتتبع شحنتك لحظة بلحظة حتى وصولها إلى باب منزلك.",
               "question": "كيف يمكنني تتبع طلبي؟"
+            },
+            "en": {
+              "question": "How can I track my order?",
+              "answer": "After your order is confirmed and packed, we will send a message to your email or mobile with the shipment number and a link to track your shipment step by step until it reaches your door."
             },
             "answer": "بعد تأكيد طلبك وتغليفه، سنرسل لك رسالة على بريدك الإلكتروني أو جوالك تحتوي على رقم الشحنة ورابط لتتبع شحنتك لحظة بلحظة حتى وصولها إلى باب منزلك.",
             "question": "كيف يمكنني تتبع طلبي؟"

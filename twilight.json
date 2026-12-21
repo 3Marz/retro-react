@@ -2442,7 +2442,7 @@
               "placeholder": "اسم العميل",
               "icon": "sicon-format-text-alt",
               "value": null,
-              "multilanguage": false,
+              "multilanguage": true,
               "required": false
             },
             {
@@ -3697,7 +3697,7 @@
           "placeholder": "العنوان هنا...",
           "icon": "sicon-format-text-alt",
           "value": null,
-          "multilanguage": false,
+          "multilanguage": true,
           "required": false,
           "minLength": 1,
           "maxLength": 100
