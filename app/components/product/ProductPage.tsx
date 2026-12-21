@@ -156,7 +156,7 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
         // `estimatedHeight="0"`: `RenderWhenVisible` hard-codes `min-height` on its
         // wrapper section and never clears it, so the default 400px leaves an empty
         // gap when the product has no reviews. Comments size themselves once present.
-        <RenderWhenVisible estimatedHeight="0px" className="s-block--full-bg">
+        <RenderWhenVisible estimatedHeight="0px" className="s-block">
           <SallaComments key={commentsKey} itemId={product.id} type={'product' as never} />
         </RenderWhenVisible>
       )}

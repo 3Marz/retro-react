@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { FormEvent } from 'react';
+import type { FormEvent, MouseEvent } from 'react';
 import { Modal } from '@salla.sa/twilight-theme-engine/modal';
 import { product as productApi } from '@salla.sa/twilight-theme-engine/api/product';
 import { getActiveCurrency } from '@salla.sa/twilight-theme-engine/api/client';
@@ -371,11 +371,31 @@ function notifyAvailabilityProps(product: Product) {
   };
 }
 
+/** True when the click came from the buy-now widget (`<salla-mini-checkout-widget>`,
+ *  a shadow-DOM element — hence `composedPath`, not `closest`). */
+const isQuickBuyClick = (e: { nativeEvent: Event }) =>
+  e.nativeEvent
+    .composedPath()
+    .some((node) => (node as HTMLElement).localName === 'salla-mini-checkout-widget');
+
+// Forms whose buy-now widget was just clicked. The widget lives inside the
+// quick-view form and its click must never add the product to the cart, so the
+// one submit that click can cause (in the same task) is dropped.
+const quickBuyPending = new WeakSet<HTMLFormElement>();
+
+const handleQuickBuyClick = (e: MouseEvent<HTMLFormElement>) => {
+  if (!isQuickBuyClick(e)) return;
+  const form = e.currentTarget;
+  quickBuyPending.add(form);
+  window.setTimeout(() => quickBuyPending.delete(form), 0);
+};
+
 /** Submits the quick-view form through the SDK, like the Twig `salla.form.onSubmit`
  *  and the product page: the form submit path is what carries the selected
  *  options, donation amount and quantity (the quick-add path sends only the id). */
 function handleQuickViewSubmit(event: FormEvent<HTMLFormElement>) {
   event.preventDefault();
+  if (quickBuyPending.delete(event.currentTarget)) return;
   const button = event.currentTarget
     .querySelector('.quick-view__add')
     ?.querySelector('salla-button') as
@@ -390,13 +410,21 @@ function handleQuickViewSubmit(event: FormEvent<HTMLFormElement>) {
 
 function QuickViewForm({ product }: { product: Product }) {
   const { t } = useTranslation();
-  const { theme } = useTwilight();
+  const { theme, store } = useTwilight();
   const notifyInCard = theme?.settings?.notify_when_available_in_card !== false;
   const options = product.options ?? [];
   const basePrice = product.base_currency_price;
+  const amount = basePrice
+    ? typeof basePrice === 'object'
+      ? basePrice.amount
+      : basePrice
+    : undefined;
   const installmentPrice = basePrice
     ? String(typeof basePrice === 'object' ? basePrice.amount : basePrice)
     : '';
+  // The storefront API doesn't send `can_quick_buy` for a product, so fall
+  // back to the store's quick-purchase setting, as on the product page.
+  const quickBuy = product.can_quick_buy ?? !!store?.settings?.buy_now;
 
   // `salla-product-options` reads its `options` prop only in its constructor (no
   // @Watch), and its fallback fetch uses `page.id` from that same moment. Seed
@@ -455,6 +483,7 @@ function QuickViewForm({ product }: { product: Product }) {
       className="quick-view__form product-form"
       encType="multipart/form-data"
       method="post"
+      onClickCapture={handleQuickBuyClick}
       onSubmit={handleQuickViewSubmit}
     >
       <input type="hidden" name="id" value={product.id} />
@@ -480,6 +509,9 @@ function QuickViewForm({ product }: { product: Product }) {
         productStatus={quickViewAddStatus(product, notifyInCard)}
         productType={product.type}
         type="submit"
+        amount={amount}
+        {...(quickBuy ? { quickBuy: true } : {})}
+        {...(product.is_require_shipping ? { requiredShipping: true } : {})}
         hasPreOrder={Boolean(product.has_preorder_campaign)}
         {...notifyAvailabilityProps(product)}
       >

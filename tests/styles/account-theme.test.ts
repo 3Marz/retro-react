@@ -124,19 +124,21 @@ describe('account page theme alignment', () => {
     expect(last['border-end-end-radius']).toBe('var(--s-radius, 0.375rem)');
   });
 
-  it('aligns the user menu dropdown list to theme colours with a base-200 border', async () => {
+  it('aligns the user menu dropdown and list to the theme colours with a base-200 border', async () => {
     const root = await compile('04-components/user-menu.scss');
 
+    // The dropdown wrapper is the visible panel; the theme puts the surface
+    // and border there (the SDK list itself only contributes padding).
     const menu = declarations(root, '.s-user-menu-wrapper .s-user-menu-dropdown');
     expect(menu['background-color']).toBe('var(--base-50)');
+    expect(menu['border-color']).toBe('var(--base-200)');
     expect(menu.color).toBe('var(--text-color)');
 
     const list = declarations(
       root,
       '.s-user-menu-wrapper .s-user-menu-dropdown .s-user-menu-dropdown-list'
     );
-    expect(list['background-color']).toBe('var(--base-50)');
-    expect(list['border-color']).toBe('var(--base-200)');
+    expect(list.color).toBe('var(--text-color)');
 
     const link = declarations(
       root,

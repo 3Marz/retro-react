@@ -346,7 +346,7 @@ function StickyProductBar({
   const soldOut = product.is_out_of_stock && product.status !== 'out-and-notify';
   return (
     <section
-      className={`w-full sticky-product-bar${stickyAddToCart ? ' bg-base-50 sm:bg-transparent shadow-sm z-10' : ''}${soldOut ? ' sticky-product-bar--sold-out' : ''}`}
+      className={`w-full sticky-product-bar${stickyAddToCart ? ' bg-base-50 sm:bg-transparent border border-base-200 sm:border-none shadow-sm z-10' : ''}${soldOut ? ' sticky-product-bar--sold-out' : ''}`}
     >
       {/* Master's quantity/price row: quantity on the start side, the final
           price on the end side, each under its label. */}

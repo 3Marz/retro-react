@@ -48,7 +48,7 @@
 }
 
 .mobile-bottom-bar__inner {
-  @apply flex w-full max-w-md items-center justify-between gap-1 bg-base-50;
+  @apply flex w-full max-w-md items-center justify-between gap-1 bg-base-50 border border-base-200;
   height: 52px;
   border-radius: 9999px;
   padding: 0 8px;
