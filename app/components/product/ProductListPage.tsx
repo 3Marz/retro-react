@@ -530,7 +530,7 @@ export function ProductListPage({
   return (
     <div
       key={listKey}
-      className="container px-2.5 mb-10"
+      className="s-products-list-page container px-2.5 mb-10"
       data-source={isReorder ? 'reorder' : undefined}
     >
       {theme?.settings?.product_index_show_breadcrumbs !== false && <Breadcrumb page={page} />}

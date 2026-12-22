@@ -36,7 +36,9 @@
     "show_tags": true,
     "slider_background_size": "contain",
     "imageZoom": false,
-    "header_show_topnav": true
+    "header_show_topnav": true,
+    "show_product_card_rating": true,
+    "product_card_rating_min_stars": 4
   },
   "layout": [
     {

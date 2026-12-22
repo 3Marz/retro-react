@@ -4,6 +4,13 @@ import { render, waitFor, cleanup } from '@testing-library/react';
 import { ProductCard } from '../../../app/components/product/ProductCard';
 import { PRODUCT_IMAGE_PLACEHOLDER } from '../../../app/lib/productImage';
 import { QUICK_VIEW_EVENT, type QuickViewDetail } from '../../../app/lib/quickView';
+import manifest from '../../../twilight.json';
+
+const theme = vi.hoisted(() => ({ settings: {} as Record<string, unknown> }));
+
+vi.mock('@salla.sa/twilight-theme-engine/providers', () => ({
+  useTwilight: () => ({ theme }),
+}));
 
 // Mirrors the engine's markup: a card root, the image-corner wishlist, and the
 // footer (add-to-cart + its own wishlist on horizontal/full-image cards).
@@ -12,7 +19,12 @@ vi.mock('@salla.sa/twilight-theme-engine/product', () => ({
     product,
     layout = 'vertical',
   }: {
-    product: { id: number | string; name: string; image?: { url?: string } };
+    product: {
+      id: number | string;
+      name: string;
+      image?: { url?: string };
+      rating?: { stars?: number; count?: number };
+    };
     layout?: string;
   }) => (
     <div
@@ -26,6 +38,11 @@ vi.mock('@salla.sa/twilight-theme-engine/product', () => ({
       <div className="s-product-card-content-main">
         <h3>{product.name}</h3>
       </div>
+      {!!product.rating?.stars && (
+        <div className="s-product-card-rating" data-testid="engine-rating">
+          engine rating
+        </div>
+      )}
       <div className="s-product-card-content-footer" data-testid="footer">
         <salla-add-product-button fill="outline" />
         <button type="button" className="s-product-card-wishlist-btn" aria-label="engine footer wishlist" />
@@ -61,6 +78,7 @@ const product = { id: 42, name: 'Test product' } as never;
 
 beforeEach(() => {
   cleanup();
+  theme.settings = {};
 });
 
 describe('ProductCard', () => {
@@ -187,5 +205,75 @@ describe('ProductCard', () => {
     await waitFor(() =>
       expect(getByTestId('footer').querySelector('[aria-label="Quick view"]')).toBeTruthy()
     );
+  });
+});
+
+describe('ProductCard rating settings', () => {
+  const rated = (stars: number, count = 8) =>
+    ({ id: 77, name: 'Rated', rating: { stars, count } }) as never;
+
+  it('declares the show-rating switch and the conditional minimum-stars option', () => {
+    const show = manifest.settings.find((item) => item.id === 'show_product_card_rating') as {
+      type: string;
+      value: boolean;
+      groups: string[];
+    };
+    expect(show.type).toBe('boolean');
+    expect(show.value).toBe(true);
+    expect(show.groups).toContain('general');
+
+    const minimum = manifest.settings.find(
+      (item) => item.id === 'product_card_rating_min_stars'
+    ) as {
+      type: string;
+      format: string;
+      value: number;
+      minimum: number;
+      maximum: number;
+      conditions: { id: string; operation: string; value: boolean }[];
+    };
+    expect(minimum.type).toBe('number');
+    expect(minimum.format).toBe('integer');
+    expect(minimum.value).toBe(1);
+    expect(minimum.minimum).toBe(1);
+    expect(minimum.maximum).toBe(5);
+    expect(minimum.conditions).toEqual([
+      { id: 'show_product_card_rating', operation: '=', value: true },
+    ]);
+  });
+
+  it('shows the full star row by default and hides the engine compact row', async () => {
+    const { getByTestId } = render(<ProductCard product={rated(4)} />);
+    const card = getByTestId('engine-card');
+
+    await waitFor(() => expect(card.querySelector('.product-card-rating')).toBeTruthy());
+    expect(getByTestId('engine-rating').style.display).toBe('none');
+    expect(card.querySelector('salla-rating-stars')?.getAttribute('value')).toBe('4');
+  });
+
+  it('hides both star rows when the merchant turns ratings off', async () => {
+    theme.settings = { show_product_card_rating: false };
+    const { getByTestId } = render(<ProductCard product={rated(5)} />);
+    const card = getByTestId('engine-card');
+
+    await waitFor(() => expect(getByTestId('engine-rating').style.display).toBe('none'));
+    expect(card.querySelector('.product-card-rating')).toBeNull();
+  });
+
+  it('hides ratings below the minimum number of stars', async () => {
+    theme.settings = {
+      show_product_card_rating: true,
+      product_card_rating_min_stars: [{ value: '4' }],
+    };
+    const { getByTestId, unmount } = render(<ProductCard product={rated(3.5)} />);
+    const hiddenCard = getByTestId('engine-card');
+
+    await waitFor(() => expect(getByTestId('engine-rating').style.display).toBe('none'));
+    expect(hiddenCard.querySelector('.product-card-rating')).toBeNull();
+    unmount();
+
+    const { getByTestId: getShown } = render(<ProductCard product={rated(4)} />);
+    await waitFor(() => expect(getShown('engine-card').querySelector('.product-card-rating')).toBeTruthy());
+    expect(getShown('engine-rating').style.display).toBe('none');
   });
 });

@@ -176,6 +176,14 @@ body salla-filters {
   }
 }
 
+/* Product listing cards: a compact 12px add-to-cart label on desktop. Phones
+   keep the tighter 11px size from `product.scss`. */
+@media (min-width: 768px) {
+  .s-products-list-page .s-product-card .s-product-card-content-footer .s-button-btn {
+    font-size: 0.75rem;
+  }
+}
+
 /*
   Filter-less lists (offers, etc.) — no sidebar, so the grid takes the full
   row: 5 columns on desktop. Tablet/mobile fall through to the base grid

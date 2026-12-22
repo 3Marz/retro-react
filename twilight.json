@@ -502,6 +502,46 @@
       ]
     },
     {
+      "id": "show_product_card_rating",
+      "type": "boolean",
+      "format": "switch",
+      "label": "إظهار تقييم النجوم في بطاقة المنتج",
+      "description": "عند التفعيل يظهر تقييم المنتج بالنجوم أسفل اسمه في بطاقة المنتج.",
+      "labelHTML": null,
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": true,
+      "required": false,
+      "groups": [
+        "general"
+      ]
+    },
+    {
+      "id": "product_card_rating_min_stars",
+      "type": "number",
+      "format": "integer",
+      "inputType": "number",
+      "label": "أقل عدد نجوم لإظهار التقييم في بطاقة المنتج",
+      "description": "لن يظهر تقييم المنتج إذا كان متوسط تقييمه أقل من هذا العدد من النجوم.",
+      "labelHTML": "من 1 إلى 5",
+      "placeholder": "عدد النجوم",
+      "icon": "sicon-star2",
+      "value": 1,
+      "required": false,
+      "minimum": 1,
+      "maximum": 5,
+      "conditions": [
+        {
+          "id": "show_product_card_rating",
+          "operation": "=",
+          "value": true
+        }
+      ],
+      "groups": [
+        "general"
+      ]
+    },
+    {
       "id": "sub_loading_image",
       "type": "string",
       "format": "image",

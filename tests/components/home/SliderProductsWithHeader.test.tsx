@@ -21,6 +21,10 @@ vi.mock('@salla.sa/twilight-theme-engine/product', () => ({
   ),
 }));
 
+vi.mock('@salla.sa/twilight-theme-engine/providers', () => ({
+  useTwilight: () => ({ theme: { settings: {} } }),
+}));
+
 vi.mock('@salla.sa/twilight-components-react', () => ({
   ProductsSliderSkeleton: () => <div data-testid="products-slider-skeleton" />,
   SallaProductsSlider: ({

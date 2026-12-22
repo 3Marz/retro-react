@@ -2,11 +2,13 @@ import { useEffect, useMemo, useRef, useState, type ComponentProps } from 'react
 import { createPortal } from 'react-dom';
 import { ProductCard as EngineProductCard } from '@salla.sa/twilight-theme-engine/product';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
+import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { SallaButton } from '@salla.sa/twilight-components-react/button';
 import { SallaRatingStars } from '@salla.sa/twilight-components-react/rating-stars';
 import { openQuickView } from '../../lib/quickView';
 import { registerNativeBookingHook } from '../../lib/nativeBooking';
 import { withImageFallback } from '../../lib/productImage';
+import { shouldShowProductCardRating } from '../../lib/productCardRating';
 
 type ProductCardProps = ComponentProps<typeof EngineProductCard>;
 
@@ -26,7 +28,8 @@ type ProductCardProps = ComponentProps<typeof EngineProductCard>;
  *    isn't clipped by the image's rounded corners. The engine only renders an
  *    out-of-stock badge for `withQuantity` cards, which this theme does not use.
  *  - portals a full star row below the title, replacing the engine's compact
- *    star + number next to the price.
+ *    star + number next to the price. The theme's `show_product_card_rating`
+ *    and `product_card_rating_min_stars` settings control whether it appears.
  * A product with no photo shows the theme's placeholder, as the Twig card does
  * (the engine `Image` renders nothing without a `src`).
  * Inside the Salla app, a booking product's "Book now" fires `mobile::booking.open`
@@ -35,6 +38,7 @@ type ProductCardProps = ComponentProps<typeof EngineProductCard>;
  */
 export function ProductCard(props: ProductCardProps) {
   const { t } = useTranslation();
+  const { theme } = useTwilight();
   const ref = useRef<HTMLDivElement>(null);
   const [footerEl, setFooterEl] = useState<HTMLElement | null>(null);
   const [cardEl, setCardEl] = useState<HTMLElement | null>(null);
@@ -48,6 +52,10 @@ export function ProductCard(props: ProductCardProps) {
   );
   const ratingStars = Number(product.rating?.stars) || 0;
   const ratingCount = Number(product.rating?.count) || 0;
+  const showCardRating = shouldShowProductCardRating(
+    ratingStars,
+    theme?.settings as Record<string, unknown> | undefined
+  );
   // Same precedence as the engine badge; rendered on the card shell instead of
   // inside the image (see `sync`), so it is not clipped by the image tile.
   const preorder = product.preorder as { label?: unknown } | undefined;
@@ -80,7 +88,8 @@ export function ProductCard(props: ProductCardProps) {
       });
 
       // The full star row below the title replaces the engine's compact
-      // "star icon + number" row next to the price.
+      // "star icon + number" row next to the price. Hide the engine row even
+      // when the theme setting turns the rating off, so no rating leaks through.
       if (ratingStars > 0) {
         const engineRating = card.querySelector<HTMLElement>('.s-product-card-rating');
         if (engineRating) engineRating.style.display = 'none';
@@ -100,7 +109,7 @@ export function ProductCard(props: ProductCardProps) {
     const observer = new MutationObserver(sync);
     observer.observe(root, { childList: true, subtree: true });
     return () => observer.disconnect();
-  }, [ratingStars, props.layout]);
+  }, [ratingStars, showCardRating, props.layout]);
 
   return (
     <div
@@ -111,7 +120,7 @@ export function ProductCard(props: ProductCardProps) {
     >
       <EngineProductCard {...props} product={product} />
       {mainEl &&
-        ratingStars > 0 &&
+        showCardRating &&
         createPortal(
           <div className="product-card-rating">
             <SallaRatingStars

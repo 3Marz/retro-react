@@ -15,3 +15,14 @@ export function settingBoolean(value: unknown): boolean {
   const raw = (first as { value?: unknown } | undefined)?.value ?? first;
   return raw === true || raw === 'true' || raw === 1 || raw === '1';
 }
+
+export function settingNumber(value: unknown): number | undefined {
+  const first = Array.isArray(value) ? value[0] : value;
+  const raw =
+    typeof first === 'number' || typeof first === 'string'
+      ? first
+      : (first as { value?: unknown } | undefined)?.value;
+  const number =
+    typeof raw === 'number' ? raw : typeof raw === 'string' && raw.trim() ? Number(raw) : NaN;
+  return Number.isFinite(number) ? number : undefined;
+}
