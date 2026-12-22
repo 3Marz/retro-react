@@ -32,6 +32,12 @@
       "label": "خيارات الثيم العامة"
     },
     {
+      "id": "product-page",
+      "icon": "sicon-clothes-hanger",
+      "type": "page",
+      "label": "خيارات صفحة المنتج"
+    },
+    {
       "id": "header",
       "icon": "sicon-add_row_before",
       "type": "header",
@@ -42,15 +48,159 @@
       "icon": "sicon-add_row_after",
       "type": "footer",
       "label": "Footer"
-    },
-    {
-      "id": "product-page",
-      "icon": "sicon-clothes-hanger",
-      "type": "page",
-      "label": "خيارات صفحة المنتج"
     }
   ],
   "settings": [
+    {
+      "id": "begin_title",
+      "type": "static",
+      "format": "description",
+      "label": null,
+      "value": "<div style='background: #0e1f56;padding: 10px;text-align: center;color: #fff;border-radius: 99px;'><h3>تخصيص ريترو</h3></div>",
+      "variant": "h1",
+      "icon": "sicon-format-size",
+      "groups": [
+        "general"
+      ]
+    },
+    {
+      "id": "bg_color",
+      "type": "string",
+      "format": "color",
+      "inputType": "color",
+      "label": "لون الخلفية",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-format-fill",
+      "value": "#e6e6e6",
+      "required": false,
+      "groups": [
+        "general"
+      ]
+    },
+    {
+      "id": "text_color",
+      "type": "string",
+      "format": "color",
+      "inputType": "color",
+      "label": "لون الخط",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-format-fill",
+      "value": "#000000",
+      "required": false,
+      "groups": [
+        "general"
+      ]
+    },
+    {
+      "id": "card_border_color",
+      "type": "string",
+      "format": "color",
+      "inputType": "color",
+      "label": "لون حواف بطاقة المنتج",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-format-fill",
+      "value": "#000000",
+      "required": false,
+      "groups": [
+        "general"
+      ]
+    },
+    {
+      "id": "squar_photo_bg_image_size",
+      "type": "items",
+      "format": "dropdown-list",
+      "label": "طريقة عرض الصور في قسم قائمة عناصر",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-list",
+      "selected": [
+        {
+          "label": "تغطية الصورة كامل المساحة مع المحافظة على أبعاد الصورة (Cover)",
+          "value": "cover",
+          "key": "e9c8ea8f-c5c6-234e-935-3bce269afde4"
+        }
+      ],
+      "options": [
+        {
+          "label": "تغطية الصورة كامل المساحة مع المحافظة على أبعاد الصورة (Cover)",
+          "value": "cover",
+          "key": "e9c8ea8f-c5c6-234e-935-3bce269afde4"
+        },
+        {
+          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
+          "value": "contain",
+          "key": "f4adec13-6e4c-654b-b978-b2807935ced9"
+        }
+      ],
+      "source": "Manual",
+      "required": true,
+      "groups": [
+        "general"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "وضع عمودي للمنتجات في مربع المنتجات الثابتة في الصفحة الرئيسية",
+      "description": null,
+      "id": "vertical_fixed_products",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false,
+      "groups": [
+        "general"
+      ]
+    },
+    {
+      "type": "boolean",
+      "id": "is_more_button_enabled",
+      "label": "عرض (زر الكل) في الصفحة الرئيسية",
+      "format": "switch",
+      "groups": [
+        "general"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "تفعيل إشعار الإضافة للسلة المحسن",
+      "description": null,
+      "id": "enable_add_product_toast",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "groups": [
+        "general"
+      ]
+    },
+    {
+      "id": "sub_loading_image",
+      "type": "string",
+      "format": "image",
+      "label": "صورة شاشة التحميل البديلة",
+      "description": "الصورة المستخدمة لشاشة تحميل المتجر والتنقل بين الصفحات, اذا لم يتم تحديد اي صورة سيتم استخدام شعار المتجر.",
+      "labelHTML": null,
+      "placeholder": "e.g. https://hostname.com/image.png",
+      "icon": "sicon-image",
+      "value": null,
+      "required": false,
+      "groups": [
+        "general"
+      ]
+    },
+    {
+      "type": "static",
+      "id": "static-line1",
+      "format": "line",
+      "groups": [
+        "general"
+      ]
+    },
     {
       "id": "product_card_layout",
       "type": "items",
@@ -126,352 +276,6 @@
       ]
     },
     {
-      "type": "static",
-      "id": "static-line0",
-      "format": "line",
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "type": "static",
-      "format": "title",
-      "id": "static-label2",
-      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> خيارات رأس الصفحة</h6></div>",
-      "variant": "h6",
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "id": "header_layout",
-      "type": "items",
-      "format": "dropdown-list",
-      "icon": "sicon-layout-01",
-      "label": "تخطيط رأس الصفحة",
-      "description": "الافتراضي: شريط علوي (روابط + اللغة والعملة والفروع) وقائمة رئيسية أفقية. المبسّط: لوجو في المنتصف وزر قائمة منسدلة.",
-      "source": "Manual",
-      "required": true,
-      "selected": [
-        {
-          "label": "الافتراضي (Default)",
-          "value": "default",
-          "key": "header-layout-default"
-        }
-      ],
-      "options": [
-        {
-          "label": "المبسّط (Lite)",
-          "value": "lite",
-          "key": "header-layout-lite"
-        },
-        {
-          "label": "الافتراضي (Default)",
-          "value": "default",
-          "key": "header-layout-default"
-        }
-      ],
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "إظهار الشريط العلوي",
-      "description": "الشريط العلوي الذي يعرض روابط الصفحات الهامة واللغة والعملة والفروع، أعلى رأس الصفحة (في التخطيط الافتراضي فقط).",
-      "id": "header_show_topnav",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": true,
-      "conditions": [
-        {
-          "id": "header_layout",
-          "operation": "=",
-          "value": "default"
-        }
-      ],
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "عرض القائمة الرئيسية في سطر واحد مع قائمة «المزيد»",
-      "description": "الروابط التي لا تتسع في السطر تنتقل إلى قائمة منسدلة باسم «المزيد» في آخر القائمة. عند الإيقاف تمتد القائمة على أكثر من سطر.",
-      "id": "enable_more_menu",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": true,
-      "conditions": [
-        {
-          "id": "header_layout",
-          "operation": "=",
-          "value": "default"
-        }
-      ],
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "عرض معلومات المتجر أسفل الشريط الرئيسي",
-      "description": "اسم المتجر ووصفه وروابط التواصل الاجتماعي وبيانات التواصل أسفل اللوجو (في رأس الصفحة المبسّط فقط)",
-      "id": "header_show_store_info",
-      "format": "switch",
-      "required": false,
-      "value": false,
-      "selected": false,
-      "conditions": [
-        {
-          "id": "header_layout",
-          "operation": "=",
-          "value": "lite"
-        }
-      ],
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "عرض معلومات المتجر في الصفحة الرئيسية فقط",
-      "description": "عند إلغاء التفعيل تظهر معلومات المتجر في جميع الصفحات",
-      "id": "header_store_info_home_only",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": true,
-      "conditions": [
-        {
-          "id": "header_layout",
-          "operation": "=",
-          "value": "lite"
-        },
-        {
-          "id": "header_show_store_info",
-          "operation": "=",
-          "value": true
-        }
-      ],
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "id": "header_bg_color",
-      "type": "string",
-      "format": "color",
-      "inputType": "color",
-      "label": "لون رأس الصفحة",
-      "description": null,
-      "labelHTML": null,
-      "icon": "sicon-format-fill",
-      "value": "#000000",
-      "required": false,
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "id": "sub_logo_header",
-      "type": "string",
-      "format": "image",
-      "label": "الشعار البديل لرأس الصفحة",
-      "description": "شعار متجر بديل لأعلى الصفحة يستخدم إذا كان الشعار الاساسي غير متناسق مع الخلفية",
-      "labelHTML": null,
-      "placeholder": "e.g. https://hostname.com/image.png",
-      "icon": "sicon-image",
-      "value": null,
-      "required": false,
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "الوضع الداكن للرأس",
-      "description": "فعل هذا الخيار اذا كان 'لون رأس الصفحة' لون داكن لجعل لون الخط متناسق مع الخلفية",
-      "id": "header_is_dark",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": false,
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "id": "header_is_sticky",
-      "label": "تثبت القائمة الرئيسية أعلى الصفحة عند التمرير لأسفل",
-      "description": "يُنصح بالغاء تفعيلها في حالة وجود عناصر كثيرة في القائمة المنسدلة",
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "format": "switch",
-      "required": false,
-      "value": false,
-      "selected": false,
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "شريط علوي داكن",
-      "description": null,
-      "id": "topnav_is_dark",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": false,
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "عرض روابط الصفحات الهامة في الشريط العلوي",
-      "description": "مثل صفحة الهبوط ، المدونة ،الصفحات التعريفية",
-      "id": "important_links",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": true,
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "type": "static",
-      "id": "static-line1",
-      "format": "line",
-      "groups": [
-        "general"
-      ]
-    },
-    {
-      "id": "squar_photo_bg_image_size",
-      "type": "items",
-      "format": "dropdown-list",
-      "label": "طريقة عرض الصور في قسم قائمة عناصر",
-      "description": null,
-      "labelHTML": null,
-      "icon": "sicon-list",
-      "selected": [
-        {
-          "label": "تغطية الصورة كامل المساحة مع المحافظة على أبعاد الصورة (Cover)",
-          "value": "cover",
-          "key": "e9c8ea8f-c5c6-234e-935-3bce269afde4"
-        }
-      ],
-      "options": [
-        {
-          "label": "تغطية الصورة كامل المساحة مع المحافظة على أبعاد الصورة (Cover)",
-          "value": "cover",
-          "key": "e9c8ea8f-c5c6-234e-935-3bce269afde4"
-        },
-        {
-          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
-          "value": "contain",
-          "key": "f4adec13-6e4c-654b-b978-b2807935ced9"
-        }
-      ],
-      "source": "Manual",
-      "required": true,
-      "groups": [
-        "general"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "وضع عمودي للمنتجات في مربع المنتجات الثابتة في الصفحة الرئيسية",
-      "description": null,
-      "id": "vertical_fixed_products",
-      "format": "switch",
-      "required": false,
-      "value": false,
-      "selected": false,
-      "groups": [
-        "general"
-      ]
-    },
-    {
-      "type": "boolean",
-      "id": "is_more_button_enabled",
-      "label": "عرض (زر الكل) في الصفحة الرئيسية",
-      "format": "switch",
-      "groups": [
-        "general"
-      ]
-    },
-    {
-      "id": "begin_title",
-      "type": "static",
-      "format": "description",
-      "label": null,
-      "value": "<div style='background: #0e1f56;padding: 10px;text-align: center;color: #fff;border-radius: 99px;'><h3>تخصيص ريترو</h3></div>",
-      "variant": "h1",
-      "icon": "sicon-format-size",
-      "groups": [
-        "general"
-      ]
-    },
-    {
-      "id": "bg_color",
-      "type": "string",
-      "format": "color",
-      "inputType": "color",
-      "label": "لون الخلفية",
-      "description": null,
-      "labelHTML": null,
-      "icon": "sicon-format-fill",
-      "value": "#e6e6e6",
-      "required": false,
-      "groups": [
-        "general"
-      ]
-    },
-    {
-      "id": "text_color",
-      "type": "string",
-      "format": "color",
-      "inputType": "color",
-      "label": "لون الخط",
-      "description": null,
-      "labelHTML": null,
-      "icon": "sicon-format-fill",
-      "value": "#000000",
-      "required": false,
-      "groups": [
-        "general"
-      ]
-    },
-    {
-      "id": "card_border_color",
-      "type": "string",
-      "format": "color",
-      "inputType": "color",
-      "label": "لون حواف بطاقة المنتج",
-      "description": null,
-      "labelHTML": null,
-      "icon": "sicon-format-fill",
-      "value": "#000000",
-      "required": false,
-      "groups": [
-        "general"
-      ]
-    },
-    {
       "id": "hide_add_to_cart_button",
       "type": "boolean",
       "format": "switch",
@@ -482,6 +286,20 @@
       "value": false,
       "selected": false,
       "required": false,
+      "groups": [
+        "general"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "إظهار زر \"أعلمني عند التوفر\" في بطاقة المنتج",
+      "description": "يظهر زر إشعار التوفر في بطاقات المنتجات التي نفذت كميتها",
+      "id": "notify_when_available_in_card",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
       "groups": [
         "general"
       ]
@@ -542,113 +360,6 @@
       ]
     },
     {
-      "id": "sub_loading_image",
-      "type": "string",
-      "format": "image",
-      "label": "صورة شاشة التحميل البديلة",
-      "description": "الصورة المستخدمة لشاشة تحميل المتجر والتنقل بين الصفحات, اذا لم يتم تحديد اي صورة سيتم استخدام شعار المتجر.",
-      "labelHTML": null,
-      "placeholder": "e.g. https://hostname.com/image.png",
-      "icon": "sicon-image",
-      "value": null,
-      "required": false,
-      "groups": [
-        "general"
-      ]
-    },
-    {
-      "type": "static",
-      "id": "static-line3",
-      "format": "line",
-      "groups": [
-        "footer"
-      ]
-    },
-    {
-      "type": "static",
-      "format": "title",
-      "id": "static-label4",
-      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> خيارات أسفل الصفحة</h6></div>",
-      "variant": "h6",
-      "groups": [
-        "footer"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "الوضع الداكن",
-      "description": null,
-      "id": "footer_is_dark",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": false,
-      "groups": [
-        "footer"
-      ]
-    },
-    {
-      "id": "sub_logo_footer",
-      "type": "string",
-      "format": "image",
-      "label": "الشعار البديل لأسفل الصفحة",
-      "description": "شعار متجر بديل ﻷسفل الصفحة يستخدم إذا كان الشعار الاساسي غير متناسق مع الخلفية",
-      "labelHTML": null,
-      "placeholder": "e.g. https://hostname.com/image.png",
-      "icon": "sicon-image",
-      "value": null,
-      "required": false,
-      "groups": [
-        "footer"
-      ]
-    },
-    {
-      "id": "lang_button_bottom",
-      "type": "boolean",
-      "format": "switch",
-      "label": "جعل زر اللغة و العملة اسفل الصفحة",
-      "description": null,
-      "labelHTML": null,
-      "icon": "sicon-toggle-off",
-      "value": true,
-      "selected": true,
-      "required": false,
-      "groups": [
-        "footer"
-      ]
-    },
-    {
-      "id": "show_store_name_footer",
-      "type": "boolean",
-      "format": "switch",
-      "label": "إظهار اسم المتجر بجانب الشعار",
-      "description": null,
-      "labelHTML": null,
-      "icon": "sicon-toggle-off",
-      "value": true,
-      "selected": false,
-      "required": false,
-      "groups": [
-        "footer"
-      ]
-    },
-    {
-      "id": "disable_salla_menu",
-      "type": "boolean",
-      "format": "switch",
-      "label": "إخفاء قائمة الروابط المهمة",
-      "description": null,
-      "labelHTML": null,
-      "icon": "sicon-toggle-off",
-      "value": false,
-      "selected": false,
-      "required": false,
-      "groups": [
-        "footer"
-      ]
-    },
-    {
       "type": "static",
       "id": "static-line5",
       "format": "line",
@@ -692,34 +403,6 @@
       "selected": true,
       "groups": [
         "product-page"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "تفعيل إشعار الإضافة للسلة المحسن",
-      "description": null,
-      "id": "enable_add_product_toast",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": true,
-      "groups": [
-        "general"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "إظهار زر \"أعلمني عند التوفر\" في بطاقة المنتج",
-      "description": "يظهر زر إشعار التوفر في بطاقات المنتجات التي نفذت كميتها",
-      "id": "notify_when_available_in_card",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": true,
-      "groups": [
-        "general"
       ]
     },
     {
@@ -809,6 +492,323 @@
       "selected": false,
       "groups": [
         "product-page"
+      ]
+    },
+    {
+      "type": "static",
+      "id": "static-line0",
+      "format": "line",
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label2",
+      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> خيارات رأس الصفحة</h6></div>",
+      "variant": "h6",
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_layout",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "label": "تخطيط رأس الصفحة",
+      "description": "الافتراضي: شريط علوي (روابط + اللغة والعملة والفروع) وقائمة رئيسية أفقية. المبسّط: لوجو في المنتصف وزر قائمة منسدلة.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "الافتراضي (Default)",
+          "value": "default",
+          "key": "header-layout-default"
+        }
+      ],
+      "options": [
+        {
+          "label": "المبسّط (Lite)",
+          "value": "lite",
+          "key": "header-layout-lite"
+        },
+        {
+          "label": "الافتراضي (Default)",
+          "value": "default",
+          "key": "header-layout-default"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_bg_color",
+      "type": "string",
+      "format": "color",
+      "inputType": "color",
+      "label": "لون رأس الصفحة",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-format-fill",
+      "value": "#000000",
+      "required": false,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "sub_logo_header",
+      "type": "string",
+      "format": "image",
+      "label": "الشعار البديل لرأس الصفحة",
+      "description": "شعار متجر بديل لأعلى الصفحة يستخدم إذا كان الشعار الاساسي غير متناسق مع الخلفية",
+      "labelHTML": null,
+      "placeholder": "e.g. https://hostname.com/image.png",
+      "icon": "sicon-image",
+      "value": null,
+      "required": false,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "الوضع الداكن للرأس",
+      "description": "فعل هذا الخيار اذا كان 'لون رأس الصفحة' لون داكن لجعل لون الخط متناسق مع الخلفية",
+      "id": "header_is_dark",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": false,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_is_sticky",
+      "label": "تثبت القائمة الرئيسية أعلى الصفحة عند التمرير لأسفل",
+      "description": "يُنصح بالغاء تفعيلها في حالة وجود عناصر كثيرة في القائمة المنسدلة",
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "إظهار الشريط العلوي",
+      "description": "الشريط العلوي الذي يعرض روابط الصفحات الهامة واللغة والعملة والفروع، أعلى رأس الصفحة (في التخطيط الافتراضي فقط).",
+      "id": "header_show_topnav",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "conditions": [
+        {
+          "id": "header_layout",
+          "operation": "=",
+          "value": "default"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "شريط علوي داكن",
+      "description": null,
+      "id": "topnav_is_dark",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": false,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "عرض روابط الصفحات الهامة في الشريط العلوي",
+      "description": "مثل صفحة الهبوط ، المدونة ،الصفحات التعريفية",
+      "id": "important_links",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "عرض القائمة الرئيسية في سطر واحد مع قائمة «المزيد»",
+      "description": "الروابط التي لا تتسع في السطر تنتقل إلى قائمة منسدلة باسم «المزيد» في آخر القائمة. عند الإيقاف تمتد القائمة على أكثر من سطر.",
+      "id": "enable_more_menu",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "conditions": [
+        {
+          "id": "header_layout",
+          "operation": "=",
+          "value": "default"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "عرض معلومات المتجر أسفل الشريط الرئيسي",
+      "description": "اسم المتجر ووصفه وروابط التواصل الاجتماعي وبيانات التواصل أسفل اللوجو (في رأس الصفحة المبسّط فقط)",
+      "id": "header_show_store_info",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false,
+      "conditions": [
+        {
+          "id": "header_layout",
+          "operation": "=",
+          "value": "lite"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "عرض معلومات المتجر في الصفحة الرئيسية فقط",
+      "description": "عند إلغاء التفعيل تظهر معلومات المتجر في جميع الصفحات",
+      "id": "header_store_info_home_only",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "conditions": [
+        {
+          "id": "header_layout",
+          "operation": "=",
+          "value": "lite"
+        },
+        {
+          "id": "header_show_store_info",
+          "operation": "=",
+          "value": true
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "static",
+      "id": "static-line3",
+      "format": "line",
+      "groups": [
+        "footer"
+      ]
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label4",
+      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> خيارات أسفل الصفحة</h6></div>",
+      "variant": "h6",
+      "groups": [
+        "footer"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "الوضع الداكن",
+      "description": null,
+      "id": "footer_is_dark",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": false,
+      "groups": [
+        "footer"
+      ]
+    },
+    {
+      "id": "sub_logo_footer",
+      "type": "string",
+      "format": "image",
+      "label": "الشعار البديل لأسفل الصفحة",
+      "description": "شعار متجر بديل ﻷسفل الصفحة يستخدم إذا كان الشعار الاساسي غير متناسق مع الخلفية",
+      "labelHTML": null,
+      "placeholder": "e.g. https://hostname.com/image.png",
+      "icon": "sicon-image",
+      "value": null,
+      "required": false,
+      "groups": [
+        "footer"
+      ]
+    },
+    {
+      "id": "show_store_name_footer",
+      "type": "boolean",
+      "format": "switch",
+      "label": "إظهار اسم المتجر بجانب الشعار",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": false,
+      "required": false,
+      "groups": [
+        "footer"
+      ]
+    },
+    {
+      "id": "disable_salla_menu",
+      "type": "boolean",
+      "format": "switch",
+      "label": "إخفاء قائمة الروابط المهمة",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-toggle-off",
+      "value": false,
+      "selected": false,
+      "required": false,
+      "groups": [
+        "footer"
+      ]
+    },
+    {
+      "id": "lang_button_bottom",
+      "type": "boolean",
+      "format": "switch",
+      "label": "جعل زر اللغة و العملة اسفل الصفحة",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": true,
+      "required": false,
+      "groups": [
+        "footer"
       ]
     }
   ],

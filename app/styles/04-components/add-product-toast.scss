@@ -1,5 +1,5 @@
 .s-add-product-toast {
-  @apply fixed z-[9999] flex flex-col gap-4 bg-base-50 shadow-default overflow-hidden w-screen p-5;
+  @apply fixed z-[9999] flex flex-col gap-4 bg-base-50 shadow-default overflow-hidden w-screen p-5 border border-base-200;
   top: 0;
   left: 0;
   right: 0;
@@ -38,11 +38,11 @@
   }
 
   &__progress {
-    @apply h-2 w-full bg-base-100;
+    @apply h-2 w-full bg-base-100 rounded-full;
   }
 
   &__progress-bar {
-    @apply h-full bg-green-500;
+    @apply h-full bg-green-500 rounded-full;
     transition: width 50ms linear;
   }
 
@@ -155,7 +155,7 @@
   }
 
   &__button {
-    @apply flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-none text-sm font-medium transition-colors;
+    @apply flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-sm font-medium transition-colors;
 
     svg {
       @apply inline-flex flex-shrink-0;

@@ -1,8 +1,8 @@
 {
   "enabled": true,
   "settings": {
-    "product_card_layout": "vertical",
-    "product_card_img_ratio": "portrait",
+    "product_card_layout": "horizontal",
+    "product_card_img_ratio": "square",
     "header_layout": "default",
     "enable_more_menu": true,
     "header_show_store_info": false,
