@@ -145,7 +145,7 @@
 
   /* --- language / currency trigger -------------------------------------- */
   &__localization {
-    @apply inline-flex items-center gap-1.5 rounded-md border border-base-200 px-3.5 py-2 text-sm font-medium text-base-100 transition-colors;
+    @apply inline-flex items-center gap-1.5 rounded-md border border-base-200 px-3.5 py-2 text-sm font-medium text-current transition-colors;
     background-color: color-mix(in srgb, var(--base-200) 30%, transparent);
     opacity: 1;
 

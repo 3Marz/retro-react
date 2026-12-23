@@ -311,7 +311,13 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
 
       {showIntro && <HeaderIntro isHomePage={isHomePage} />}
 
-      <HeaderNav open={navOpen} onClose={() => setNavOpen(false)} />
+      <HeaderNav
+        open={navOpen}
+        onClose={() => setNavOpen(false)}
+        logo={headerLogo}
+        lite={!isDefaultLayout}
+        onDark={headerOnDark}
+      />
 
       <SallaSearch suppressHydrationWarning />
 

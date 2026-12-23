@@ -115,4 +115,39 @@ describe('header_bg_color (both layouts)', () => {
     // No white-forcing background rule is left behind for the light variant.
     expect(declarations(root, '.site-header--on-light .site-header__bar')).toEqual({});
   });
+
+  it('paints the lite nav drawer head and the mobile strip behind its handle with the header colour', async () => {
+    const root = await compile('header.scss');
+
+    expect(
+      declarations(root, '.site-nav-drawer-root--lite .site-nav-drawer__head')['background-color']
+    ).toBe('var(--header-bg-color)');
+
+    const strip = declarations(root, '.site-nav-drawer-root--lite .site-nav-drawer');
+    expect(strip['background-image']).toContain('var(--header-bg-color)');
+    expect(strip['background-size']).toBe('100% 1.125rem');
+    expect(strip['background-repeat']).toBe('no-repeat');
+
+    // The handle pill itself keeps its neutral colour instead of being painted.
+    expect(
+      declarations(root, '.site-nav-drawer-root--lite .site-nav-drawer::before')
+    ).toEqual({});
+  });
+
+  it('turns the lite drawer head controls white on dark header colours', async () => {
+    const root = await compile('header.scss');
+
+    expect(
+      declarations(
+        root,
+        '.site-nav-drawer-root--lite.site-nav-drawer-root--on-dark .site-nav-drawer__close'
+      ).color
+    ).toBe('#fff');
+    expect(
+      declarations(
+        root,
+        '.site-nav-drawer-root--lite.site-nav-drawer-root--on-dark .site-nav-drawer__back'
+      ).color
+    ).toBe('#fff');
+  });
 });

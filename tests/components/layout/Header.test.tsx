@@ -52,7 +52,25 @@ vi.mock('../../../app/components/layout/HeaderMainMenu', () => ({
   HeaderMainMenu: () => <div data-testid="header-main-menu" />,
 }));
 vi.mock('../../../app/components/layout/HeaderNav', () => ({
-  HeaderNav: ({ open }: { open: boolean }) => <nav data-testid="header-nav" data-open={open} />,
+  HeaderNav: ({
+    open,
+    logo,
+    lite,
+    onDark,
+  }: {
+    open: boolean;
+    logo?: string;
+    lite?: boolean;
+    onDark?: boolean;
+  }) => (
+    <nav
+      data-testid="header-nav"
+      data-open={open}
+      data-logo={logo}
+      data-lite={lite}
+      data-on-dark={onDark}
+    />
+  ),
 }));
 
 const nav = { hasContent: true };
@@ -136,6 +154,35 @@ describe('Header', () => {
       'Handmade goods'
     );
     expect(container.querySelector('.site-header__intro salla-social')).toBeTruthy();
+  });
+
+  it('passes the custom header logo and lite/dark state through to the nav drawer', () => {
+    state.theme = {
+      settings: {
+        header_layout: 'lite',
+        header_bg_color: '#123456',
+        sub_logo_header: '/custom-logo.png',
+      },
+    };
+    const { getByTestId } = render(<Header />);
+    const drawer = getByTestId('header-nav');
+    expect(drawer.getAttribute('data-logo')).toBe('/custom-logo.png');
+    expect(drawer.getAttribute('data-lite')).toBe('true');
+    expect(drawer.getAttribute('data-on-dark')).toBe('true');
+  });
+
+  it('does not mark the drawer for lite header styling in the default layout', () => {
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      }
+    );
+    state.theme = { settings: { header_layout: 'default' } };
+    const { getByTestId } = render(<Header />);
+    expect(getByTestId('header-nav').getAttribute('data-lite')).toBe('false');
   });
 
   it('hides the store info row when header_show_store_info is off', () => {

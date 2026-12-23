@@ -316,17 +316,6 @@
   }
 }
 
-/* `center_product_card_info`: centre the name, price and footer row. Also set
-   on `.app-inner` by ThemeLayout so the SSR markup is already centred. */
-.center-product-card-info .s-product-card {
-  .s-product-card-content-main,
-  .s-product-card-content-sub,
-  .s-product-card-content-footer {
-    justify-content: center;
-    text-align: center;
-  }
-}
-
 /*
   Product-card image ratio — square / landscape / portrait / auto, from the
   `product_card_img_ratio` theme setting (`ThemeLayout` puts
@@ -1561,5 +1550,41 @@ salla-gifting {
       font-size: 0.625rem;
       line-height: 0.875rem;
     }
+  }
+}
+
+/* `center_product_card_info`: centre every piece of card info — title,
+   subtitle, star row, price (including the horizontal card's price row) and
+   footer actions. Also set on `.app-inner` by ThemeLayout so the SSR markup is
+   already centred. Keep this after the card layout/media rules so it wins over
+   the horizontal card's own `justify-start` price row. */
+.center-product-card-info .s-product-card {
+  .s-product-card-content-main,
+  .s-product-card-content-sub,
+  .s-product-card-content-footer {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .s-product-card-content-title,
+  .s-product-card-content-title a,
+  .s-product-card-content-subtitle {
+    text-align: center;
+  }
+
+  .s-product-card-content-sub {
+    align-items: center;
+  }
+
+  .product-card-rating,
+  .s-product-card-sale-price,
+  .s-product-card-starting-price {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .s-product-card-price {
+    text-align: center;
   }
 }

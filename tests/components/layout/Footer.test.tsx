@@ -23,7 +23,9 @@ vi.mock('@salla.sa/twilight-theme-engine/hooks', () => ({
   useIsClient: () => true,
 }));
 vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
-  Link: ({ children }: { children?: unknown }) => <a>{children as never}</a>,
+  Link: ({ children, className }: { children?: unknown; className?: string }) => (
+    <a className={className}>{children as never}</a>
+  ),
   Image: () => <img alt="" />,
 }));
 vi.mock('@salla.sa/twilight-theme-engine/modal', () => ({
@@ -137,6 +139,22 @@ describe('Footer', () => {
     expect(grid?.className).toContain('lg:grid-cols-6');
     expect(container.querySelector('.store-footer__brand')?.className).toContain('lg:col-span-2');
     expect(container.querySelector('.store-footer__apps')?.className).toContain('lg:col-span-2');
+  });
+
+  it('keeps the store name beside the logo when show_store_name_footer is enabled', () => {
+    const { container } = renderFooter();
+    const logo = container.querySelector('.store-footer__logo');
+
+    expect(logo?.className).toContain('flex-row');
+    expect(logo?.className).not.toContain('flex-col');
+    expect(logo?.querySelector('.store-footer__name')?.textContent).toBe('Acme');
+  });
+
+  it('omits the store name when show_store_name_footer is disabled', () => {
+    state.theme = { settings: { show_store_name_footer: false } };
+    const { container } = renderFooter();
+
+    expect(container.querySelector('.store-footer__name')).toBeNull();
   });
 
   it('orders the bottom strip as master: localization, payments, copyright', () => {

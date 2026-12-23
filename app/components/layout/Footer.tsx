@@ -233,8 +233,8 @@ function FooterApps({ className }: { className: string }) {
   );
 }
 
-/** The logo link. The columns layout stacks the logo above the store name, as
- *  master's footer does; the centered layout keeps them on one line.
+/** The logo link. The columns layout keeps master's logo frame, but places the
+ *  store name beside the logo; the centered layout also keeps them on one line.
  *  `sub_logo_footer` replaces the store logo when set, and
  *  `show_store_name_footer` adds the store name. */
 function FooterLogo({
@@ -255,7 +255,7 @@ function FooterLogo({
       className={[
         'store-footer__logo m-0',
         stacked
-          ? 'flex flex-col items-center justify-center text-center'
+          ? 'flex flex-row items-center justify-center gap-3 text-center'
           : 'inline-flex items-center gap-3',
         className,
       ]

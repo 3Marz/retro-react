@@ -40,6 +40,12 @@ import { pruneUntitled } from '../../lib/menuOverflow';
 interface HeaderNavProps {
   open: boolean;
   onClose: () => void;
+  /** Custom header logo (`sub_logo_header`), shared with the main header. */
+  logo?: string;
+  /** Lite header layout: paint the drawer head in the merchant's header colour. */
+  lite?: boolean;
+  /** Dark header background: use white controls inside the coloured drawer head. */
+  onDark?: boolean;
 }
 
 /** Keep in sync with the panel transition in `header.scss`. */
@@ -204,10 +210,11 @@ interface NavHeadProps {
   canGoBack: boolean;
   onBack: () => void;
   onClose: () => void;
+  logo?: string;
 }
 
 /** Shared drawer header — a back control (once drilled in), the store logo, close. */
-function NavHead({ canGoBack, onBack, onClose }: NavHeadProps) {
+function NavHead({ canGoBack, onBack, onClose, logo }: NavHeadProps) {
   const { t } = useTranslation();
   const { store } = useTwilight();
   const storeName = store?.name || 'Store';
@@ -227,7 +234,7 @@ function NavHead({ canGoBack, onBack, onClose }: NavHeadProps) {
         </button>
         <a className="site-nav-drawer__brand" href={store?.url || '/'} onClick={onClose}>
           {/* Named by the store name below; an alt would repeat it (with an English "logo"). */}
-          <Image src={store?.logo} alt="" width={140} height={44} priority />
+          <Image src={logo || store?.logo} alt="" width={140} height={44} priority />
           <span className="sr-only">{storeName}</span>
         </a>
       </div>
@@ -429,7 +436,13 @@ function useDrawerTransition(open: boolean) {
  * `menus/header`, so the merchant dashboard drives it unchanged. Styling:
  * `04-components/header.scss`.
  */
-export const HeaderNav = memo(function HeaderNav({ open, onClose }: HeaderNavProps) {
+export const HeaderNav = memo(function HeaderNav({
+  open,
+  onClose,
+  logo,
+  lite = false,
+  onDark = false,
+}: HeaderNavProps) {
   const { data: rawItems = [] } = useQuery(menu.queries.header());
   const items = useMemo(() => pruneUntitled(rawItems), [rawItems]);
 
@@ -444,6 +457,9 @@ export const HeaderNav = memo(function HeaderNav({ open, onClose }: HeaderNavPro
       entered={entered}
       itemsIn={itemsIn}
       onClose={onClose}
+      logo={logo}
+      lite={lite}
+      onDark={onDark}
     />
   );
 });
@@ -454,6 +470,9 @@ interface HeaderNavDrawerProps {
   entered: boolean;
   itemsIn: boolean;
   onClose: () => void;
+  logo?: string;
+  lite: boolean;
+  onDark: boolean;
 }
 
 /**
@@ -462,7 +481,16 @@ interface HeaderNavDrawerProps {
  * root column. That replaces an effect that reset the trail whenever `open`
  * flipped, which cost an extra render with the old trail first.
  */
-function HeaderNavDrawer({ items, rootRef, entered, itemsIn, onClose }: HeaderNavDrawerProps) {
+function HeaderNavDrawer({
+  items,
+  rootRef,
+  entered,
+  itemsIn,
+  onClose,
+  logo,
+  lite,
+  onDark,
+}: HeaderNavDrawerProps) {
   const { t } = useTranslation();
   const drawerRef = useRef<HTMLDivElement>(null);
   // On phones the viewport is the single scroller for the whole column stack.
@@ -536,7 +564,9 @@ function HeaderNavDrawer({ items, rootRef, entered, itemsIn, onClose }: HeaderNa
   return createPortal(
     <div
       ref={rootRef}
-      className={`site-nav-drawer-root${entered ? ' is-open' : ''}`}
+      className={`site-nav-drawer-root${lite ? ' site-nav-drawer-root--lite' : ''}${
+        lite && onDark ? ' site-nav-drawer-root--on-dark' : ''
+      }${entered ? ' is-open' : ''}`}
       // useDialogFocus traps Tab and Escape closes the drawer, which is what the
       // rule asks <dialog> for: see .react-doctor/false-positives.md.
       // react-doctor-disable-next-line react-doctor/prefer-html-dialog
@@ -552,7 +582,7 @@ function HeaderNavDrawer({ items, rootRef, entered, itemsIn, onClose }: HeaderNa
         className="site-nav-drawer"
         style={{ '--col-count': columns.length } as CSSProperties}
       >
-        <NavHead canGoBack={path.length > 0} onBack={goBack} onClose={onClose} />
+        <NavHead canGoBack={path.length > 0} onBack={goBack} onClose={onClose} logo={logo} />
         <NavColumns
           columns={columns}
           itemsIn={itemsIn}

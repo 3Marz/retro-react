@@ -440,6 +440,27 @@
   @apply flex shrink-0 items-center justify-between px-4 py-8;
 }
 
+/* Lite header: the drawer's top band borrows the merchant's header colour.
+   The foreground follows the main header's dark/light derivation. */
+.site-nav-drawer-root--lite .site-nav-drawer__head {
+  background-color: var(--header-bg-color);
+}
+
+.site-nav-drawer-root--lite.site-nav-drawer-root--on-dark .site-nav-drawer__head {
+  color: #fff;
+}
+
+.site-nav-drawer-root--lite.site-nav-drawer-root--on-dark .site-nav-drawer__close,
+.site-nav-drawer-root--lite.site-nav-drawer-root--on-dark .site-nav-drawer__back {
+  color: #fff;
+}
+
+.site-nav-drawer-root--lite.site-nav-drawer-root--on-dark .site-nav-drawer__close:hover,
+.site-nav-drawer-root--lite.site-nav-drawer-root--on-dark .site-nav-drawer__back:hover {
+  background-color: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+
 .site-nav-drawer__head-start {
   @apply flex min-w-0 items-center;
 }
@@ -517,6 +538,16 @@
       content: '';
       @apply mx-auto mb-1 mt-2.5 block h-1 w-10 shrink-0 rounded-full bg-base-200;
     }
+  }
+
+  /* On phones the strip behind the grab handle joins the lite header's
+     coloured head band. The handle block is 10px + 4px + 4px = 1.125rem tall
+     (see the `&::before` rule above), so paint just that top strip with the
+     header colour and leave the drawer body and the handle pill untouched. */
+  .site-nav-drawer-root--lite .site-nav-drawer {
+    background-image: linear-gradient(var(--header-bg-color), var(--header-bg-color));
+    background-repeat: no-repeat;
+    background-size: 100% 1.125rem;
   }
 
   /* higher specificity than the base `[dir='rtl'] &` (translateX) — keep the

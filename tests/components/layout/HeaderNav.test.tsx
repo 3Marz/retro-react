@@ -137,6 +137,30 @@ describe('HeaderNav', () => {
     expect(document.body.classList.contains('menu-opened')).toBe(true);
   });
 
+  it('uses the custom header logo when supplied, like the main header', () => {
+    query.data = items;
+    const { container } = render(
+      <HeaderNav open onClose={() => {}} logo="/custom-logo.png" />
+    );
+    expect(container.querySelector('.site-nav-drawer__brand img')?.getAttribute('src')).toBe(
+      '/custom-logo.png'
+    );
+  });
+
+  it('adds the lite header class only when the lite layout is active', () => {
+    query.data = items;
+    const { container, rerender } = render(
+      <HeaderNav open onClose={() => {}} lite onDark />
+    );
+    const root = () => container.querySelector('.site-nav-drawer-root')!;
+    expect(root().classList.contains('site-nav-drawer-root--lite')).toBe(true);
+    expect(root().classList.contains('site-nav-drawer-root--on-dark')).toBe(true);
+
+    rerender(<HeaderNav open onClose={() => {}} />);
+    expect(root().classList.contains('site-nav-drawer-root--lite')).toBe(false);
+    expect(root().classList.contains('site-nav-drawer-root--on-dark')).toBe(false);
+  });
+
   it('names the logo link by the store name once', () => {
     query.data = items;
     const { container } = render(<HeaderNav open onClose={() => {}} />);

@@ -578,7 +578,7 @@
       "type": "boolean",
       "icon": "sicon-toggle-off",
       "label": "الوضع الداكن للرأس",
-      "description": "فعل هذا الخيار اذا كان 'لون رأس الصفحة' لون داكن لجعل لون الخط متناسق مع الخلفية",
+      "description": null,
       "id": "header_is_dark",
       "format": "switch",
       "required": false,
@@ -633,6 +633,18 @@
       "required": false,
       "value": true,
       "selected": false,
+      "conditions": [
+        {
+          "id": "header_layout",
+          "operation": "=",
+          "value": "default"
+        },
+        {
+          "id": "header_show_topnav",
+          "operation": "=",
+          "value": true
+        }
+      ],
       "groups": [
         "header"
       ]
@@ -647,6 +659,18 @@
       "required": false,
       "value": true,
       "selected": true,
+      "conditions": [
+        {
+          "id": "header_layout",
+          "operation": "=",
+          "value": "default"
+        },
+        {
+          "id": "header_show_topnav",
+          "operation": "=",
+          "value": true
+        }
+      ],
       "groups": [
         "header"
       ]
@@ -738,20 +762,6 @@
       ]
     },
     {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "الوضع الداكن",
-      "description": null,
-      "id": "footer_is_dark",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": false,
-      "groups": [
-        "footer"
-      ]
-    },
-    {
       "id": "sub_logo_footer",
       "type": "string",
       "format": "image",
@@ -762,6 +772,20 @@
       "icon": "sicon-image",
       "value": null,
       "required": false,
+      "groups": [
+        "footer"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "الوضع الداكن لأسفل الصفحة",
+      "description": null,
+      "id": "footer_is_dark",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": false,
       "groups": [
         "footer"
       ]
