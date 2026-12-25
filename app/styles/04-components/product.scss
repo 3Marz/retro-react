@@ -1143,6 +1143,11 @@ salla-gifting {
   }
 }
 
+// Product options wrapper
+.product-page-prod .s-product-options-wrapper {
+  @apply bg-base-50 rounded-2xl border border-base-200;
+}
+
 /*
   The quantity stepper pill lives in `04-components/quantity-stepper.scss` (shared
   with the cart page). Product page only: cap the width so it sits compact next

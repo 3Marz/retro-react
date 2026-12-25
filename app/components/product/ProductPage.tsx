@@ -117,7 +117,7 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
 
         <HookSlot name="product:start" />
 
-        <div className="flex flex-col items-start md:flex-row" id={`product-${product.id}`}>
+        <div className="product-page-prod flex flex-col items-start md:flex-row" id={`product-${product.id}`}>
           <ProductGallery product={product} />
 
           <div className="main-content md:sticky md:overflow-hidden md:top-24 w-full md:w-2/4">
