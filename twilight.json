@@ -1,8 +1,8 @@
 {
   "type": "react",
   "name": {
-    "ar": "ريترو",
-    "en": "Retro"
+    "ar": "ريترو-رياكت",
+    "en": "Retro-React"
   },
   "repository": "https://github.com/3Marz/retro",
   "author_email": "omar490v@gmail.com",
