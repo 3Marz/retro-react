@@ -20,12 +20,12 @@
     "text_color": "#000000",
     "card_border_color": "#000000",
     "hide_add_to_cart_button": false,
-    "center_product_card_info": true,
+    "center_product_card_info": false,
     "sub_loading_image": "",
     "footer_is_dark": true,
     "sub_logo_footer": "",
     "lang_button_bottom": true,
-    "show_store_name_footer": true,
+    "show_store_name_footer": false,
     "disable_salla_menu": false,
     "product_show_breadcrumbs": true,
     "product_index_show_breadcrumbs": true,
@@ -179,93 +179,6 @@
         "sub_text": "بفخر نقدم لكم خط العناية بالبشرة الرجالي الجديد حصرياً في \"ريترو\". تصاميمنا المستوحاة من العصر الكلاسيكي تمنحك شعوراً بالقوة والأناقة، تعيدك إلى زمن الرجال الأصيل. منتجاتنا مصنوعة من مكونات طبيعية قوية تحافظ على نضارة بشرتك وتحميها من عوامل الحياة اليومية. من جل الحلاقة إلى مرطبات الوجه ذات الرائحة البارزة، كل قطعة في \"ريترو\" هي إكسسوار ضروري للرجل العصري الذي يقدر الجودة والبساطة.",
         "link_title": "منتجات العناية بالجسم",
         "main_title": "انعش بشرتك",
-        "channel_visibility": {
-          "desktop": true,
-          "mobile": true
-        }
-      }
-    },
-    {
-      "id": "b-81c5d37dd67b",
-      "path": "featured-products",
-      "fields": {
-        "items": [
-          {
-            "products": [
-              {
-                "id": 1564165598,
-                "name": "مجموعة غسول وجه وجسم",
-                "price": 99
-              },
-              {
-                "id": 2104979960,
-                "name": "مجموعة العناية بالشعر",
-                "price": 359
-              },
-              {
-                "id": 1396143412,
-                "name": "مجموعة ريترو المتكاملة",
-                "price": 249
-              },
-              {
-                "id": 767107876,
-                "name": "مجموعة المرطبات الكاملة",
-                "price": 199
-              }
-            ],
-            "label": "مجموعات ريترو"
-          },
-          {
-            "products": [
-              {
-                "id": 767107876,
-                "name": "مجموعة المرطبات الكاملة",
-                "price": 199
-              },
-              {
-                "id": 1314516587,
-                "name": "كونديشنر شعر - 300ML",
-                "price": 52
-              },
-              {
-                "id": 331309780,
-                "name": "ليفة استحمام",
-                "price": 9
-              },
-              {
-                "id": 185135238,
-                "name": "حقيبة ريترو",
-                "price": 19
-              },
-              {
-                "id": 1396143412,
-                "name": "مجموعة ريترو المتكاملة",
-                "price": 249
-              },
-              {
-                "id": 1218371199,
-                "name": "مرطب جسم - 490ML",
-                "price": 25
-              },
-              {
-                "id": 2104979960,
-                "name": "مجموعة العناية بالشعر",
-                "price": 359
-              },
-              {
-                "id": 1791537592,
-                "name": "شامبو شعر - 700ML",
-                "price": 99
-              }
-            ],
-            "label": "أحدث المنتجات"
-          }
-        ],
-        "is_slider": false,
-        "position": null,
-        "is_repeated": false,
-        "view_style": "products_without_special_product",
-        "key": null,
         "channel_visibility": {
           "desktop": true,
           "mobile": true
