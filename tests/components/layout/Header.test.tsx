@@ -129,6 +129,15 @@ describe('Header', () => {
     expect(container.querySelector('[data-hook-slot="header:end"]')).toBeTruthy();
   });
 
+  it('uses the legacy theme cart icon in the cart summary slot', () => {
+    const { container } = render(<Header />);
+    const icon = container.querySelector('salla-cart-summary svg[slot="icon"]');
+
+    expect(icon?.getAttribute('viewBox')).toBe('0 0 1024 1024');
+    expect(icon?.getAttribute('fill')).toBe('currentColor');
+    expect(icon?.querySelector('path')?.getAttribute('d')).toContain('M219.051 789.333');
+  });
+
   it('names the logo link by the store name once', () => {
     const { container } = render(<Header />);
     const brand = container.querySelector('.site-header__brand')!;

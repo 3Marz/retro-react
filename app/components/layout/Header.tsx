@@ -9,7 +9,7 @@ import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
 import { Image } from '@salla.sa/twilight-theme-engine/common';
 import { color } from '@salla.sa/twilight-theme-engine/utils';
-import { MapPinIcon, SearchIcon, ShoppingBagIcon } from '../icons';
+import { CartIcon, MapPinIcon, SearchIcon } from '../icons';
 import { useAppSafeAreaTop } from '../../hooks/useAppSafeAreaTop';
 import { useNavHasContent } from '../../hooks/useNavHasContent';
 import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../../lib/routeIds';
@@ -285,7 +285,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
                 <ScopeButton label={store.scope.name || t('blocks.header.branches', 'Branches')} />
               )}
               <SallaCartSummary className="header-action">
-                <ShoppingBagIcon slot="icon" aria-hidden="true" />
+                <CartIcon slot="icon" aria-hidden="true" />
               </SallaCartSummary>
               <SearchButton label={searchLabel} />
             </div>

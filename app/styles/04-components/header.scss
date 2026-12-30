@@ -755,11 +755,15 @@
 }
 
 .s-cart-summary-count {
-  /* Smaller than the plugin default (h-5 w-5, p-1) so it clears the bag icon;
-     `top/right: auto` cancel the plugin's corner anchor so the values below win. */
-  @apply h-4 w-4 p-0 text-[10px] leading-none -bottom-1.5 left-1/2 -translate-x-1/2 bg-red-700;
-  top: auto !important;
-  right: auto;
+  /* Smaller than the plugin default (h-5 w-5, p-1) so it clears the cart icon.
+     The badge is positioned against `.s-cart-summary-wrapper` (the icon itself),
+     so half its 16px box hangs outside the top-right corner, like the old theme. */
+  @apply h-4 w-4 p-0 text-[10px] leading-none bg-red-700;
+  top: -0.5rem !important;
+  right: -0.5rem !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none;
 }
 
 /* =========================================================================
